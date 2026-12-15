@@ -10,9 +10,11 @@ import { once } from "node:events"
 import { DatabaseSync } from "node:sqlite"
 import { checkPersonal } from "./personal.mjs"
 import { checkNine } from "./m31-desktop.mjs"
+import { checkM4 } from "./m4-desktop.mjs"
 
 const nine=process.argv.includes("--m31")
-const personal = nine || process.argv.includes("--personal")
+const m4=process.argv.includes("--m4")
+const personal = nine || m4 || process.argv.includes("--personal")
 
 const file = "src-tauri/target/debug/tasteos.exe"
 assert(readFileSync(file).includes("studio.tasteos.test"), "仅可使用测试包")
@@ -198,7 +200,7 @@ async function checkDemo(){
 try {
   if (personal) {
     await start()
-    const check=nine ? checkNine : checkPersonal
+    const check=nine ? checkNine : m4 ? checkM4 : checkPersonal
     await check({dir, dialog, page, click, visible, restart:async()=>{await closeWindow();await start();return page}})
     assert.deepEqual(errors,[])
   } else await checkDemo()

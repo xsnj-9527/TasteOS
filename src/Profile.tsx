@@ -15,7 +15,7 @@ type Tab=keyof typeof tabs
 type View=Card & {record?:Saved}
 const change:Change=(topic,previous,value)=>invoke("change_taste",{topic,previous,value})
 
-export function Profile({items,back}:{items:Piece[],back:()=>void}){
+export function Profile({items,back,openStudio}:{items:Piece[],back:()=>void,openStudio?:()=>void}){
   const [data,setData]=useState<[[Source[],Saved[]],Round[]]>()
   const [error,setError]=useState("")
   const works=useMemo(()=>items.map(w=>({...w,src:thumb(w)})),[items])
@@ -27,11 +27,11 @@ export function Profile({items,back}:{items:Piece[],back:()=>void}){
   },[])
   if(!data)return <div className="empty">{error?<p role="alert">{error}</p>:"正在整理观察…"}
     <button className="quiet" onClick={back}>回到收藏</button></div>
-  return <Portfolio works={works} history={data[0][0]} initial={data[0][1]} sessions={data[1]} store={data=>invoke("store_round",{data})} save={change} back={back}/>
+  return <Portfolio works={works} history={data[0][0]} initial={data[0][1]} sessions={data[1]} store={data=>invoke("store_round",{data})} save={change} back={back} openStudio={openStudio}/>
 }
 
-type Props={sessions?:Round[],store?:StoreRound,startRefine?:boolean,corpus?:Corpus,works:Artwork[],history:Source[],initial:Saved[],save:Change,back?:()=>void}
-export function Portfolio({works,history,initial,save,back,sessions=[],store,startRefine,corpus="personal"}:Props){
+type Props={sessions?:Round[],store?:StoreRound,startRefine?:boolean,corpus?:Corpus,works:Artwork[],history:Source[],initial:Saved[],save:Change,back?:()=>void,openStudio?:()=>void}
+export function Portfolio({works,history,initial,save,back,openStudio,sessions=[],store,startRefine,corpus="personal"}:Props){
   const pool=useMemo(()=>discover(works,history),[works,history])
   const {cards,frequent,total,valid,sources,notes}=pool
   const [rounds,setRounds]=useState(sessions)
@@ -74,6 +74,7 @@ export function Portfolio({works,history,initial,save,back,sessions=[],store,sta
     <div className="title-row">
       <h1>我的品味<em>Taste</em></h1>
       <div className="actions"><small>全部收藏 {total} 件　 /　有效九维分析 {valid} 件</small>
+      {openStudio&&<button className="outline-btn" onClick={openStudio}>进入创作室</button>}
       {store&&<button className="primary" onClick={()=>open("")}>偏好校准<ArrowUpRight/></button>}</div>
     </div>
     {!!confirmed.length&&<section className="ref-log">

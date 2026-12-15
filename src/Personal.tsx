@@ -2,8 +2,9 @@ import { useState, useEffect, useEffectEvent, useRef, type ReactNode } from "rea
 import { invoke } from "@tauri-apps/api/core"
 import { getCurrentWebview } from "@tauri-apps/api/webview"
 import { ArrowUpRight, Check, FileWarning, FolderOpen, GalleryHorizontalEnd, ImagePlus,
-  RefreshCw, ScanEye, Search, Settings2, Columns2, Trash2, X, Heart } from "lucide-react"
+  PenLine, RefreshCw, ScanEye, Search, Settings2, Columns2, Trash2, X, Heart } from "lucide-react"
 import { Profile } from "./Profile"
+import { Studio } from "./StudioView"
 import { initialChoice, Models, remember, type Choice, type Config } from "./Models"
 import { BlindReview } from "./BlindReview"
 import { grouped, matches, uniqueWorks, type Group, type Piece } from "./collection"
@@ -17,7 +18,7 @@ type Imported = { item:Piece, duplicate:boolean }
 
 export function Personal({logo,showDemo}:{logo:ReactNode,showDemo:()=>void}){
   const [items,setItems]=useState<Piece[]>([])
-  const [profile,setProfile]=useState(false)
+  const [view,setView]=useState<"collection"|"taste"|"studio">("collection")
   const [loaded,setLoaded]=useState(false)
   const [drag,setDrag]=useState(false)
   const [busy,setBusy]=useState(false)
@@ -96,7 +97,7 @@ export function Personal({logo,showDemo}:{logo:ReactNode,showDemo:()=>void}){
   }
   const onDrop=useEffectEvent((paths:string[])=>{
     setDrag(false)
-    if(!profile && !busy && !document.querySelector("dialog[open]"))importFiles("drop",paths)
+    if(view==="collection" && !busy && !document.querySelector("dialog[open]"))importFiles("drop",paths)
   })
   useEffect(()=>{
     const events=getCurrentWebview().onDragDropEvent(({payload})=>{
@@ -149,14 +150,16 @@ export function Personal({logo,showDemo}:{logo:ReactNode,showDemo:()=>void}){
   return <>
     <header><div className="bar personal-bar">
       {logo}
-      <nav><button aria-current={!profile?"page":undefined} onClick={()=>{setProfile(false);resetFilters()}}><GalleryHorizontalEnd/>我的收藏</button>
-        <button disabled={busy||!loaded} aria-current={profile?"page":undefined} onClick={()=>setProfile(true)}><Heart/>我的品味</button>
+      <nav><button aria-current={view==="collection"?"page":undefined} onClick={()=>{setView("collection");resetFilters()}}><GalleryHorizontalEnd/>我的收藏</button>
+        <button disabled={busy||!loaded} aria-current={view==="taste"?"page":undefined} onClick={()=>setView("taste")}><Heart/>我的品味</button>
+        <button disabled={busy||!loaded} aria-current={view==="studio"?"page":undefined} onClick={()=>setView("studio")}><PenLine/>创作室</button>
         <button disabled={busy} onClick={showDemo}>示例体验<ArrowUpRight/></button>
       </nav>
       <button className="quiet justify-self-end" disabled={busy} onClick={()=>setSettings(true)}><Settings2/>模型设置</button>
     </div></header>
     <main className="personal">
-      {profile ? <Profile items={items} back={()=>setProfile(false)}/> : <>
+      {view==="taste" ? <Profile items={items} back={()=>setView("collection")} openStudio={()=>setView("studio")}/> :
+        view==="studio" ? <Studio items={items} back={()=>setView("collection")}/> : <>
       <div className="title-row">
         <h1>我的收藏<em>Collection</em></h1>
         {items.length>0 ? imports : <small>支持 JPG、PNG、WebP、GIF、BMP</small>}

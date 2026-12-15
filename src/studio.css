@@ -1,0 +1,42 @@
+.m4-studio {padding-bottom:56px}
+.m4-subbar {display:flex;align-items:center;gap:14px;padding-bottom:18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.m4-tabs {display:flex;gap:10px}
+.m4-tabs button {padding:8px 16px;border-radius:6px;border:1px solid var(--line);font-size:14px;color:var(--muted)}
+.m4-tabs button[aria-pressed=true] {background:var(--ink);color:white;border-color:var(--ink)}
+.m4-grid {display:grid;grid-template-columns:minmax(310px,36%) minmax(0,1fr);gap:28px;margin-top:24px;align-items:start}
+.m4-panel {display:flex;flex-direction:column;gap:16px;min-width:0}
+.m4-block {border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:10px}
+.m4-seg {display:flex;gap:8px;flex-wrap:wrap}
+.m4-seg button {flex:1;min-width:74px;min-height:38px;padding:0 12px}
+.m4-pick-list {display:flex;flex-direction:column;gap:8px}
+.m4-pick {display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:#fffefa}
+.m4-pick strong {display:block;font-size:14px;font-weight:600}
+.m4-pick small {display:block;font-size:12px;line-height:1.5}
+.m4-conflict {border:1px solid #d7aa98;background:#fbf4ef;border-radius:6px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.m4-conflict strong {font-size:14px;color:#7e2c15}
+.m4-conflict label {font-size:13px;align-items:flex-start;line-height:1.5}
+.m4-editor-head {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.m4-badge {display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:4px;font-size:12px;background:#efeae0;color:#5c584e}
+.m4-badge.warn {background:#f7eadc;color:#9b331a}
+.m4-textarea {width:100%;min-height:460px;height:max(460px,calc(100vh - 340px));padding:20px;line-height:1.8;font-family:Consolas,"Microsoft YaHei UI",monospace;font-size:13.5px;background:#fffefa;border:1px solid #d6d2c8;border-radius:6px;resize:vertical}
+.m4-cards-head {display:flex;align-items:center;justify-content:space-between;gap:14px;margin:20px 0 18px;flex-wrap:wrap}
+.m4-card-grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}
+.m4-card {border:1px solid var(--line);border-radius:8px;padding:18px;background:#fffefa;display:flex;flex-direction:column;gap:11px;min-width:0}
+.m4-card-top {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.m4-card h3 {font:600 20px/1.4 var(--serif);overflow-wrap:anywhere}
+.m4-mono {font-family:Consolas,monospace;font-size:12px;color:var(--muted)}
+.m4-tags {display:flex;gap:6px;flex-wrap:wrap}
+.m4-tags span {padding:2px 8px;border:1px solid var(--line);border-radius:4px;font-size:12px;color:#56534a}
+.m4-card-foot {margin-top:auto;padding-top:10px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.m4-modal {padding:30px;width:min(92vw,760px);max-height:88vh;overflow-y:auto}
+.m4-modal .field input,.m4-modal .field select,.m4-modal .field textarea {font-family:inherit;height:auto}
+.m4-diff-table {width:100%;border-collapse:collapse;font-size:13px}
+.m4-diff-table th,.m4-diff-table td {border-top:1px solid var(--line);padding:8px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.m4-diff-lines {max-height:200px;overflow:auto;border:1px solid var(--line);border-radius:6px;padding:10px;background:#faf9f5;font-family:Consolas,monospace;font-size:12px;line-height:1.6}
+.m4-diff-add {color:#286137}
+.m4-diff-del {color:#9b331a}
+.m4-unknown pre {background:#f2efe7;border-radius:6px;padding:10px;font-size:12px;overflow:auto;white-space:pre-wrap;margin-top:8px}
+@media(max-width:960px){
+  .m4-grid {grid-template-columns:1fr}
+  .m4-textarea {min-height:360px;height:420px}
+}

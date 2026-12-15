@@ -7,6 +7,7 @@ mod history;
 mod library;
 mod pixels;
 mod refine;
+mod studio;
 mod taste;
 mod vision;
 
@@ -108,7 +109,15 @@ fn main() {
             taste::taste_entries,
             taste::change_taste,
             refine::read_rounds,
-            refine::store_round
+            refine::store_round,
+            studio::pick_style_card,
+            studio::read_style_cards,
+            studio::save_style_card,
+            studio::delete_style_card,
+            studio::export_style_card,
+            studio::read_studio_projects,
+            studio::save_studio_project,
+            studio::delete_studio_project
         ])
         .run(tauri::generate_context!())
         .expect("无法启动 TasteOS");

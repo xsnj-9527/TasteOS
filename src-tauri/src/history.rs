@@ -9,7 +9,7 @@ use serde_json::{json, Value};
 pub fn init(db: &Connection) -> Result<()> {
     db.execute_batch("PRAGMA foreign_keys=ON;")?;
     let version = db.pragma_query_value(None, "user_version", |row| row.get::<_, i64>(0))?;
-    if version >= 33 {
+    if version >= 34 {
         return Ok(());
     }
     let tx = db.unchecked_transaction()?;
@@ -32,7 +32,8 @@ pub fn init(db: &Connection) -> Result<()> {
         ")?;
     }
     // 原始观察只存一次。视图只展开新版，保留状态和证据，不把候选或解读当成偏好。
-    tx.execute_batch("
+    if version < 33 {
+        tx.execute_batch("
         CREATE VIEW IF NOT EXISTS feature_evidence AS
         SELECT o.work_id, o.id AS observation_id, o.hash, o.sampler, o.schema_v, d.key AS dimension,
                CASE WHEN d.key='mood' THEN 'interpretation' ELSE 'observation' END AS kind,
@@ -47,8 +48,21 @@ pub fn init(db: &Connection) -> Result<()> {
         CREATE INDEX IF NOT EXISTS taste_active ON taste_events(topic,id) WHERE undone IS NULL;
         CREATE TABLE IF NOT EXISTS calibration(
           id TEXT PRIMARY KEY, revision INTEGER NOT NULL, data TEXT NOT NULL CHECK(json_valid(data))
+        );")?;
+    }
+    tx.execute_batch(
+        "CREATE TABLE IF NOT EXISTS style_cards(
+          id TEXT PRIMARY KEY,
+          updated INTEGER NOT NULL DEFAULT(unixepoch()),
+          data TEXT NOT NULL CHECK(json_valid(data))
         );
-        PRAGMA user_version=33;")?;
+        CREATE TABLE IF NOT EXISTS studio_projects(
+          id TEXT PRIMARY KEY,
+          updated INTEGER NOT NULL DEFAULT(unixepoch()),
+          data TEXT NOT NULL CHECK(json_valid(data))
+        );
+        PRAGMA user_version=34;",
+    )?;
     tx.commit()?;
     Ok(())
 }
