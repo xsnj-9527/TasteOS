@@ -1,6 +1,7 @@
 // 复用正式版候选与交互，加载 M3.3.1 96 张高质量校准库与 DeepSeek v4 实测观察，独立隔离保存。
 import { createRoot } from "react-dom/client"
 import { Portfolio } from "../src/Profile"
+import { buildProfileSnapshot } from "../src/holdout"
 import type { Round, StoreRound } from "../src/refine"
 import type { Change, Saved, Source } from "../src/taste"
 import "../src/style.css"
@@ -87,12 +88,26 @@ const save: Change = async (topic, previous, value) => {
   return latest(rows)
 }
 
+function exportM34Profile() {
+  const snapshot = buildProfileSnapshot("curated-browser", works, history, latest(read()), readRounds())
+  const blob = new Blob([JSON.stringify(snapshot, null, 2)], { type: "application/json" })
+  const url = URL.createObjectURL(blob)
+  const link = document.createElement("a")
+  link.href = url
+  link.download = "m34-profile-curated.json"
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
+}
+
 createRoot(document.getElementById("root")!).render(
   <>
     <header>
       <div className="review-top">
         <strong>TasteOS</strong>
         <small>高质量校准　/　96 张精品对照 · deepseek-flash　/　判断只保存在此浏览器，与工程样本和个人档案隔离</small>
+        <button type="button" className="quiet" onClick={exportM34Profile}>
+          导出 M3.4 档案
+        </button>
       </div>
     </header>
     <main className="personal">

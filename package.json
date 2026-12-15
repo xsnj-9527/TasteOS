@@ -19,6 +19,11 @@
     "review:m331:v1": "node tools/build-m331-pilot.mjs --v1",
     "review:m331:refine": "node tools/build-m331-refine.mjs",
     "audit:m331": "node tools/audit-calibration.mjs",
+    "audit:m34": "node tools/audit-holdout.mjs",
+    "export:m34:profile": "node tools/export-m34-profile.mjs",
+    "build:m34:answer": "node tools/build-m34-answer.mjs",
+    "predict:m34": "node tools/run-m34-predict.mjs",
+    "build:m34:report": "node tools/build-m34-report.mjs",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "test:desktop": "tauri build --debug --no-bundle --config tests/tauri.test.json && node tests/desktop.mjs && node tests/desktop.mjs --personal && node tests/desktop.mjs --m31"
   },

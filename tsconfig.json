@@ -26,6 +26,8 @@
     "tools/m32-view.tsx",
     "tools/m331-pilot.tsx",
     "tools/m331-refine.tsx",
+    "tools/m34-answer.tsx",
+    "tools/m34-report.tsx",
     "vite.config.ts"
   ]
 }

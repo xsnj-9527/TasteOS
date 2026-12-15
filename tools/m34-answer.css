@@ -1,0 +1,66 @@
+@import "../src/style.css";
+@import "../src/refine.css";
+
+.review-top {
+  margin: auto;
+  width: min(100%, 1130px);
+  padding: 22px 34px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.review-top strong {
+  font: bold 25px Georgia, serif;
+}
+.m34-main {
+  margin: auto;
+  width: min(100%, 1130px);
+  padding: 0 34px 56px;
+}
+.m34-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-size: 12px;
+  color: var(--muted);
+  background: #fffefa;
+}
+.m34-seal-box {
+  margin: 20px 0;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fffefa;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.m34-seal-hash {
+  font-family: Consolas, "Microsoft YaHei UI", monospace;
+  font-size: 13px;
+  word-break: break-all;
+  color: var(--ink);
+  background: #f3f1ea;
+  padding: 10px 12px;
+  border-radius: 4px;
+}
+.m34-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  margin: 18px 0;
+  padding: 14px 0;
+  border-block: 1px solid var(--line);
+  font-size: 14px;
+}
+@media (max-width: 760px) {
+  .review-top,
+  .m34-main {
+    padding-inline: 16px;
+  }
+}

@@ -2,9 +2,13 @@
 
 让 AI 读懂你的品味。从你喜欢的每一张图片开始。
 
-**当前阶段**　2026-12-15，v0.1 **M3.3.1「高质量审美校准」已完成开发与离线端到端验收**（暂不进入 M3.4/M4，待真机/线下校准体验确认）。已建成 48 组 / 96 张高清精品对照库，完成 DeepSeek `deepseek-flash` 全量九维观察（96/96 有效），落地「只是相对更好（不收藏）」三层反馈、多维覆盖度诊断与工程历史隔离。
+**当前阶段**　2026-12-15，v0.1 **M3.4「留出偏好预测实验」已完成首轮真人盲测与四臂对比评测**（阶段一框架 + 30 组独立留出集 + 120 次 `deepseek-flash` 盲测揭示），结果已归档待审阅后决定是否进入 M4。
 
-**首要体验：M3.3.1 高质量审美校准页**　直接打开 [M3.3.1 高质量审美校准离线页](src-tauri/target/m331-refine.html)（或运行 `npm run review:m331:refine` 重新生成）。页面内嵌 **48 组 96 张精品对照作品**、本机采样色板与 DeepSeek 96 条实测九维观察，复用正式版校准排序与三层反馈机制（`←`/`→` 更喜欢、`1`/`2` 仅相对更好、`B`/`N`/`S`/`Z`），数据独立保存于浏览器，与工程样本和桌面个人档案严格隔离。详见 [M3.3.1 规划与阶段二实测记录](docs/v0.1.md#m331)。
+**首要查看：M3.4 留出偏好预测对比报告**　打开 [M3.4 首轮评测离线报告](src-tauri/target/m34-report.html)（或运行 `npm run build:m34:report -- --dir assets/holdout/v1 --answers <sealed-answers> --predictions docs/m34-v1-predictions-sealed.json` 重新生成）。报告汇总了 16 组明确二选一中 Arm A/B（56.3%）→ Arm C（68.8%）→ Arm D（已答 73.3% / 总 68.8%，含 1 条网络报错）的真实指标、McNemar 检验及退步案例，并单列 5 组「仅相对更好」等非二选一反馈。详见 [M3.4 阶段二实测记录](docs/v0.1.md#m34)。
+
+**30 组留出偏好盲答页**　[M3.4 30 组离线盲答页](src-tauri/target/m34-holdout-answer.html)（`npm run build:m34:answer -- --dir assets/holdout/v1`）与 **M3.3.1 高质量审美校准页** [m331-refine.html](src-tauri/target/m331-refine.html)（`npm run review:m331:refine`）继续保留支持随时复现、重导档案与扩样复测。
+
+**M3.4 留出偏好预测实验工具链**　已具备四库 SHA-256 + dHash 防泄漏审计（`npm run audit:m34 -- --dir assets/holdout/v1`）、双源用户档案脱敏导出（`npm run export:m34:profile` 与校准页内导出）、离线盲答封存页生成（`npm run build:m34:answer`）、物理隔离的 A/B/C/D 预测运行器（`npm run predict:m34`，默认 `--dry-run` 零请求，实跑须显式 `--execute --confirm-budget`）与离线揭示对比报告（`npm run build:m34:report`）。详见 [M3.4 实验基础设施与流程](docs/v0.1.md#m34)。
 
 **完整 96 图离线预览画廊**　打开 [M3.3.1 完整图库离线画廊](src-tauri/target/m331-v1-gallery.html)（或运行 `npm run review:m331:v1` 重新生成）可分方向（平面海报 / 网页设计 / 品牌包装 / 摄影各 12 组）逐组全屏 `1:1` 审阅全部 48 组 96 张精品样图。首批 8 组 16 张标杆样图画廊仍保留在 [首批精品对照预览画廊](src-tauri/target/m331-pilot-gallery.html)（`npm run review:m331`）。运行 `npm run audit:m331` 可核对工程库与高质量校准库的精确多维覆盖度审计。
 
@@ -104,4 +108,4 @@ npm run test:desktop
 
 ## 后续计划
 
-[M2.5 真人盲评与账单核对](docs/m25-checks.md)及 [M3.1 遗留验证项](docs/m31-checks.md)可独立继续。[M3.3.1 高质量审美校准](docs/v0.1.md#m331) 阶段一（16 张标杆样图画廊）与阶段二（96 张精品题库、DeepSeek 实测、三层反馈隔离与离线校准页）均已完成开发；待真实校准体验最终确认后，按 [M3.4 留出预测实验](docs/v0.1.md#m34)（留出集严格与工程库、校准库隔离）推进至 M4（旧卡兼容与创作应用）及 M5（创作效果评估）。更换平台、外发用户图片或改变产品定位前先与项目所有者确认。
+[M2.5 真人盲评与账单核对](docs/m25-checks.md)及 [M3.1 遗留验证项](docs/m31-checks.md)可独立继续。[M3.3.1 高质量审美校准](docs/v0.1.md#m331) 与 [M3.4 留出偏好预测实验](docs/v0.1.md#m34) 首轮真人评测均已完成；后续可引入桌面真实收藏大库开展 M3.4 复测，或推进至 M4（旧卡兼容与创作应用）及 M5（创作效果评估）。更换平台、外发用户图片或改变产品定位前先与项目所有者确认。

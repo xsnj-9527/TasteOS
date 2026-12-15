@@ -1,0 +1,132 @@
+@import "../src/style.css";
+
+.review-top {
+  margin: auto;
+  width: min(100%, 1180px);
+  padding: 22px 34px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.review-top strong {
+  font: bold 25px Georgia, serif;
+}
+.m34-rep {
+  margin: auto;
+  width: min(100%, 1180px);
+  padding: 12px 34px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.m34-banner {
+  padding: 16px 20px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fffefa;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.m34-seals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  font-family: Consolas, "Microsoft YaHei UI", monospace;
+  font-size: 12px;
+  color: var(--muted);
+}
+.m34-breakdown {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding: 14px 0;
+  border-block: 1px solid var(--line);
+  font-size: 14px;
+}
+.m34-table-wrap {
+  overflow-x: auto;
+}
+.m34-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.m34-table th,
+.m34-table td {
+  border-bottom: 1px solid var(--line);
+  padding: 12px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+.m34-table th {
+  font-weight: 600;
+  color: var(--muted);
+  font-size: 13px;
+}
+.m34-comp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.m34-comp-card {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fffefa;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.m34-delta {
+  font: 600 22px/1.3 var(--serif);
+}
+.m34-case {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 20px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+.m34-case-imgs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.m34-case-imgs figure {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.m34-case-imgs img {
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: contain;
+  background: #eeece6;
+  border: 2px solid transparent;
+  border-radius: 4px;
+}
+.m34-case-imgs img.chosen {
+  border-color: var(--accent);
+}
+.m34-case-imgs figcaption {
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+}
+@media (max-width: 900px) {
+  .m34-comp-grid {
+    grid-template-columns: 1fr;
+  }
+  .m34-case {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .review-top,
+  .m34-rep {
+    padding-inline: 16px;
+  }
+}

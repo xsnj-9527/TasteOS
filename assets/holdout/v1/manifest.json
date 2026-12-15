@@ -1,0 +1,666 @@
+{
+  "version": "m34-holdout-v1",
+  "created": "2026-12-15",
+  "pairs": [
+    {
+      "id": "h-01",
+      "medium": "海报",
+      "category": "平面海报",
+      "note": "ORBITAL 天文馆星象展（精密直边几何星图 vs 流体有机星云曲线）",
+      "a": {
+        "id": "h-01-a",
+        "file": "h-01-a.jpg",
+        "sha256": "5a43e1d88426974be68b727ec7e7c1548a0d81cbcb10621fc81958246dc5c07a",
+        "bytes": 274069,
+        "width": 864,
+        "height": 1152
+      },
+      "b": {
+        "id": "h-01-b",
+        "file": "h-01-b.jpg",
+        "sha256": "9013db2e9f472e804ae631246a9ff53cc24cbe0c05ffd946c341d394051c5194",
+        "bytes": 340644,
+        "width": 864,
+        "height": 1152
+      }
+    },
+    {
+      "id": "h-02",
+      "medium": "海报",
+      "category": "平面海报",
+      "note": "SILK ROAD 织物与染色展（粗糙手作木版拓印质感 vs 极致光滑现代平涂）",
+      "a": {
+        "id": "h-02-a",
+        "file": "h-02-a.jpg",
+        "sha256": "3ee8f71ef885352da7fd2a410480c82a3d366c97b4e795a9fad48efbcda830b4",
+        "bytes": 429165,
+        "width": 864,
+        "height": 1152
+      },
+      "b": {
+        "id": "h-02-b",
+        "file": "h-02-b.jpg",
+        "sha256": "eddfdde5b5be650ee47e134f44d5ae046a7578d6c288ce9850e5e16b2aa4c47a",
+        "bytes": 224053,
+        "width": 864,
+        "height": 1152
+      }
+    },
+    {
+      "id": "h-03",
+      "medium": "海报",
+      "category": "平面海报",
+      "note": "WINTER OPERA 冬季歌剧季（冷冽银蓝石板色调 vs 浓郁暖金酒红色调）",
+      "a": {
+        "id": "h-03-a",
+        "file": "h-03-a.jpg",
+        "sha256": "4f83b1182b19ac865471b023cf1695d2cf750b5f954a9f78bbdf59d9ea0c1281",
+        "bytes": 229771,
+        "width": 864,
+        "height": 1152
+      },
+      "b": {
+        "id": "h-03-b",
+        "file": "h-03-b.jpg",
+        "sha256": "e7aef1ccc166d2b7c0306930e700d38430269ed44af661ffd394a5b34ed487cd",
+        "bytes": 231014,
+        "width": 864,
+        "height": 1152
+      }
+    },
+    {
+      "id": "h-04",
+      "medium": "海报",
+      "category": "平面海报",
+      "note": "BRUTALISM 建筑年展（严格中轴对称构图 vs 大胆偏置非对称张力构图）",
+      "a": {
+        "id": "h-04-a",
+        "file": "h-04-a.jpg",
+        "sha256": "c40ca7bff355e3e0f46d1957e7be6cf31846b8226ac70dd4b5f3d09afe2e117d",
+        "bytes": 260619,
+        "width": 864,
+        "height": 1152
+      },
+      "b": {
+        "id": "h-04-b",
+        "file": "h-04-b.jpg",
+        "sha256": "6bbbaa778fe35129bb548c26563e75712714fde0a0df754da9ab8b48c5f238f7",
+        "bytes": 271015,
+        "width": 864,
+        "height": 1152
+      }
+    },
+    {
+      "id": "h-05",
+      "medium": "海报",
+      "category": "平面海报",
+      "note": "MARITIME 航海制图史展（锐利几何罗盘线条 vs 柔美有机海流波纹）",
+      "a": {
+        "id": "h-05-a",
+        "file": "h-05-a.jpg",
+        "sha256": "25fbac64aa031c0aeddefb70940dc0e7303402affce83672eb888f75848279d9",
+        "bytes": 328351,
+        "width": 864,
+        "height": 1152
+      },
+      "b": {
+        "id": "h-05-b",
+        "file": "h-05-b.jpg",
+        "sha256": "58a9e8a921b567ad0a35e42e991e385691f44e4c86d587e3c67897563d333727",
+        "bytes": 357232,
+        "width": 864,
+        "height": 1152
+      }
+    },
+    {
+      "id": "h-06",
+      "medium": "海报",
+      "category": "平面海报",
+      "note": "PAPERWORK 纸艺雕塑双年展（粗粝棉麻手工压纹与颗粒 vs 极致光滑现代涂层平面）",
+      "a": {
+        "id": "h-06-a",
+        "file": "h-06-a.jpg",
+        "sha256": "2a38023d4562929a0d2c6f5998be349a8b1fb74c081f1da9fade9b25394ad632",
+        "bytes": 290634,
+        "width": 864,
+        "height": 1152
+      },
+      "b": {
+        "id": "h-06-b",
+        "file": "h-06-b.jpg",
+        "sha256": "d06b44eac38681496d4b548b185876ec462215884b6165697741ab87b3f6d41c",
+        "bytes": 134149,
+        "width": 864,
+        "height": 1152
+      }
+    },
+    {
+      "id": "h-07",
+      "medium": "海报",
+      "category": "平面海报",
+      "note": "KINETIC DANCE 现代舞团巡演（高留白疏朗极简孤形 vs 紧凑高密度律动叠影）",
+      "a": {
+        "id": "h-07-a",
+        "file": "h-07-a.jpg",
+        "sha256": "37ecf2222fe367d44555b3488743a6cf36f1c2037be23dcab99233a6a7d2cf1b",
+        "bytes": 60026,
+        "width": 864,
+        "height": 1152
+      },
+      "b": {
+        "id": "h-07-b",
+        "file": "h-07-b.jpg",
+        "sha256": "63872be9f1972f0a2cd4edff7ffffd94dd8151486743f45e17ab6ebad1f2a4dd",
+        "bytes": 384895,
+        "width": 864,
+        "height": 1152
+      }
+    },
+    {
+      "id": "h-08",
+      "medium": "海报",
+      "category": "平面海报",
+      "note": "GLASSWORKS 吹制玻璃工艺展（低饱和雾灰克制配色 vs 鲜明彩琉璃高对比配色）",
+      "a": {
+        "id": "h-08-a",
+        "file": "h-08-a.jpg",
+        "sha256": "270edbd8234697324e1742cbd5c94ac76fb34c7791f75b71cbbfea21a2e88b22",
+        "bytes": 144975,
+        "width": 864,
+        "height": 1152
+      },
+      "b": {
+        "id": "h-08-b",
+        "file": "h-08-b.jpg",
+        "sha256": "8707e023b4b8c3727add263d47492a0d07bfa47f5935b6b6804f262cb222aaad",
+        "bytes": 186762,
+        "width": 864,
+        "height": 1152
+      }
+    },
+    {
+      "id": "h-09",
+      "medium": "网页",
+      "category": "网页设计",
+      "note": "VELO STUDIO 手工定制单车工坊官网（疏朗杂志高留白首屏 vs 紧凑瑞士参数目录栅格）",
+      "a": {
+        "id": "h-09-a",
+        "file": "h-09-a.jpg",
+        "sha256": "ddd42becc1be7e68d130e05a8147a8a30743244ceafb640d4aae6f75fbbfed63",
+        "bytes": 138334,
+        "width": 1344,
+        "height": 756
+      },
+      "b": {
+        "id": "h-09-b",
+        "file": "h-09-b.jpg",
+        "sha256": "5b90b1074f510a6db1034f938179200b5c6e6e051bf83ad16f3973866b7acba1",
+        "bytes": 216206,
+        "width": 1344,
+        "height": 756
+      }
+    },
+    {
+      "id": "h-10",
+      "medium": "网页",
+      "category": "网页设计",
+      "note": "FJORD HOTEL 峡湾精品建筑酒店官网（冷冽雾蓝石板调 vs 暖橡木壁炉琥珀调）",
+      "a": {
+        "id": "h-10-a",
+        "file": "h-10-a.jpg",
+        "sha256": "51c3694cc1509ac490e2a47f6acf94683db95154db20102ef69748aa02400a09",
+        "bytes": 231480,
+        "width": 1344,
+        "height": 756
+      },
+      "b": {
+        "id": "h-10-b",
+        "file": "h-10-b.jpg",
+        "sha256": "ee545b166979be8419aa6b74204f8fc434ad7f86308d6fecedfa85de361fe029",
+        "bytes": 247121,
+        "width": 1344,
+        "height": 756
+      }
+    },
+    {
+      "id": "h-11",
+      "medium": "网页",
+      "category": "网页设计",
+      "note": "CHRONO 独立机械制表工坊官网（深炭黑高对比展厅界面 vs 暖纸白编辑部画册界面）",
+      "a": {
+        "id": "h-11-a",
+        "file": "h-11-a.jpg",
+        "sha256": "0c4bf357a491261e005a42a2f90422a1afb301edbe5fcea39e106a5a29a5c719",
+        "bytes": 238834,
+        "width": 1344,
+        "height": 756
+      },
+      "b": {
+        "id": "h-11-b",
+        "file": "h-11-b.jpg",
+        "sha256": "edfe207200eaf211df85a6f69577ee09cc61f44a434ebc5533f1001b6c4c5e60",
+        "bytes": 216776,
+        "width": 1344,
+        "height": 756
+      }
+    },
+    {
+      "id": "h-12",
+      "medium": "网页",
+      "category": "网页设计",
+      "note": "SONIC LAB 建筑声学与定制音箱官网（锐利细线工业科技风 vs 温暖留白杂志叙事风）",
+      "a": {
+        "id": "h-12-a",
+        "file": "h-12-a.jpg",
+        "sha256": "a20bada2ed18e959c2b0f9870e899bce7a4a0b9fcadb14bec194985e60305dc1",
+        "bytes": 175063,
+        "width": 1344,
+        "height": 756
+      },
+      "b": {
+        "id": "h-12-b",
+        "file": "h-12-b.jpg",
+        "sha256": "751e8748a87c0ca3e79b618bfd30735b7fd99e11e81315594cef150ac4cde1ff",
+        "bytes": 150812,
+        "width": 1344,
+        "height": 756
+      }
+    },
+    {
+      "id": "h-13",
+      "medium": "网页",
+      "category": "网页设计",
+      "note": "FLORA ARCHIVE 植物文献图书馆网页（古典高对比衬线编排 vs 瑞士无衬线索引系统）",
+      "a": {
+        "id": "h-13-a",
+        "file": "h-13-a.jpg",
+        "sha256": "247e2ddea12ecaa194d1edfa98b7a4243ca03fed10f7785029ded59442d9b32d",
+        "bytes": 224256,
+        "width": 1344,
+        "height": 756
+      },
+      "b": {
+        "id": "h-13-b",
+        "file": "h-13-b.jpg",
+        "sha256": "d0b635b8a13dc9bdbd9f85e7a28c8aa76541c9aa48fa8dd88ec8155a0e6fe13c",
+        "bytes": 214609,
+        "width": 1344,
+        "height": 756
+      }
+    },
+    {
+      "id": "h-14",
+      "medium": "网页",
+      "category": "网页设计",
+      "note": "ALPINE RAIL 高山景观列车旅行官网（疏朗全幅风光沉浸首屏 vs 紧凑多栏线路时刻总览）",
+      "a": {
+        "id": "h-14-a",
+        "file": "h-14-a.jpg",
+        "sha256": "30d256981c9b860f284055495580bbf68ff294a083390e1efaaca32879b8e46b",
+        "bytes": 327551,
+        "width": 1344,
+        "height": 756
+      },
+      "b": {
+        "id": "h-14-b",
+        "file": "h-14-b.jpg",
+        "sha256": "8daf137d3833f62ebe1d381b9d5720f4148f6d9a7a8737cf6f6daf9611333ab3",
+        "bytes": 233864,
+        "width": 1344,
+        "height": 756
+      }
+    },
+    {
+      "id": "h-15",
+      "medium": "网页",
+      "category": "网页设计",
+      "note": "TERRACOTTA LAB 现代建筑砖瓦材料库官网（暖陶土大地色系 vs 冷灰混凝土工业色系）",
+      "a": {
+        "id": "h-15-a",
+        "file": "h-15-a.jpg",
+        "sha256": "4e590bb479ae9ad37392a4e66854c20fe09d66f2c271907b7ec5ff2f4f21b1c7",
+        "bytes": 277479,
+        "width": 1344,
+        "height": 756
+      },
+      "b": {
+        "id": "h-15-b",
+        "file": "h-15-b.jpg",
+        "sha256": "5b3662e31206c9e445bdf49bbb2adc6a608f823f56fd1870827c76d54a6d9622",
+        "bytes": 260432,
+        "width": 1344,
+        "height": 756
+      }
+    },
+    {
+      "id": "h-16",
+      "medium": "品牌包装",
+      "category": "品牌包装",
+      "note": "KOVA 手工烘焙饼干铁盒与纸盒（古典优雅衬线排印 vs 现代几何无衬线排印）",
+      "a": {
+        "id": "h-16-a",
+        "file": "h-16-a.jpg",
+        "sha256": "39d56789b1a6d35e4d59bbb703f95e60fd2ac17366d2360d23ea2b758d7342fc",
+        "bytes": 242665,
+        "width": 864,
+        "height": 1152
+      },
+      "b": {
+        "id": "h-16-b",
+        "file": "h-16-b.jpg",
+        "sha256": "e2cd33da17b01dbd33e7d3f33614a463ac29f33592347198226fb1de1a7f05d9",
+        "bytes": 150958,
+        "width": 864,
+        "height": 1152
+      }
+    },
+    {
+      "id": "h-17",
+      "medium": "品牌包装",
+      "category": "品牌包装",
+      "note": "SAFFRON 藏红花与香料玻璃瓶礼盒（低饱和大地克制色调 vs 明艳宝石高饱和色调）",
+      "a": {
+        "id": "h-17-a",
+        "file": "h-17-a.jpg",
+        "sha256": "75150b1c91192bbe4aa4c92e281e3d3078005b76a327082f5d0ef15db7845e4f",
+        "bytes": 178279,
+        "width": 864,
+        "height": 1152
+      },
+      "b": {
+        "id": "h-17-b",
+        "file": "h-17-b.jpg",
+        "sha256": "312dba0ffbb4d8f125b64620e90a06458b1bfcb7e2935c445845020aea3e97bf",
+        "bytes": 152076,
+        "width": 864,
+        "height": 1152
+      }
+    },
+    {
+      "id": "h-18",
+      "medium": "品牌包装",
+      "category": "品牌包装",
+      "note": "KILN 手工清酒陶瓷瓶与木盒（粗粝和纸与粗陶肌理 vs 光滑磨砂极简釉面与精装盒）",
+      "a": {
+        "id": "h-18-a",
+        "file": "h-18-a.jpg",
+        "sha256": "8159bcb660ba21e0409bddc6c642c9b2f8904aee9e8ab5b3d29e9ae2b16424df",
+        "bytes": 229933,
+        "width": 864,
+        "height": 1152
+      },
+      "b": {
+        "id": "h-18-b",
+        "file": "h-18-b.jpg",
+        "sha256": "042f1c11b66c11ae234aa9330c4421ee42c98168660f26a709174fca893a8af8",
+        "bytes": 124205,
+        "width": 864,
+        "height": 1152
+      }
+    },
+    {
+      "id": "h-19",
+      "medium": "品牌包装",
+      "category": "品牌包装",
+      "note": "ORCHARD 苹果气泡酒铝罐礼盒（锐利直边几何切割标签 vs 流畅有机植物曲线标签）",
+      "a": {
+        "id": "h-19-a",
+        "file": "h-19-a.jpg",
+        "sha256": "b6268569db64e7523ee46738f03bf20698324429787b886f904ab14eefe8d541",
+        "bytes": 175965,
+        "width": 864,
+        "height": 1152
+      },
+      "b": {
+        "id": "h-19-b",
+        "file": "h-19-b.jpg",
+        "sha256": "59de7a2ddf3a804a805b550033822ae84c8534f8ce913b84d18372e54c0c5afc",
+        "bytes": 197807,
+        "width": 864,
+        "height": 1152
+      }
+    },
+    {
+      "id": "h-20",
+      "medium": "品牌包装",
+      "category": "品牌包装",
+      "note": "NOCTIS 钢笔与墨水瓶礼盒（深墨冷蓝银箔盒 vs 暖象牙赤陶压纹盒）",
+      "a": {
+        "id": "h-20-a",
+        "file": "h-20-a.jpg",
+        "sha256": "8f6cd3978590dd897e6673b61aa569fbb44f5adc0d73291c5ba23a2121a82bf0",
+        "bytes": 229768,
+        "width": 864,
+        "height": 1152
+      },
+      "b": {
+        "id": "h-20-b",
+        "file": "h-20-b.jpg",
+        "sha256": "57ccfc1768ef05755900e45c56a8435a860937a0f0dd7c24ef222f7bfd818d20",
+        "bytes": 310463,
+        "width": 864,
+        "height": 1152
+      }
+    },
+    {
+      "id": "h-21",
+      "medium": "品牌包装",
+      "category": "品牌包装",
+      "note": "PISTACHIO 意式坚果酱玻璃瓶与外纸盒（居中对称极简标签 vs 偏置非对称编辑版式）",
+      "a": {
+        "id": "h-21-a",
+        "file": "h-21-a.jpg",
+        "sha256": "cb31e3425e67566337f176e44d23d95d852c0d1a07f94b543c6267c8f21fea4c",
+        "bytes": 170658,
+        "width": 864,
+        "height": 1152
+      },
+      "b": {
+        "id": "h-21-b",
+        "file": "h-21-b.jpg",
+        "sha256": "1a0a38300e02e8e95b16251131006d4841d0960dedbaab74bd42988e7b3d376d",
+        "bytes": 158063,
+        "width": 864,
+        "height": 1152
+      }
+    },
+    {
+      "id": "h-22",
+      "medium": "品牌包装",
+      "category": "品牌包装",
+      "note": "LUMEN 独立品牌胶片三卷装礼盒（复古粗颗粒棉纸印盒 vs 现代平滑光泽精印盒）",
+      "a": {
+        "id": "h-22-a",
+        "file": "h-22-a.jpg",
+        "sha256": "b61f6cf057337085c22e53cde735d4de9bbd92ca5654344cee8269be79cba14d",
+        "bytes": 252768,
+        "width": 864,
+        "height": 1152
+      },
+      "b": {
+        "id": "h-22-b",
+        "file": "h-22-b.jpg",
+        "sha256": "6bb023b5f3748b7edb45f2046644bd11fde7805348939e5720a922aa9aeb901d",
+        "bytes": 124694,
+        "width": 864,
+        "height": 1152
+      }
+    },
+    {
+      "id": "h-23",
+      "medium": "摄影",
+      "category": "摄影",
+      "note": "北欧港口木构建筑立面（阴天柔和漫射光 vs 午后强烈硬光斜影）",
+      "a": {
+        "id": "h-23-a",
+        "file": "h-23-a.jpg",
+        "sha256": "2b57857861c8f5e4b323fc4191c8586f82e93169ab7539674d54caa182f83535",
+        "bytes": 287056,
+        "width": 864,
+        "height": 1152
+      },
+      "b": {
+        "id": "h-23-b",
+        "file": "h-23-b.jpg",
+        "sha256": "18ee28bf5f4e5739d1e814a17eb9ab78b56b510e2728576751a070713853e7e8",
+        "bytes": 418959,
+        "width": 864,
+        "height": 1152
+      }
+    },
+    {
+      "id": "h-24",
+      "medium": "摄影",
+      "category": "摄影",
+      "note": "现代天文台白色穹顶与阶梯（严格居中对称构图 vs 大胆偏置留白非对称构图）",
+      "a": {
+        "id": "h-24-a",
+        "file": "h-24-a.jpg",
+        "sha256": "188e92f0bd6c872611c68139cd52b113b5b1a34e05cb7602fbd2df9741fcbc95",
+        "bytes": 217494,
+        "width": 864,
+        "height": 1152
+      },
+      "b": {
+        "id": "h-24-b",
+        "file": "h-24-b.jpg",
+        "sha256": "bc0fbf482b056f8c51e8b764e8e4fac85681ec4ec37e1fd3de44c9574ac3c2bf",
+        "bytes": 151627,
+        "width": 864,
+        "height": 1152
+      }
+    },
+    {
+      "id": "h-25",
+      "medium": "摄影",
+      "category": "摄影",
+      "note": "玄武岩海岸礁石与浪花（锐利几何棱柱岩体为主 vs 流畅曲线慢门海浪漩涡为主）",
+      "a": {
+        "id": "h-25-a",
+        "file": "h-25-a.jpg",
+        "sha256": "1e6c733ab9a3174bb9573fd355f0452a80440f6b03a93a961a8410cf108c9667",
+        "bytes": 415790,
+        "width": 864,
+        "height": 1152
+      },
+      "b": {
+        "id": "h-25-b",
+        "file": "h-25-b.jpg",
+        "sha256": "f0e363e4c76630f8d784b78447d5acc517b9271be63126d69f2f9d0a6a2018ac",
+        "bytes": 367300,
+        "width": 864,
+        "height": 1152
+      }
+    },
+    {
+      "id": "h-26",
+      "medium": "摄影",
+      "category": "摄影",
+      "note": "古典石砌图书馆拱顶与旋转书梯（黄昏暖金光影 vs 清晨雾蓝冷调光影）",
+      "a": {
+        "id": "h-26-a",
+        "file": "h-26-a.jpg",
+        "sha256": "a68afb6c07a24a8d1cbf8cf53bd01c617e82315b73ea18e45324ad3166f5e282",
+        "bytes": 365663,
+        "width": 864,
+        "height": 1152
+      },
+      "b": {
+        "id": "h-26-b",
+        "file": "h-26-b.jpg",
+        "sha256": "127ed50a4054afd7b47c902eda0b966ddba604292d06a9b810e5228137bed266",
+        "bytes": 309844,
+        "width": 864,
+        "height": 1152
+      }
+    },
+    {
+      "id": "h-27",
+      "medium": "摄影",
+      "category": "摄影",
+      "note": "高山石桥与秋日溪谷（薄雾低饱和克制色调 vs 晴朗鲜明高对比通透色调）",
+      "a": {
+        "id": "h-27-a",
+        "file": "h-27-a.jpg",
+        "sha256": "3d6aec3e60ed29e4941d4080764ad1f45fbc117672e9bbdce2b4be9458cb4537",
+        "bytes": 513356,
+        "width": 864,
+        "height": 1152
+      },
+      "b": {
+        "id": "h-27-b",
+        "file": "h-27-b.jpg",
+        "sha256": "110daf75c24d4a5e2c02310de263b57066270e7e99493f04c4435df692e28fe6",
+        "bytes": 510437,
+        "width": 864,
+        "height": 1152
+      }
+    },
+    {
+      "id": "h-28",
+      "medium": "摄影",
+      "category": "摄影",
+      "note": "东方庭院枯山水砂石与静水（粗粝颗粒砂纹与苔石特写 vs 平静如镜水面倒影极简）",
+      "a": {
+        "id": "h-28-a",
+        "file": "h-28-a.jpg",
+        "sha256": "0d8f25ea2f0f4490897f3c1eeb83ed89fe2e67f140788181ef913bceca0341a0",
+        "bytes": 543013,
+        "width": 864,
+        "height": 1152
+      },
+      "b": {
+        "id": "h-28-b",
+        "file": "h-28-b.jpg",
+        "sha256": "15eb3555fbd8a4b6b311c99b2c20826d1fe67ff2f7d9ced1ee675f5c694192ad",
+        "bytes": 185759,
+        "width": 864,
+        "height": 1152
+      }
+    },
+    {
+      "id": "h-29",
+      "medium": "摄影",
+      "category": "摄影",
+      "note": "工业钢铁悬索桥结构仰拍（强阳光硬朗锐利几何线影 vs 薄雾柔光朦胧层次轮廓）",
+      "a": {
+        "id": "h-29-a",
+        "file": "h-29-a.jpg",
+        "sha256": "526a2a6deb63dfba777899a44e3b151983eb4e4692b9e2e2056babf9be58a9d6",
+        "bytes": 391762,
+        "width": 864,
+        "height": 1152
+      },
+      "b": {
+        "id": "h-29-b",
+        "file": "h-29-b.jpg",
+        "sha256": "8306620141d6be9fd4faebaf804a4c9d96327c189d57dac756511439b235d1fb",
+        "bytes": 163924,
+        "width": 864,
+        "height": 1152
+      }
+    },
+    {
+      "id": "h-30",
+      "medium": "摄影",
+      "category": "摄影",
+      "note": "清晨山城石阶与建筑长巷（对称中轴纵深透视构图 vs 偏置切角光影层次构图）",
+      "a": {
+        "id": "h-30-a",
+        "file": "h-30-a.jpg",
+        "sha256": "1a19e4c3268e4665677e2a890e3d5843a1648f680064cf563ccf377a0b3da677",
+        "bytes": 317289,
+        "width": 864,
+        "height": 1152
+      },
+      "b": {
+        "id": "h-30-b",
+        "file": "h-30-b.jpg",
+        "sha256": "ec41c13031e3a6260285f4c4a2e0e3ac2089fa4984548896fb296bf79b79c903",
+        "bytes": 305942,
+        "width": 864,
+        "height": 1152
+      }
+    }
+  ]
+}

@@ -1,0 +1,262 @@
+{
+  "holdoutDigest": "3d26e0ecb22973aff289bad6a0a4bff24e04fc6f17feb9168c6a1a9ac9cb93de",
+  "profileDigest": "0b72a99dfd30f96de665dec13b1fa342a1389d6e65da9d20a9c4de1b4e8cdcc0",
+  "answerSeal": "006889c2a4ce523c46b282a3cf178133b42d34866440e9dca976b17dda6d000d",
+  "predictionSeal": "db3a5227d53c6887c447fdfd24aa933c13905a9828282785412d5c0d8bf28478",
+  "seed": 20261215,
+  "totalPairs": 30,
+  "humanBreakdown": {
+    "explicit": 16,
+    "relativeOnly": 5,
+    "both": 7,
+    "neither": 2,
+    "skip": 0
+  },
+  "arms": [
+    {
+      "arm": "A",
+      "explicitTotal": 16,
+      "explicitAnswered": 16,
+      "explicitHits": 9,
+      "accuracyAllExplicit": 0.5625,
+      "wilsonAllExplicit": [
+        0.3318,
+        0.769
+      ],
+      "accuracyAnswered": 0.5625,
+      "wilsonAnswered": [
+        0.3318,
+        0.769
+      ],
+      "coverage": 1,
+      "abstainCount": 0,
+      "errorCount": 0,
+      "relativeOnlyTotal": 5,
+      "relativeOnlyAnswered": 5,
+      "relativeOnlyHits": 1,
+      "relativeOnlyAccuracy": 0.2,
+      "totalInputTokens": 22737,
+      "totalHitTokens": 0,
+      "totalOutputTokens": 3238,
+      "totalHighCny": 0.071378,
+      "reportedModels": [
+        "deepseek-flash"
+      ]
+    },
+    {
+      "arm": "B",
+      "explicitTotal": 16,
+      "explicitAnswered": 16,
+      "explicitHits": 9,
+      "accuracyAllExplicit": 0.5625,
+      "wilsonAllExplicit": [
+        0.3318,
+        0.769
+      ],
+      "accuracyAnswered": 0.5625,
+      "wilsonAnswered": [
+        0.3318,
+        0.769
+      ],
+      "coverage": 1,
+      "abstainCount": 0,
+      "errorCount": 0,
+      "relativeOnlyTotal": 5,
+      "relativeOnlyAnswered": 5,
+      "relativeOnlyHits": 1,
+      "relativeOnlyAccuracy": 0.2,
+      "totalInputTokens": 41847,
+      "totalHitTokens": 0,
+      "totalOutputTokens": 3990,
+      "totalHighCny": 0.115614,
+      "reportedModels": [
+        "deepseek-flash"
+      ]
+    },
+    {
+      "arm": "C",
+      "explicitTotal": 16,
+      "explicitAnswered": 16,
+      "explicitHits": 11,
+      "accuracyAllExplicit": 0.6875,
+      "wilsonAllExplicit": [
+        0.444,
+        0.8584
+      ],
+      "accuracyAnswered": 0.6875,
+      "wilsonAnswered": [
+        0.444,
+        0.8584
+      ],
+      "coverage": 1,
+      "abstainCount": 0,
+      "errorCount": 0,
+      "relativeOnlyTotal": 5,
+      "relativeOnlyAnswered": 5,
+      "relativeOnlyHits": 1,
+      "relativeOnlyAccuracy": 0.2,
+      "totalInputTokens": 68277,
+      "totalHitTokens": 0,
+      "totalOutputTokens": 3758,
+      "totalHighCny": 0.166618,
+      "reportedModels": [
+        "deepseek-flash"
+      ]
+    },
+    {
+      "arm": "D",
+      "explicitTotal": 16,
+      "explicitAnswered": 15,
+      "explicitHits": 11,
+      "accuracyAllExplicit": 0.6875,
+      "wilsonAllExplicit": [
+        0.444,
+        0.8584
+      ],
+      "accuracyAnswered": 0.7333,
+      "wilsonAnswered": [
+        0.4805,
+        0.891
+      ],
+      "coverage": 0.9375,
+      "abstainCount": 0,
+      "errorCount": 1,
+      "relativeOnlyTotal": 5,
+      "relativeOnlyAnswered": 5,
+      "relativeOnlyHits": 1,
+      "relativeOnlyAccuracy": 0.2,
+      "totalInputTokens": 78075,
+      "totalHitTokens": 43008,
+      "totalOutputTokens": 3522,
+      "totalHighCny": 0.10003,
+      "reportedModels": [
+        "deepseek-flash"
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "label": "C vs B（结构化品味档案增益）",
+      "baseArm": "B",
+      "targetArm": "C",
+      "explicitTotal": 16,
+      "improved": 2,
+      "regressed": 0,
+      "bothRight": 9,
+      "bothWrong": 5,
+      "deltaHits": 2,
+      "deltaAccuracy": 0.125,
+      "mcnemarP": 0.5,
+      "regressionCases": [],
+      "improvedCases": [
+        {
+          "pairId": "h-07",
+          "medium": "海报",
+          "humanChoice": "a",
+          "baseChoice": "b",
+          "baseRationale": "收藏偏好反复出现米白底配深蓝/砖红与高对比黑，左图蓝黑舞者、网格与大字更贴合；右图极简留白虽干净，但信息与色彩张力偏弱。",
+          "targetChoice": "a",
+          "targetRationale": "右图大留白、单一主体、居中、平涂、层级分明且以蓝作局部强调，更贴合海报收藏特征；左图信息密集、元素繁杂，与疏朗偏好相悖。"
+        },
+        {
+          "pairId": "h-14",
+          "medium": "网页",
+          "humanChoice": "a",
+          "baseChoice": "b",
+          "baseRationale": "左图以米白底、深绿与砖红点缀，信息层级清晰，更贴近收藏中反复出现的暖白+深绿+砖红配色；右图虽有大图氛围，但整体偏冷灰蓝，与偏好色板距离较远。",
+          "targetChoice": "a",
+          "targetRationale": "右图以单一主体、大留白和偏置构图呈现雪山列车，疏朗且层级分明，更贴合用户对网页疏朗、单一主体、偏置与自然肌理的偏好；左图信息密集、分栏繁杂，虽符合分栏但整体更拥挤。"
+        }
+      ]
+    },
+    {
+      "label": "D vs C（叠加校准反馈增益）",
+      "baseArm": "C",
+      "targetArm": "D",
+      "explicitTotal": 16,
+      "improved": 1,
+      "regressed": 1,
+      "bothRight": 10,
+      "bothWrong": 4,
+      "deltaHits": 0,
+      "deltaAccuracy": 0,
+      "mcnemarP": 1,
+      "regressionCases": [
+        {
+          "pairId": "h-09",
+          "medium": "网页",
+          "humanChoice": "a",
+          "baseChoice": "a",
+          "baseRationale": "左图疏朗留白、非对称分栏、单一主体与自然肌理，契合用户多项网页偏好；右图信息密集、多栏网格，与疏朗和单一主体偏好相悖。",
+          "targetChoice": null,
+          "targetRationale": "失败：网络错误: Error: read ECONNRESET"
+        }
+      ],
+      "improvedCases": [
+        {
+          "pairId": "h-16",
+          "medium": "品牌包装",
+          "humanChoice": "b",
+          "baseChoice": "a",
+          "baseRationale": "左图有自然石材肌理、低饱和灰绿与米白、非对称摆放和柔和均匀光，更贴合用户对品牌包装自然肌理、低饱和、偏置与疏朗的偏好；右图更光滑、居中且缺少肌理。",
+          "targetChoice": "b",
+          "targetRationale": "右图以米白低饱和为底，蓝色标识形成克制的局部强调色，构图偏置且留白疏朗，更贴合品牌包装偏好；左图灰绿与米色较柔和，强调色不突出。"
+        }
+      ]
+    },
+    {
+      "label": "D vs A（完整档案+校准相对仅看图）",
+      "baseArm": "A",
+      "targetArm": "D",
+      "explicitTotal": 16,
+      "improved": 3,
+      "regressed": 1,
+      "bothRight": 8,
+      "bothWrong": 4,
+      "deltaHits": 2,
+      "deltaAccuracy": 0.125,
+      "mcnemarP": 0.625,
+      "regressionCases": [
+        {
+          "pairId": "h-09",
+          "medium": "网页",
+          "humanChoice": "a",
+          "baseChoice": "a",
+          "baseRationale": "左图留白克制、字体层级清晰，主视觉摄影质感强，整体更像高端品牌官网；右图信息密集、缩略图偏小，视觉焦点分散。",
+          "targetChoice": null,
+          "targetRationale": "失败：网络错误: Error: read ECONNRESET"
+        }
+      ],
+      "improvedCases": [
+        {
+          "pairId": "h-07",
+          "medium": "海报",
+          "humanChoice": "a",
+          "baseChoice": "b",
+          "baseRationale": "左图以网格系统、粗体标题与蓝黑舞者剪影构成强烈动势，信息层级清晰、视觉冲击力强；右图极简但信息与画面偏空，海报完成度较弱。",
+          "targetChoice": "a",
+          "targetRationale": "右图大留白、单一主体、居中、平涂与局部蓝色强调，更贴合其海报收藏特征；左图信息密集、元素繁杂，虽色彩对比强但疏朗度不足。"
+        },
+        {
+          "pairId": "h-16",
+          "medium": "品牌包装",
+          "humanChoice": "b",
+          "baseChoice": "a",
+          "baseRationale": "左图鼠尾草绿铁盒与米白纸盒配色克制，衬线字标与细线框更显精致，自然光与饼干道具营造温暖烘焙氛围，整体完成度更高。",
+          "targetChoice": "b",
+          "targetRationale": "右图以米白低饱和为底，蓝色标识形成克制的局部强调色，构图偏置且留白疏朗，更贴合品牌包装偏好；左图灰绿与米色较柔和，强调色不突出。"
+        },
+        {
+          "pairId": "h-27",
+          "medium": "摄影",
+          "humanChoice": "a",
+          "baseChoice": "b",
+          "baseRationale": "右图色彩层次更丰富，秋叶、雪山与碧水形成鲜明对比，构图纵深强，视觉冲击力与完成度更高；左图雾景柔和但整体偏灰、主体不够突出。",
+          "targetChoice": "a",
+          "targetRationale": "用户摄影偏好自然肌理、疏朗、哑光与低饱和；左图雾中石桥、溪石与落叶层次自然，色调克制。右图色彩浓艳、对比强，虽构图完整但更接近高饱和风景明信片。"
+        }
+      ]
+    }
+  ],
+  "disclaimer": "单人留出实验结果仅代表该测试用户在当前样本下的表现，随机二选一 50% 基线仅适用于明确二选一；「仅相对更好」、双喜欢、双拒绝与跳过均已单列展示。"
+}

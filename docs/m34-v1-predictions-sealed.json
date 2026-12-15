@@ -1,0 +1,2925 @@
+{
+  "schema": 1,
+  "holdoutDigest": "3d26e0ecb22973aff289bad6a0a4bff24e04fc6f17feb9168c6a1a9ac9cb93de",
+  "profileDigest": "0b72a99dfd30f96de665dec13b1fa342a1389d6e65da9d20a9c4de1b4e8cdcc0",
+  "seed": 20261215,
+  "model": "deepseek-flash",
+  "sealedAt": 1797338464,
+  "arms": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "predictions": [
+    {
+      "arm": "A",
+      "pairId": "h-01",
+      "swapped": true,
+      "rawChoice": "left",
+      "canonicalChoice": "b",
+      "confidence": "medium",
+      "rationale": "左图以流动的轨道曲线构成主体，线条层次与金白配色统一，留白和字距更克制，整体更具海报的凝练与动感；右图几何星图信息密集、元素偏碎，视觉重心略散。",
+      "citedEvidence": [
+        "左图主体为连续流动的轨道曲线，金白线条层次清晰",
+        "左图上下标题字距宽松、留白充足",
+        "右图中心几何星图与周边星座、角度标注元素密集"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 2348,
+      "usage": {
+        "input": 788,
+        "hits": 0,
+        "output": 114,
+        "highCny": 0.002488
+      }
+    },
+    {
+      "arm": "A",
+      "pairId": "h-02",
+      "swapped": false,
+      "rawChoice": "left",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "左图以细密线纹、套印错位与梭子、梳具等具象元素构成层次丰富的织造意象，复古印刷质感与衬线标题更统一，叙事性和工艺感更强；右图几何块面较硬，细节略显机械。",
+      "citedEvidence": [
+        "左图细密经纬线交织与套印错位形成丰富层次",
+        "左图含梭子、梳具等纺织工具具象元素",
+        "左图衬线标题与米色纸感更统一复古",
+        "右图以硬边色块和粗线为主，细节较机械"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 5640,
+      "usage": {
+        "input": 788,
+        "hits": 0,
+        "output": 136,
+        "highCny": 0.002664
+      }
+    },
+    {
+      "arm": "A",
+      "pairId": "h-03",
+      "swapped": true,
+      "rawChoice": "left",
+      "canonicalChoice": "b",
+      "confidence": "medium",
+      "rationale": "左图暖色舞台与聚光灯形成明确视觉焦点，人物剪影赋予叙事与情绪，层次和对比更丰富；右图冷灰单色虽整洁但较平淡，缺少主体与戏剧张力。",
+      "citedEvidence": [
+        "左图暖红金色调与聚光灯形成强焦点",
+        "左图舞者剪影提供叙事主体",
+        "右图冷灰单色、无人物，视觉层次较平"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 1779,
+      "usage": {
+        "input": 788,
+        "hits": 0,
+        "output": 101,
+        "highCny": 0.002384
+      }
+    },
+    {
+      "arm": "A",
+      "pairId": "h-04",
+      "swapped": true,
+      "rawChoice": "left",
+      "canonicalChoice": "b",
+      "confidence": "medium",
+      "rationale": "左图以斜向仰视的粗野主义建筑局部构图，留白与体块形成强烈张力，红黑米白配色克制，标题层级清晰，整体更具海报的视觉冲击与设计完成度。",
+      "citedEvidence": [
+        "左图建筑局部斜向构图与大面积留白形成对比",
+        "左图红黑米白三色统一，标题与副标题层级清晰",
+        "右图建筑居中对称，构图较满且略显图解化"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 2527,
+      "usage": {
+        "input": 788,
+        "hits": 0,
+        "output": 109,
+        "highCny": 0.002448
+      }
+    },
+    {
+      "arm": "A",
+      "pairId": "h-05",
+      "swapped": false,
+      "rawChoice": "left",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "左图信息层次更丰富，罗盘、三角测量网格与航海仪器构成完整叙事，配色统一、细节精致，海报完成度与视觉张力更高；右图等高线虽简洁但略显单调。",
+      "citedEvidence": [
+        "左图中央罗盘与三角测量网格形成强视觉焦点",
+        "左图航海仪器插画与标注文字层次丰富",
+        "右图仅以等高线纹理为主，信息与层次较单一"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 5286,
+      "usage": {
+        "input": 788,
+        "hits": 0,
+        "output": 103,
+        "highCny": 0.0024
+      }
+    },
+    {
+      "arm": "A",
+      "pairId": "h-06",
+      "swapped": false,
+      "rawChoice": "left",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "左图以真实纸张的层叠、折痕与柔和阴影构成浮雕感，米白底与砖红、灰绿配色克制，留白和字距更精致；右图几何折面较硬，红底与白字对比偏强，整体略显生硬。",
+      "citedEvidence": [
+        "左图纸张边缘、折痕与投影形成真实立体层次",
+        "左图米白底配砖红灰绿，留白与字距更克制",
+        "右图红底白字对比强，几何折面较硬"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 2281,
+      "usage": {
+        "input": 788,
+        "hits": 0,
+        "output": 126,
+        "highCny": 0.002584
+      }
+    },
+    {
+      "arm": "A",
+      "pairId": "h-07",
+      "swapped": true,
+      "rawChoice": "left",
+      "canonicalChoice": "b",
+      "confidence": "high",
+      "rationale": "左图以网格系统、粗体标题与蓝黑舞者剪影构成强烈动势，信息层级清晰、视觉冲击力强；右图极简但信息与画面偏空，海报完成度较弱。",
+      "citedEvidence": [
+        "左图粗体标题与蓝黑配色形成明确层级",
+        "左图舞者剪影与流线交织，动势和节奏感强",
+        "左图含巡演日期、城市等完整海报信息",
+        "右图仅单一舞者与少量文字，画面较空"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 4378,
+      "usage": {
+        "input": 788,
+        "hits": 0,
+        "output": 122,
+        "highCny": 0.002552
+      }
+    },
+    {
+      "arm": "A",
+      "pairId": "h-08",
+      "swapped": false,
+      "rawChoice": "left",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "左图以半透明叠影与克制灰绿配色构成统一层次，留白与细线轮廓更显设计感；右图色彩鲜艳但堆叠略显杂乱，整体精致度稍逊。",
+      "citedEvidence": [
+        "左图半透明玻璃器皿叠影与灰绿单色调",
+        "左图大面积留白与细线轮廓",
+        "右图高饱和多色器皿密集堆叠"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 1489,
+      "usage": {
+        "input": 788,
+        "hits": 0,
+        "output": 98,
+        "highCny": 0.00236
+      }
+    },
+    {
+      "arm": "A",
+      "pairId": "h-09",
+      "swapped": false,
+      "rawChoice": "left",
+      "canonicalChoice": "a",
+      "confidence": "high",
+      "rationale": "左图留白克制、字体层级清晰，主视觉摄影质感强，整体更像高端品牌官网；右图信息密集、缩略图偏小，视觉焦点分散。",
+      "citedEvidence": [
+        "左图大标题与留白形成清晰视觉焦点",
+        "左图自行车摄影光影与材质质感突出",
+        "右图六宫格产品图偏小且文字密集"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 1219,
+      "usage": {
+        "input": 658,
+        "hits": 0,
+        "output": 90,
+        "highCny": 0.002036
+      }
+    },
+    {
+      "arm": "A",
+      "pairId": "h-10",
+      "swapped": true,
+      "rawChoice": "left",
+      "canonicalChoice": "b",
+      "confidence": "medium",
+      "rationale": "左图暖色木石与壁炉营造出更完整的酒店氛围，信息层级清晰、预订入口醒目，底部三栏内容增强可信度；右图冷调极简但留白偏多、视觉重心略散。",
+      "citedEvidence": [
+        "左图暖色壁炉与湖景大图形成强氛围",
+        "左图标题、说明、预订栏与底部三栏层级完整",
+        "右图冷灰调与大面积留白使页面重心偏弱"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 2613,
+      "usage": {
+        "input": 658,
+        "hits": 0,
+        "output": 112,
+        "highCny": 0.002212
+      }
+    },
+    {
+      "arm": "A",
+      "pairId": "h-11",
+      "swapped": false,
+      "rawChoice": "right",
+      "canonicalChoice": "b",
+      "confidence": "medium",
+      "rationale": "右图留白与衬线标题更克制优雅，机芯特写与浅色纸面质感统一，信息层级清晰；左图深色高对比虽精致，但版面偏密、视觉重心略拥挤。",
+      "citedEvidence": [
+        "右图浅色留白与衬线大标题形成清晰层级",
+        "右图机芯特写与纸面质感统一，说明文字简洁",
+        "左图深色版面信息较密，视觉重心偏拥挤"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 2420,
+      "usage": {
+        "input": 658,
+        "hits": 0,
+        "output": 110,
+        "highCny": 0.002196
+      }
+    },
+    {
+      "arm": "A",
+      "pairId": "h-12",
+      "swapped": false,
+      "rawChoice": "right",
+      "canonicalChoice": "b",
+      "confidence": "medium",
+      "rationale": "右图以暖调室内场景、胡桃木音箱与衬线标题营造安静高级的听音氛围，叙事与品牌调性更统一；左图技术参数密集、偏工程仪表感，审美吸引力稍弱。",
+      "citedEvidence": [
+        "右图暖色自然光与木质音箱形成统一的高级家居氛围",
+        "右图大号衬线标题与留白排版强化品牌叙事",
+        "左图以参数表、频响图和工程网格为主，视觉偏技术化"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 1582,
+      "usage": {
+        "input": 658,
+        "hits": 0,
+        "output": 114,
+        "highCny": 0.002228
+      }
+    },
+    {
+      "arm": "A",
+      "pairId": "h-13",
+      "swapped": false,
+      "rawChoice": "left",
+      "canonicalChoice": "a",
+      "confidence": "high",
+      "rationale": "左图以衬线标题、留白与单幅植物版画构成杂志式叙事，层级清晰、气质典雅；右图网格密集、字号偏小，更像数据库列表，视觉焦点与审美张力较弱。",
+      "citedEvidence": [
+        "左图大标题与章节标识形成清晰视觉层级",
+        "左图右侧单幅植物版画配米色纸感，留白充足",
+        "右图八宫格缩略图与密集筛选栏，信息拥挤、焦点分散"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 2211,
+      "usage": {
+        "input": 658,
+        "hits": 0,
+        "output": 113,
+        "highCny": 0.00222
+      }
+    },
+    {
+      "arm": "A",
+      "pairId": "h-14",
+      "swapped": true,
+      "rawChoice": "right",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "右图以大幅雪山列车主视觉和克制排版营造强烈旅行氛围，品牌感与视觉冲击更突出；左图信息密度高、功能性强，但审美吸引力较弱。",
+      "citedEvidence": [
+        "右图全幅雪山高架桥列车摄影，红色列车形成视觉焦点",
+        "右图大标题与单一按钮，留白充足、层级简洁",
+        "左图多栏表格与卡片密集，偏工具型界面"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 1979,
+      "usage": {
+        "input": 658,
+        "hits": 0,
+        "output": 102,
+        "highCny": 0.002132
+      }
+    },
+    {
+      "arm": "A",
+      "pairId": "h-15",
+      "swapped": false,
+      "rawChoice": "left",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "左图暖陶土色与自然光影更具材质温度，标题层级和留白更精致，六宫格图片统一且富有质感；右图偏冷灰、对比弱，整体较平淡。",
+      "citedEvidence": [
+        "左图暖色陶土砖与斜射光影，材质肌理突出",
+        "左图标题与导航层级清晰，留白舒适",
+        "右图冷灰混凝土色调单一，视觉层次较弱"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 2522,
+      "usage": {
+        "input": 658,
+        "hits": 0,
+        "output": 102,
+        "highCny": 0.002132
+      }
+    },
+    {
+      "arm": "A",
+      "pairId": "h-16",
+      "swapped": false,
+      "rawChoice": "left",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "左图鼠尾草绿铁盒与米白纸盒配色克制，衬线字标与细线框更显精致，自然光与饼干道具营造温暖烘焙氛围，整体完成度更高。",
+      "citedEvidence": [
+        "左图鼠尾草绿铁盒与米白纸盒的柔和配色",
+        "左图衬线字标与细线框的精致排版",
+        "左图自然窗光与饼干道具的烘焙氛围",
+        "右图蓝字与网格线较生硬，画面偏冷"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 1623,
+      "usage": {
+        "input": 789,
+        "hits": 0,
+        "output": 119,
+        "highCny": 0.00253
+      }
+    },
+    {
+      "arm": "A",
+      "pairId": "h-17",
+      "swapped": true,
+      "rawChoice": "right",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "右图以米白纸盒、琥珀瓶与石材背景形成统一克制的质感，留白与字体层级更精致，整体更显高端；左图撞色强烈但略显杂糅。",
+      "citedEvidence": [
+        "右图米白纸盒与琥珀色玻璃瓶材质统一，标签留白充足",
+        "右图衬线字体与石材背景营造高端、克制的品牌调性",
+        "左图黄蓝红撞色与几何纹样较繁复，视觉焦点分散"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 1031,
+      "usage": {
+        "input": 789,
+        "hits": 0,
+        "output": 116,
+        "highCny": 0.002506
+      }
+    },
+    {
+      "arm": "A",
+      "pairId": "h-18",
+      "swapped": false,
+      "rawChoice": "left",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "左图陶瓶与木盒的材质肌理、手工感与自然光更统一，品牌气质独特；右图虽极简干净，但瓶身与黑盒组合较常规，辨识度略低。",
+      "citedEvidence": [
+        "左图粗陶釉面与撕边纸质标签形成鲜明手工质感",
+        "左图木盒榫接与麻绳细节强化品牌叙事",
+        "右图白瓶黑盒极简但视觉记忆点较弱"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 1360,
+      "usage": {
+        "input": 789,
+        "hits": 0,
+        "output": 109,
+        "highCny": 0.00245
+      }
+    },
+    {
+      "arm": "A",
+      "pairId": "h-19",
+      "swapped": false,
+      "rawChoice": "left",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "左图几何切面与树形图案更具现代感，罐身与提盒造型统一、层次丰富；右图藤蔓曲线较繁复，整体略显传统。",
+      "citedEvidence": [
+        "左图采用低多边形几何树形与深浅绿切面，视觉节奏统一",
+        "左图提盒结构有折角与提手，包装形态更完整",
+        "右图以曲线藤蔓和苹果图案为主，装饰较密"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 1741,
+      "usage": {
+        "input": 789,
+        "hits": 0,
+        "output": 105,
+        "highCny": 0.002418
+      }
+    },
+    {
+      "arm": "A",
+      "pairId": "h-20",
+      "swapped": true,
+      "rawChoice": "left",
+      "canonicalChoice": "b",
+      "confidence": "medium",
+      "rationale": "左图暖调自然光与米白、陶土色搭配更显温润高级，开盒陈列与手写卡片层次丰富，品牌叙事完整；右图冷灰极简虽干净，但略显冷硬单调。",
+      "citedEvidence": [
+        "左图暖色自然光与米白/陶土色包装配色",
+        "左图开盒陈列钢笔与手写卡片形成完整品牌叙事",
+        "右图冷灰单色场景与深蓝盒体对比偏冷硬"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 4240,
+      "usage": {
+        "input": 789,
+        "hits": 0,
+        "output": 115,
+        "highCny": 0.002498
+      }
+    },
+    {
+      "arm": "A",
+      "pairId": "h-21",
+      "swapped": false,
+      "rawChoice": "left",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "左图包装层次更完整：细线边框、植物线描与衬线字形成精致礼盒感，罐身标签与盒面呼应，整体更显高端；右图极简但略显单薄。",
+      "citedEvidence": [
+        "左图盒面有细线边框与植物线描装饰，标签与盒面字体风格统一",
+        "左图罐身标签带装饰性边框，与包装形成呼应",
+        "右图包装为纯色块加文字，视觉层次较少"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 2165,
+      "usage": {
+        "input": 789,
+        "hits": 0,
+        "output": 115,
+        "highCny": 0.002498
+      }
+    },
+    {
+      "arm": "A",
+      "pairId": "h-22",
+      "swapped": true,
+      "rawChoice": "left",
+      "canonicalChoice": "b",
+      "confidence": "medium",
+      "rationale": "左图包装更简洁克制，橙白分区与银色压印字形成清晰层级，留白和字体排版更精致；右图做旧纹理与信息堆叠略显杂乱，整体完成度稍低。",
+      "citedEvidence": [
+        "左图橙白双色分区干净，LUMEN 银色压印字突出",
+        "左图信息层级清晰、留白充足",
+        "右图表面做旧颗粒与多组文字较拥挤"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 1432,
+      "usage": {
+        "input": 789,
+        "hits": 0,
+        "output": 105,
+        "highCny": 0.002418
+      }
+    },
+    {
+      "arm": "A",
+      "pairId": "h-23",
+      "swapped": false,
+      "rawChoice": "left",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "左图灰调木屋与水面倒影形成统一、克制的北欧静谧感，构图简洁、层次自然；右图色彩与结构更繁复，视觉略显杂乱。",
+      "citedEvidence": [
+        "左图：灰褐木屋沿水排列，倒影与阴天柔光统一色调",
+        "左图：斜向透视与水面留白形成简洁层次",
+        "右图：红黄木屋与石岸、铁轨元素较多，画面信息偏杂"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 5841,
+      "usage": {
+        "input": 788,
+        "hits": 0,
+        "output": 112,
+        "highCny": 0.002472
+      }
+    },
+    {
+      "arm": "A",
+      "pairId": "h-24",
+      "swapped": true,
+      "rawChoice": "left",
+      "canonicalChoice": "b",
+      "confidence": "medium",
+      "rationale": "左图以大面积留白与弧形楼梯形成简洁的几何韵律，色调统一、构图克制，更具摄影审美张力；右图对称但略显呆板，细节杂乱。",
+      "citedEvidence": [
+        "左图大面积阴天留白与弧形楼梯的曲线对比",
+        "左图米白色调统一、构图简洁",
+        "右图正面楼梯与穹顶对称但细节较杂"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 1703,
+      "usage": {
+        "input": 788,
+        "hits": 0,
+        "output": 92,
+        "highCny": 0.002312
+      }
+    },
+    {
+      "arm": "A",
+      "pairId": "h-25",
+      "swapped": true,
+      "rawChoice": "left",
+      "canonicalChoice": "b",
+      "confidence": "medium",
+      "rationale": "左图长曝光水流与卵石形成柔和流动的层次，色调统一、构图有引导线，氛围更细腻；右图玄武岩柱虽壮观，但明暗杂乱、天空平淡，整体略显生硬。",
+      "citedEvidence": [
+        "左图长曝光海浪呈丝滑雾状，与深色卵石形成质感对比",
+        "左图低饱和冷色调统一，水流斜向引导视线",
+        "右图岩柱纹理密集但光影杂乱，天空灰白缺乏层次"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 3365,
+      "usage": {
+        "input": 788,
+        "hits": 0,
+        "output": 115,
+        "highCny": 0.002496
+      }
+    },
+    {
+      "arm": "A",
+      "pairId": "h-26",
+      "swapped": true,
+      "rawChoice": "right",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "右图暖光与木质书架层次丰富，空间纵深感强，细节与氛围更完整；左图冷灰调偏空，视觉吸引力稍弱。",
+      "citedEvidence": [
+        "右图暖色自然光与木地板形成温暖氛围",
+        "右图书架、梯子、桌椅细节丰富，层次感强",
+        "左图整体冷灰、陈设稀疏，画面较空"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 2850,
+      "usage": {
+        "input": 788,
+        "hits": 0,
+        "output": 94,
+        "highCny": 0.002328
+      }
+    },
+    {
+      "arm": "A",
+      "pairId": "h-27",
+      "swapped": false,
+      "rawChoice": "right",
+      "canonicalChoice": "b",
+      "confidence": "medium",
+      "rationale": "右图色彩层次更丰富，秋叶、雪山与碧水形成鲜明对比，构图纵深强，视觉冲击力与完成度更高；左图雾景柔和但整体偏灰、主体不够突出。",
+      "citedEvidence": [
+        "右图红橙秋叶与蓝天雪山形成高饱和对比",
+        "右图溪水呈青绿色，前景岩石与中景石桥层次清晰",
+        "左图整体灰雾低对比，石桥与背景融合度较高"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 8403,
+      "usage": {
+        "input": 788,
+        "hits": 0,
+        "output": 110,
+        "highCny": 0.002456
+      }
+    },
+    {
+      "arm": "A",
+      "pairId": "h-28",
+      "swapped": false,
+      "rawChoice": "right",
+      "canonicalChoice": "b",
+      "confidence": "medium",
+      "rationale": "右图以水面倒影构成上下对称，暗调与留白营造静谧禅意，构图更凝练；左图纹理虽好但主体偏右、画面略杂。",
+      "citedEvidence": [
+        "右图建筑与倒影形成对称构图",
+        "右图大面积暗色水面留白",
+        "左图砾石纹理与岩石主体偏右"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 2708,
+      "usage": {
+        "input": 788,
+        "hits": 0,
+        "output": 87,
+        "highCny": 0.002272
+      }
+    },
+    {
+      "arm": "A",
+      "pairId": "h-29",
+      "swapped": true,
+      "rawChoice": "left",
+      "canonicalChoice": "b",
+      "confidence": "medium",
+      "rationale": "左图雾中桥塔层次柔和、留白与倒影构成完整意境，氛围统一；右图仰拍线条密集但构图略显杂乱，视觉压迫感强。",
+      "citedEvidence": [
+        "左图：浓雾中桥塔与水面倒影形成对称层次，灰白调统一",
+        "右图：仰视钢架与缆索交错，线条密集、天空占比大但主体略显拥挤"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 3509,
+      "usage": {
+        "input": 788,
+        "hits": 0,
+        "output": 99,
+        "highCny": 0.002368
+      }
+    },
+    {
+      "arm": "A",
+      "pairId": "h-30",
+      "swapped": false,
+      "rawChoice": "right",
+      "canonicalChoice": "b",
+      "confidence": "medium",
+      "rationale": "右图以斜向光影、暖色墙面与局部台阶构成简洁几何，留白与质感更突出，摄影语言更凝练；左图对称构图规整但略显直白。",
+      "citedEvidence": [
+        "右图斜向阴影与台阶形成对角线构图",
+        "右图大面积浅色墙面留白与暖色肌理",
+        "左图居中对称楼梯透视较常规"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 3349,
+      "usage": {
+        "input": 788,
+        "hits": 0,
+        "output": 93,
+        "highCny": 0.00232
+      }
+    },
+    {
+      "arm": "B",
+      "pairId": "h-01",
+      "swapped": true,
+      "rawChoice": "left",
+      "canonicalChoice": "b",
+      "confidence": "medium",
+      "rationale": "用户偏好米白、深蓝绿与暖橙的克制配色，左图深蓝底配米白与金色流线，更接近其收藏中的简洁优雅气质；右图几何星图元素密集，略显繁复。",
+      "citedEvidence": [
+        "收藏色板多次出现深蓝绿/深灰配米白与暖橙（如#27463A、#325D87、#EE6E4E）",
+        "左图以深蓝底、米白文字和金色流线构成，留白与层次更克制",
+        "右图星图与多面体符号密集，视觉信息量明显更高"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 3347,
+      "usage": {
+        "input": 1425,
+        "hits": 0,
+        "output": 144,
+        "highCny": 0.004002
+      }
+    },
+    {
+      "arm": "B",
+      "pairId": "h-02",
+      "swapped": false,
+      "rawChoice": "left",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "左图米白底、砖红与深蓝的克制配色更贴近收藏中的暖中性色与复古印刷质感；右图色块更饱和、几何更硬朗，与用户偏好的柔和档案感略有距离。",
+      "citedEvidence": [
+        "左图米白底配砖红、深蓝，接近收藏色板 #F5F2E6/#B94A32/#27463A",
+        "左图有织物纹理与手工印刷感，呼应收藏中的档案、纸张与纺织类作品",
+        "右图大面积高饱和红蓝色块更现代硬朗，与收藏整体低饱和暖中性倾向不完全一致"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 3813,
+      "usage": {
+        "input": 1425,
+        "hits": 0,
+        "output": 144,
+        "highCny": 0.004002
+      }
+    },
+    {
+      "arm": "B",
+      "pairId": "h-03",
+      "swapped": true,
+      "rawChoice": "left",
+      "canonicalChoice": "b",
+      "confidence": "medium",
+      "rationale": "用户收藏中反复出现米白底配深红、墨绿、暖橙的复古配色，左图酒红与金色舞台更贴合；右图冷灰蓝虽干净，但缺少其偏好的暖色对比。",
+      "citedEvidence": [
+        "收藏色板多次出现米白+砖红/深绿组合（ps-01、ps-03、pt-03）",
+        "左图采用酒红、金色与米白，呼应收藏中的暖色复古海报倾向",
+        "右图整体为冷灰蓝单色，与收藏主色分布偏离"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 1784,
+      "usage": {
+        "input": 1425,
+        "hits": 0,
+        "output": 131,
+        "highCny": 0.003898
+      }
+    },
+    {
+      "arm": "B",
+      "pairId": "h-04",
+      "swapped": true,
+      "rawChoice": "left",
+      "canonicalChoice": "b",
+      "confidence": "medium",
+      "rationale": "用户偏好米白底配砖红、深墨绿的克制配色与留白；左图斜向建筑局部、大面积留白更贴近其收藏的编辑式海报气质，右图对称堆叠略显繁复。",
+      "citedEvidence": [
+        "收藏色板多次出现米白+砖红+深绿/深灰组合（如#F5F2E6,#B94A32,#27463A）",
+        "左图采用米白留白与砖红建筑局部，构图更简洁",
+        "右图建筑对称堆叠、元素密集，与用户偏好的克制留白有距离"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 1489,
+      "usage": {
+        "input": 1425,
+        "hits": 0,
+        "output": 139,
+        "highCny": 0.003962
+      }
+    },
+    {
+      "arm": "B",
+      "pairId": "h-05",
+      "swapped": false,
+      "rawChoice": "left",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "用户偏好米白底配深蓝绿与锈橙的复古航海/制图风格；左图罗盘、测绘工具与几何网格层次丰富，更贴合其收藏中的高对比复古海报气质，右图仅等高线较单薄。",
+      "citedEvidence": [
+        "左图米白底、深蓝绿与锈橙配色，呼应收藏色板 #F5F2E6/#27463A/#B94A32",
+        "左图罗盘、测绘工具与三角网格构成复古制图海报",
+        "右图仅以等高线纹理为主，视觉层次较单一"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 3102,
+      "usage": {
+        "input": 1425,
+        "hits": 0,
+        "output": 136,
+        "highCny": 0.003938
+      }
+    },
+    {
+      "arm": "B",
+      "pairId": "h-06",
+      "swapped": false,
+      "rawChoice": "left",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "左图米白底配砖红、墨绿，与用户高频收藏的暖白+砖红+深绿配色高度一致；纸张层叠的克制质感也更贴近其偏好的低饱和、安静审美。",
+      "citedEvidence": [
+        "左图色板接近收藏中的#F5F2E6/#B94A32/#27463A",
+        "右图大面积砖红底与高对比几何折面偏离用户偏好的低饱和纸感"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 1754,
+      "usage": {
+        "input": 1425,
+        "hits": 0,
+        "output": 109,
+        "highCny": 0.003722
+      }
+    },
+    {
+      "arm": "B",
+      "pairId": "h-07",
+      "swapped": true,
+      "rawChoice": "left",
+      "canonicalChoice": "b",
+      "confidence": "medium",
+      "rationale": "收藏偏好反复出现米白底配深蓝/砖红与高对比黑，左图蓝黑舞者、网格与大字更贴合；右图极简留白虽干净，但信息与色彩张力偏弱。",
+      "citedEvidence": [
+        "ps-05-b 色板含米白、深蓝与橙红",
+        "pt-05-b 色板为米白、深灰与橙红",
+        "左图采用米白底、深蓝与黑色高对比排版",
+        "右图仅少量黑蓝元素、大面积留白"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 1828,
+      "usage": {
+        "input": 1425,
+        "hits": 0,
+        "output": 127,
+        "highCny": 0.003866
+      }
+    },
+    {
+      "arm": "B",
+      "pairId": "h-08",
+      "swapped": false,
+      "rawChoice": "left",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "用户收藏多为米白、灰褐、低饱和中性色，左图灰绿半透明叠影与留白更贴合；右图高饱和蓝橙绿对比偏离其偏好。",
+      "citedEvidence": [
+        "收藏色板频繁出现米白、灰褐与低饱和中性色（如#F5F2E6、#B5B1A6、#D0D1D0）",
+        "左图以米白底、灰绿半透明器皿和细线叠影构成，整体低饱和",
+        "右图使用高饱和蓝、橙、绿玻璃器皿，色彩对比强烈"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 1717,
+      "usage": {
+        "input": 1425,
+        "hits": 0,
+        "output": 142,
+        "highCny": 0.003986
+      }
+    },
+    {
+      "arm": "B",
+      "pairId": "h-09",
+      "swapped": false,
+      "rawChoice": "left",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "左图留白充足、暖灰米白与金属灰配色克制，衬线标题与手作自行车影像契合用户偏好的低饱和、编辑式审美；右图信息密集、卡片网格偏工具化。",
+      "citedEvidence": [
+        "左图米白底、暖灰墙面与金属车架，接近收藏中的米白/灰褐低饱和色板",
+        "左图大留白与衬线标题呈现编辑式排版",
+        "右图为密集产品网格与多色车架，视觉更繁杂"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 1616,
+      "usage": {
+        "input": 1295,
+        "hits": 0,
+        "output": 120,
+        "highCny": 0.00355
+      }
+    },
+    {
+      "arm": "B",
+      "pairId": "h-10",
+      "swapped": true,
+      "rawChoice": "left",
+      "canonicalChoice": "b",
+      "confidence": "medium",
+      "rationale": "左图暖米色底、深绿与砖橙点缀，与用户收藏中大量米白+深绿/砖红配色高度一致；右图冷灰蓝调偏离其偏好。",
+      "citedEvidence": [
+        "左图主色为暖米白、深绿与砖橙，呼应收藏色板 #F5F2E6/#27463A/#B94A32",
+        "右图整体为冷灰蓝调，收藏中同类冷色仅少量出现"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 1378,
+      "usage": {
+        "input": 1295,
+        "hits": 0,
+        "output": 113,
+        "highCny": 0.003494
+      }
+    },
+    {
+      "arm": "B",
+      "pairId": "h-11",
+      "swapped": false,
+      "rawChoice": "right",
+      "canonicalChoice": "b",
+      "confidence": "medium",
+      "rationale": "用户收藏多为米白、灰褐、低饱和中性色，右图浅米底与银灰机芯更贴合；左图黑底金铜高对比偏重，虽精致但不如右图克制。",
+      "citedEvidence": [
+        "收藏色板高频出现 #F5F2E6、#E8E1D1、#DAD4C8 等米白灰褐中性色",
+        "右图为浅米白背景配银灰机芯，整体低饱和",
+        "左图为深黑背景配金铜色，明暗与色彩对比更强"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 3384,
+      "usage": {
+        "input": 1295,
+        "hits": 0,
+        "output": 133,
+        "highCny": 0.003654
+      }
+    },
+    {
+      "arm": "B",
+      "pairId": "h-12",
+      "swapped": false,
+      "rawChoice": "right",
+      "canonicalChoice": "b",
+      "confidence": "medium",
+      "rationale": "右图以暖米白、木色和柔和自然光营造安静居家氛围，更贴近收藏中大量米白、灰褐与低饱和暖色；左图偏冷灰技术图纸感，虽精致但较硬。",
+      "citedEvidence": [
+        "右图暖米白背景、胡桃木音箱与自然光室内场景",
+        "收藏色板多次出现 #F5F2E6、#EEE9DE、#E8E1D1 等暖米白",
+        "收藏中 bt/sl 系列多为灰褐、米灰低饱和色"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 1821,
+      "usage": {
+        "input": 1295,
+        "hits": 0,
+        "output": 132,
+        "highCny": 0.003646
+      }
+    },
+    {
+      "arm": "B",
+      "pairId": "h-13",
+      "swapped": false,
+      "rawChoice": "left",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "左图以米白底、衬线大标题与单幅植物标本形成留白充足的编辑式版面，更贴近用户偏好的暖米色、低饱和与复古档案气质；右图网格密集、信息偏工具化。",
+      "citedEvidence": [
+        "左图米白底配深绿标题与单幅植物插画，留白充足",
+        "右图八宫格标本列表，信息密度高、偏数据库界面",
+        "参考色板多为米白、灰褐、低饱和绿与砖红"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 1600,
+      "usage": {
+        "input": 1295,
+        "hits": 0,
+        "output": 121,
+        "highCny": 0.003558
+      }
+    },
+    {
+      "arm": "B",
+      "pairId": "h-14",
+      "swapped": true,
+      "rawChoice": "left",
+      "canonicalChoice": "b",
+      "confidence": "medium",
+      "rationale": "左图以米白底、深绿与砖红点缀，信息层级清晰，更贴近收藏中反复出现的暖白+深绿+砖红配色；右图虽有大图氛围，但整体偏冷灰蓝，与偏好色板距离较远。",
+      "citedEvidence": [
+        "收藏色板多次出现 #F5F2E6/#EEE9DE 暖白与 #27463A/#2B3B48 深绿蓝",
+        "收藏中 #B94A32/#CD4930/#D65935 砖红作为强调色反复出现",
+        "左图采用米白底、深绿标题与砖红按钮，右图以冷灰蓝天空和雪山为主"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 1594,
+      "usage": {
+        "input": 1295,
+        "hits": 0,
+        "output": 159,
+        "highCny": 0.003862
+      }
+    },
+    {
+      "arm": "B",
+      "pairId": "h-15",
+      "swapped": false,
+      "rawChoice": "left",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "用户收藏中反复出现暖米白底配砖红、深绿点缀，左图的陶土红与米色背景更贴合这一偏好；右图冷灰混凝土色系在收藏中较少见。",
+      "citedEvidence": [
+        "收藏色板多次出现 #F5F2E6/#B94A32/#27463A 等暖米白+砖红组合",
+        "左图以暖米色背景与陶土红砖块为主，右图为冷灰混凝土色系"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 5431,
+      "usage": {
+        "input": 1295,
+        "hits": 0,
+        "output": 116,
+        "highCny": 0.003518
+      }
+    },
+    {
+      "arm": "B",
+      "pairId": "h-16",
+      "swapped": false,
+      "rawChoice": "left",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "左图鼠尾草绿铁盒配米白纸盒，低饱和自然色与柔和日光更贴近用户偏好的米白、灰绿、暖棕体系；右图高饱和钴蓝字与极简白底对比偏冷硬，契合度略低。",
+      "citedEvidence": [
+        "左图主色为低饱和灰绿与米白，接近参考色板中的#E4E8E2、#1B3127、#F5F2E6",
+        "右图使用高饱和钴蓝文字，参考收藏中少见此类冷亮蓝",
+        "左图自然光与石材背景的暖中性氛围呼应#EEE9DE、#DAD4C8等暖灰米色"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 3441,
+      "usage": {
+        "input": 1426,
+        "hits": 0,
+        "output": 163,
+        "highCny": 0.004156
+      }
+    },
+    {
+      "arm": "B",
+      "pairId": "h-17",
+      "swapped": true,
+      "rawChoice": "right",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "用户收藏以米白、灰褐、低饱和中性色为主，右图的米色纸盒、琥珀瓶与石材背景更贴合其克制、自然的审美；左图高饱和红黄蓝拼色偏离明显。",
+      "citedEvidence": [
+        "收藏色板多为#F5F2E6、#E8E1D1、#B5B1A6等米白灰褐中性色",
+        "右图采用米色纸盒、琥珀色瓶身与浅色石材背景",
+        "左图使用高饱和红黄蓝拼色，与收藏整体低饱和倾向差异较大"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 2160,
+      "usage": {
+        "input": 1426,
+        "hits": 0,
+        "output": 138,
+        "highCny": 0.003956
+      }
+    },
+    {
+      "arm": "B",
+      "pairId": "h-18",
+      "swapped": false,
+      "rawChoice": "left",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "用户收藏多为米白、灰褐、陶土与深绿等低饱和自然色，且偏好手作质感与质朴包装；左图的粗陶、木盒、麻绳和纸标签更贴合这一审美，右图黑白极简偏冷硬。",
+      "citedEvidence": [
+        "收藏色板高频出现米白、灰褐、深绿与陶土色，如#F5F2E6、#B94A32、#27463A",
+        "收藏中多件为低饱和灰褐/米色系，如bt-01、sl-03、sl-06系列",
+        "左图呈现粗陶、木盒、麻绳与手工纸标签的质朴材质",
+        "右图为黑白极简瓶身与硬质礼盒，质感更冷硬"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 2064,
+      "usage": {
+        "input": 1426,
+        "hits": 0,
+        "output": 177,
+        "highCny": 0.004268
+      }
+    },
+    {
+      "arm": "B",
+      "pairId": "h-19",
+      "swapped": false,
+      "rawChoice": "left",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "用户偏好低饱和米白、深绿与几何化图形，左图的折面树形与硬朗包装结构更贴合其收藏中的克制、现代气质；右图曲线藤蔓较繁复。",
+      "citedEvidence": [
+        "左图：深绿与米白几何折面树形，硬朗盒型",
+        "右图：曲线藤蔓与苹果图案，装饰更繁复",
+        "收藏色板多次出现米白、深绿、低饱和中性色"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 1989,
+      "usage": {
+        "input": 1426,
+        "hits": 0,
+        "output": 112,
+        "highCny": 0.003748
+      }
+    },
+    {
+      "arm": "B",
+      "pairId": "h-20",
+      "swapped": true,
+      "rawChoice": "left",
+      "canonicalChoice": "b",
+      "confidence": "medium",
+      "rationale": "左图暖米白、陶土红与深绿墨色更贴近用户收藏中反复出现的米白底+砖红/深绿组合；右图冷灰蓝虽干净，但偏离其偏好的暖调与复古质感。",
+      "citedEvidence": [
+        "左图色板接近收藏中的#F5F2E6/#B94A32/#27463A组合",
+        "收藏中多件作品为米白底配砖红与深绿/深蓝",
+        "右图整体为冷灰蓝单色调，收藏中较少出现"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 2034,
+      "usage": {
+        "input": 1426,
+        "hits": 0,
+        "output": 128,
+        "highCny": 0.003876
+      }
+    },
+    {
+      "arm": "B",
+      "pairId": "h-21",
+      "swapped": false,
+      "rawChoice": "left",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "左图包装以米白底、细线框与植物线描构成，层次更完整，与用户偏好的米白、灰绿、低饱和自然色系及克制排版更契合；右图更简洁但包装信息层级较弱。",
+      "citedEvidence": [
+        "左图米白标签配细线框与植物线描，整体低饱和",
+        "参考收藏多次出现米白、灰绿、棕灰等自然低饱和色板",
+        "参考作品常见克制、留白较多的包装与版式"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 1369,
+      "usage": {
+        "input": 1426,
+        "hits": 0,
+        "output": 120,
+        "highCny": 0.003812
+      }
+    },
+    {
+      "arm": "B",
+      "pairId": "h-22",
+      "swapped": true,
+      "rawChoice": "left",
+      "canonicalChoice": "b",
+      "confidence": "medium",
+      "rationale": "左图橙白配色更接近用户偏好的暖白、砖红与深绿体系，排版克制、留白干净；右图做旧磨损与密集文字更显杂乱，契合度略低。",
+      "citedEvidence": [
+        "左图橙红与暖白配色呼应收藏色板中的#B94A32、#F5F2E6",
+        "左图简洁无衬线排版与大面积留白更接近收藏中克制的包装风格",
+        "右图做旧纹理与密集信息降低整体洁净感"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 1404,
+      "usage": {
+        "input": 1426,
+        "hits": 0,
+        "output": 122,
+        "highCny": 0.003828
+      }
+    },
+    {
+      "arm": "B",
+      "pairId": "h-23",
+      "swapped": false,
+      "rawChoice": "left",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "左图灰褐木屋、阴天与静水倒影，色调低饱和、克制安静，更贴近档案中大量灰米色与冷灰调；右图红黄木屋和强光阴影更鲜艳、对比更强。",
+      "citedEvidence": [
+        "左图：灰褐木屋、阴天、静水倒影，整体低饱和",
+        "右图：红黄木屋、强光与硬阴影，色彩对比强",
+        "档案色板多为#B4B2AC、#D0CFC8、#8B8678等灰米与冷灰色"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 1609,
+      "usage": {
+        "input": 1425,
+        "hits": 0,
+        "output": 137,
+        "highCny": 0.003946
+      }
+    },
+    {
+      "arm": "B",
+      "pairId": "h-24",
+      "swapped": true,
+      "rawChoice": "left",
+      "canonicalChoice": "b",
+      "confidence": "medium",
+      "rationale": "用户偏好低饱和灰白、米白与柔和留白，左图大面积阴天留白、弧形楼梯的极简构图更贴合其收藏中的浅灰白与克制几何感；右图对称天文台较直白、体量偏重。",
+      "citedEvidence": [
+        "左图：大面积灰白天空留白，弧形楼梯与圆墙形成柔和曲线",
+        "右图：正面居中对称的天文台与直楼梯，构图较直白厚重",
+        "收藏色板多为#E8E5D9、#D0CFC8、#EEEBE8等低饱和灰白米色"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 954,
+      "usage": {
+        "input": 1425,
+        "hits": 0,
+        "output": 142,
+        "highCny": 0.003986
+      }
+    },
+    {
+      "arm": "B",
+      "pairId": "h-25",
+      "swapped": true,
+      "rawChoice": "left",
+      "canonicalChoice": "b",
+      "confidence": "medium",
+      "rationale": "用户收藏多为低饱和灰褐、米白与冷灰蓝，偏好柔和、安静、留白感强的画面。左图长曝光海浪与卵石呈灰蓝低饱和、层次细腻；右图玄武岩柱对比强、纹理密集，较偏离其审美。",
+      "citedEvidence": [
+        "收藏色板多为#B4B2AC、#D0CFC8、#CBCFD6等低饱和灰调",
+        "左图长曝光海浪与卵石呈柔和灰蓝、低对比",
+        "右图岩柱纹理密集、明暗对比强"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 3120,
+      "usage": {
+        "input": 1425,
+        "hits": 0,
+        "output": 134,
+        "highCny": 0.003922
+      }
+    },
+    {
+      "arm": "B",
+      "pairId": "h-26",
+      "swapped": true,
+      "rawChoice": "right",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "右图暖棕木色与米黄石材、斜射阳光更贴近档案中反复出现的暖米色与棕褐主色；左图冷灰蓝调偏离其偏好。",
+      "citedEvidence": [
+        "档案多件作品主色为暖米白、棕褐与灰褐（如 wc-04-a、sl-02-b、sl-03-a）",
+        "右图呈现暖色木质书架、米黄石拱与金色阳光",
+        "左图整体为冷灰蓝色调，与档案暖色倾向不符"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 2657,
+      "usage": {
+        "input": 1425,
+        "hits": 0,
+        "output": 124,
+        "highCny": 0.003842
+      }
+    },
+    {
+      "arm": "B",
+      "pairId": "h-27",
+      "swapped": false,
+      "rawChoice": "left",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "收藏色板多为米白、灰褐、低饱和中性色，左图雾中石桥与溪流更贴近这种克制、柔和的自然影调；右图蓝天与高饱和红橙对比过强。",
+      "citedEvidence": [
+        "收藏色板反复出现 #F5F2E6、#E8E1D1、#B4B2AC 等低饱和米灰与灰褐色",
+        "左图整体为雾灰、褐绿与米白，色彩克制",
+        "右图蓝天、红橙树林与青绿溪水形成高饱和强对比"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 2597,
+      "usage": {
+        "input": 1425,
+        "hits": 0,
+        "output": 136,
+        "highCny": 0.003938
+      }
+    },
+    {
+      "arm": "B",
+      "pairId": "h-28",
+      "swapped": false,
+      "rawChoice": "left",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "左图灰白砾石与苔石的低饱和自然质感，更贴近档案中大量灰米色、石质与静物类偏好；右图暗调倒影虽有意境，但整体偏黑冷，与收藏色板距离较远。",
+      "citedEvidence": [
+        "左图以灰白砾石、苔绿岩石为主，低饱和自然材质",
+        "档案中 bt/sl/sc 系列多为灰米、石质、低饱和色板",
+        "右图大面积深黑与冷灰水面，暗调占比高"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 3810,
+      "usage": {
+        "input": 1425,
+        "hits": 0,
+        "output": 126,
+        "highCny": 0.003858
+      }
+    },
+    {
+      "arm": "B",
+      "pairId": "h-29",
+      "swapped": true,
+      "rawChoice": "left",
+      "canonicalChoice": "b",
+      "confidence": "medium",
+      "rationale": "用户收藏多为低饱和灰白、米色与雾感层次，左图雾中桥体柔和克制，更贴合其审美；右图高饱和蓝天与强仰角对比偏硬。",
+      "citedEvidence": [
+        "收藏色板多为灰白、米色、低饱和中性色（如#D0D1D0、#B4B2AC、#EEEBE8）",
+        "左图雾中桥体呈灰白低对比、层次柔和",
+        "右图蓝天饱和度高、仰角构图对比强烈"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 1310,
+      "usage": {
+        "input": 1425,
+        "hits": 0,
+        "output": 124,
+        "highCny": 0.003842
+      }
+    },
+    {
+      "arm": "B",
+      "pairId": "h-30",
+      "swapped": false,
+      "rawChoice": "right",
+      "canonicalChoice": "b",
+      "confidence": "medium",
+      "rationale": "右图以暖白墙面、赭色阴影和斜向光影构成简洁几何，留白与质感更接近用户偏好的米白、灰褐低饱和摄影；左图对称楼梯较直白，层次与色调契合度稍弱。",
+      "citedEvidence": [
+        "右图暖白墙面与赭色阴影形成斜向几何，留白充足",
+        "右图米白、灰褐与暖赭色调接近收藏中的 #F4EDE2、#DAD4C8、#B8B0A7",
+        "左图对称楼梯构图较直白，色调偏冷灰"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 3746,
+      "usage": {
+        "input": 1425,
+        "hits": 0,
+        "output": 141,
+        "highCny": 0.003978
+      }
+    },
+    {
+      "arm": "C",
+      "pairId": "h-01",
+      "swapped": true,
+      "rawChoice": "left",
+      "canonicalChoice": "b",
+      "confidence": "medium",
+      "rationale": "左图更疏朗、单一主体、大留白，深蓝底配金白局部强调色，层级清晰；右图几何线条与标注密集，信息密度偏高，较不符合其海报偏好。",
+      "citedEvidence": [
+        "海报收藏8/8为大留白、单一主体、居中、图文上下排列",
+        "海报8/8为局部强调色与色彩对比",
+        "用户确认喜欢疏朗、单一主体、局部强调色"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 2932,
+      "usage": {
+        "input": 2306,
+        "hits": 0,
+        "output": 105,
+        "highCny": 0.005452
+      }
+    },
+    {
+      "arm": "C",
+      "pairId": "h-02",
+      "swapped": false,
+      "rawChoice": "left",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "左图有自然肌理、低饱和与疏朗留白，更贴合用户已确认的肌理和疏朗偏好；右图色块更硬、更满，虽强调色明显但整体更接近被拒绝的光滑感。",
+      "citedEvidence": [
+        "用户确认喜欢自然肌理（网页17/0、摄影18/0）",
+        "用户确认喜欢疏朗（网页13/0、包装18/0）",
+        "用户确认喜欢低饱和（包装18/2）",
+        "左图可见纸张颗粒与织物般肌理，右图色块更平整硬朗"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 2983,
+      "usage": {
+        "input": 2306,
+        "hits": 0,
+        "output": 137,
+        "highCny": 0.005708
+      }
+    },
+    {
+      "arm": "C",
+      "pairId": "h-03",
+      "swapped": true,
+      "rawChoice": "left",
+      "canonicalChoice": "b",
+      "confidence": "medium",
+      "rationale": "左图以暖红与金色形成局部强调色和色彩对比，舞台光束带来多层景深与单一主体，更贴合海报收藏中强调色、对比和层级分明的特征；右图偏冷灰、对比弱。",
+      "citedEvidence": [
+        "海报收藏8/8件为局部强调色与色彩对比",
+        "海报收藏8/8件为单一主体、多层景深、层级分明",
+        "左图暖红金色舞台与光束形成强调色和景深；右图冷灰低对比"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 1585,
+      "usage": {
+        "input": 2306,
+        "hits": 0,
+        "output": 120,
+        "highCny": 0.005572
+      }
+    },
+    {
+      "arm": "C",
+      "pairId": "h-04",
+      "swapped": true,
+      "rawChoice": "left",
+      "canonicalChoice": "b",
+      "confidence": "medium",
+      "rationale": "左图大留白、单一主体偏置，局部锈红强调色与平涂强对比，更贴合档案中海报的疏朗、单一主体和局部强调色偏好；右图居中对称、信息更满。",
+      "citedEvidence": [
+        "海报收藏8/8为大留白、单一主体、局部强调色",
+        "网页偏好偏置与非对称，左图主体偏右",
+        "已拒绝推断：喜欢海报中的居中对齐"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 2382,
+      "usage": {
+        "input": 2306,
+        "hits": 0,
+        "output": 106,
+        "highCny": 0.00546
+      }
+    },
+    {
+      "arm": "C",
+      "pairId": "h-05",
+      "swapped": false,
+      "rawChoice": "left",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "左图更贴合档案：单一主体、居中、平涂、层级分明、图文上下排列，并有局部强调色与色彩对比；右图线条密集，疏朗度较弱。",
+      "citedEvidence": [
+        "海报收藏8/8件为单一主体、居中、平涂、层级分明、图文上下排列",
+        "海报收藏8/8件为局部强调色与色彩对比",
+        "用户确认喜欢局部强调色，且拒绝海报暖调与居中对齐推断"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 3966,
+      "usage": {
+        "input": 2306,
+        "hits": 0,
+        "output": 111,
+        "highCny": 0.0055
+      }
+    },
+    {
+      "arm": "C",
+      "pairId": "h-06",
+      "swapped": false,
+      "rawChoice": "left",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "左图米白底、低饱和陶土绿与自然纸肌理，留白疏朗、层级清晰，更贴合用户对自然肌理、低饱和与疏朗的偏好；右图满版红底、强对比且偏光滑，契合度较低。",
+      "citedEvidence": [
+        "用户确认喜欢自然肌理（网页17/0、摄影18/0）",
+        "用户确认喜欢低饱和（品牌包装18/2）",
+        "用户确认喜欢疏朗（网页13/0、品牌包装18/0）",
+        "海报收藏观察：大留白8/8、单一主体8/8、层级分明8/8",
+        "左图米白底+陶土绿低饱和+纸张肌理；右图满版红底强对比"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 2386,
+      "usage": {
+        "input": 2306,
+        "hits": 0,
+        "output": 173,
+        "highCny": 0.005996
+      }
+    },
+    {
+      "arm": "C",
+      "pairId": "h-07",
+      "swapped": true,
+      "rawChoice": "right",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "右图大留白、单一主体、居中、平涂、层级分明且以蓝作局部强调，更贴合海报收藏特征；左图信息密集、元素繁杂，与疏朗偏好相悖。",
+      "citedEvidence": [
+        "海报收藏：大留白、单一主体、居中、平涂、层级分明、局部强调色均为8/8",
+        "用户确认喜欢疏朗、单一主体、局部强调色",
+        "用户拒绝推断喜欢海报中的非对称"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 2451,
+      "usage": {
+        "input": 2306,
+        "hits": 0,
+        "output": 110,
+        "highCny": 0.005492
+      }
+    },
+    {
+      "arm": "C",
+      "pairId": "h-08",
+      "swapped": false,
+      "rawChoice": "left",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "左图低饱和中性色、平涂与半透明叠层更贴合其海报收藏特征；右图高饱和多色玻璃偏艳，虽更立体但与其低饱和、疏朗偏好相悖。",
+      "citedEvidence": [
+        "海报收藏8/8为平涂、局部强调色、大留白",
+        "品牌包装偏好低饱和与中性色",
+        "右图高饱和多色玻璃与低饱和偏好冲突"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 2436,
+      "usage": {
+        "input": 2306,
+        "hits": 0,
+        "output": 102,
+        "highCny": 0.005428
+      }
+    },
+    {
+      "arm": "C",
+      "pairId": "h-09",
+      "swapped": false,
+      "rawChoice": "left",
+      "canonicalChoice": "a",
+      "confidence": "high",
+      "rationale": "左图疏朗留白、非对称分栏、单一主体与自然肌理，契合用户多项网页偏好；右图信息密集、多栏网格，与疏朗和单一主体偏好相悖。",
+      "citedEvidence": [
+        "左图大留白与非对称左右分栏",
+        "左图单一自行车主体与自然肌理",
+        "右图密集产品网格与多栏信息"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 1544,
+      "usage": {
+        "input": 2176,
+        "hits": 0,
+        "output": 93,
+        "highCny": 0.005096
+      }
+    },
+    {
+      "arm": "C",
+      "pairId": "h-10",
+      "swapped": true,
+      "rawChoice": "left",
+      "canonicalChoice": "b",
+      "confidence": "medium",
+      "rationale": "左图暖木石与火光形成强明暗和自然肌理，局部橙色强调、分栏与疏朗排版更贴合档案；右图偏冷灰、均匀平淡，虽疏朗但缺少强明暗与肌理。",
+      "citedEvidence": [
+        "网页·强明暗（支持13/冲突0）",
+        "网页·自然肌理（支持17/冲突0）",
+        "网页·局部强调色（支持12/冲突0）",
+        "网页·分栏（支持14/冲突0）",
+        "网页·疏朗（支持13/冲突0）"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 1487,
+      "usage": {
+        "input": 2176,
+        "hits": 0,
+        "output": 132,
+        "highCny": 0.005408
+      }
+    },
+    {
+      "arm": "C",
+      "pairId": "h-11",
+      "swapped": false,
+      "rawChoice": "right",
+      "canonicalChoice": "b",
+      "confidence": "medium",
+      "rationale": "右图更贴合档案：浅色中性底、疏朗留白、分栏与偏置构图，自然纸感肌理和低饱和金属细节；左图强明暗与深色密集信息虽也符合部分偏好，但整体更厚重。",
+      "citedEvidence": [
+        "网页偏好：疏朗、分栏、偏置、自然肌理、中性色",
+        "网页偏好：强明暗、局部强调色",
+        "右图：浅色留白、左右分栏、纸感背景与低饱和机芯",
+        "左图：深色高对比、信息表较密集"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 2168,
+      "usage": {
+        "input": 2176,
+        "hits": 0,
+        "output": 137,
+        "highCny": 0.005448
+      }
+    },
+    {
+      "arm": "C",
+      "pairId": "h-12",
+      "swapped": false,
+      "rawChoice": "right",
+      "canonicalChoice": "b",
+      "confidence": "medium",
+      "rationale": "右图更贴合档案：网页偏好的疏朗、分栏、非对称、中性色与自然肌理均明显；左图偏技术密集、强对比，虽也有分栏但整体更拥挤。",
+      "citedEvidence": [
+        "网页偏好：疏朗、分栏、非对称、中性色、自然肌理",
+        "右图：米白留白、左右分栏、木质音箱与自然光场景",
+        "左图：技术参数密集、黑白强对比、信息密度高"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 2081,
+      "usage": {
+        "input": 2176,
+        "hits": 0,
+        "output": 116,
+        "highCny": 0.00528
+      }
+    },
+    {
+      "arm": "C",
+      "pairId": "h-13",
+      "swapped": false,
+      "rawChoice": "left",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "左图以单一植物标本为主体，留白疏朗、分栏清晰，并带自然肌理与局部强调色，更贴合用户已确认的网页偏好；右图网格密集、主体分散，疏朗与单一主体感较弱。",
+      "citedEvidence": [
+        "左图：单一植物标本、大留白、左右分栏、自然肌理",
+        "右图：八宫格密集排列、多主体、信息密度较高",
+        "用户确认：网页中的疏朗、分栏、单一主体、自然肌理、局部强调色"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 2452,
+      "usage": {
+        "input": 2176,
+        "hits": 0,
+        "output": 127,
+        "highCny": 0.005368
+      }
+    },
+    {
+      "arm": "C",
+      "pairId": "h-14",
+      "swapped": true,
+      "rawChoice": "right",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "右图以单一主体、大留白和偏置构图呈现雪山列车，疏朗且层级分明，更贴合用户对网页疏朗、单一主体、偏置与自然肌理的偏好；左图信息密集、分栏繁杂，虽符合分栏但整体更拥挤。",
+      "citedEvidence": [
+        "右图：大留白、单一主体、偏置构图、自然肌理",
+        "左图：多栏信息密集、局部强调色",
+        "档案：喜欢网页中的疏朗、单一主体、偏置、自然肌理"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 1857,
+      "usage": {
+        "input": 2176,
+        "hits": 0,
+        "output": 126,
+        "highCny": 0.00536
+      }
+    },
+    {
+      "arm": "C",
+      "pairId": "h-15",
+      "swapped": false,
+      "rawChoice": "left",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "左图暖陶土色与局部强调色、自然肌理更突出，且疏朗分栏、偏置构图与用户网页偏好一致；右图偏冷灰、低对比，虽也疏朗但缺少强调色与肌理层次。",
+      "citedEvidence": [
+        "左图暖陶土色与砖面自然肌理明显",
+        "左图分栏网格、疏朗留白与偏置标题",
+        "右图整体冷灰低饱和、明暗与强调色较弱"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 2609,
+      "usage": {
+        "input": 2176,
+        "hits": 0,
+        "output": 116,
+        "highCny": 0.00528
+      }
+    },
+    {
+      "arm": "C",
+      "pairId": "h-16",
+      "swapped": false,
+      "rawChoice": "left",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "左图有自然石材肌理、低饱和灰绿与米白、非对称摆放和柔和均匀光，更贴合用户对品牌包装自然肌理、低饱和、偏置与疏朗的偏好；右图更光滑、居中且缺少肌理。",
+      "citedEvidence": [
+        "品牌包装喜欢自然肌理（支持12/冲突0）",
+        "品牌包装喜欢非对称（支持15/冲突0）",
+        "品牌包装喜欢疏朗（支持18/冲突0）",
+        "品牌包装喜欢低饱和（支持18/冲突2）",
+        "左图可见石材肌理、灰绿与米白低饱和配色、非对称摆放"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 1415,
+      "usage": {
+        "input": 2307,
+        "hits": 0,
+        "output": 147,
+        "highCny": 0.00579
+      }
+    },
+    {
+      "arm": "C",
+      "pairId": "h-17",
+      "swapped": true,
+      "rawChoice": "right",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "右图更贴合品牌包装偏好：低饱和中性色、自然肌理、疏朗留白与偏置构图；左图高饱和撞色和居中对称感较强，与已确认偏好及拒绝项相冲突。",
+      "citedEvidence": [
+        "品牌包装偏好自然肌理、疏朗、偏置、低饱和",
+        "已拒绝品牌包装居中对齐与光滑",
+        "右图为米灰低饱和包装、石质肌理、留白偏置",
+        "左图为高饱和红黄蓝撞色、居中对称式包装"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 1241,
+      "usage": {
+        "input": 2307,
+        "hits": 0,
+        "output": 125,
+        "highCny": 0.005614
+      }
+    },
+    {
+      "arm": "C",
+      "pairId": "h-18",
+      "swapped": false,
+      "rawChoice": "left",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "左图有自然肌理、低饱和与偏置构图，更贴合品牌包装偏好；右图虽疏朗中性，但光滑极简且缺少肌理与强调色。",
+      "citedEvidence": [
+        "品牌包装偏好自然肌理、低饱和、偏置、疏朗",
+        "已拒绝品牌包装中的光滑与中性色",
+        "左图可见陶土与木纹肌理、米白标签和深色文字强调",
+        "右图瓶盒表面光滑、色彩中性且构图较居中"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 1378,
+      "usage": {
+        "input": 2307,
+        "hits": 0,
+        "output": 117,
+        "highCny": 0.00555
+      }
+    },
+    {
+      "arm": "C",
+      "pairId": "h-19",
+      "swapped": false,
+      "rawChoice": "left",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "左图几何切面与纸盒折角形成自然肌理和偏置层次，低饱和绿配米白、局部强调色，更贴合品牌包装偏好；右图曲线纹样较满且偏装饰。",
+      "citedEvidence": [
+        "左图：几何切面树形、纸盒折角与米白纸感，呈自然肌理",
+        "左图：深绿与米白低饱和配色，局部强调色",
+        "左图：罐与盒错位摆放，构图偏置、疏朗",
+        "右图：连续曲线纹样覆盖较满，装饰性更强"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 3468,
+      "usage": {
+        "input": 2307,
+        "hits": 0,
+        "output": 137,
+        "highCny": 0.00571
+      }
+    },
+    {
+      "arm": "C",
+      "pairId": "h-20",
+      "swapped": true,
+      "rawChoice": "left",
+      "canonicalChoice": "b",
+      "confidence": "medium",
+      "rationale": "左图有自然织物肌理、暖色局部强调与偏置构图，更贴合品牌包装偏好；右图偏冷灰、光滑且较居中。",
+      "citedEvidence": [
+        "品牌包装偏好自然肌理、局部强调色、非对称与偏置",
+        "左图可见织物肌理、红棕内衬强调色及斜向偏置构图",
+        "右图以冷灰光滑台面和居中盒体为主"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 1587,
+      "usage": {
+        "input": 2307,
+        "hits": 0,
+        "output": 102,
+        "highCny": 0.00543
+      }
+    },
+    {
+      "arm": "C",
+      "pairId": "h-21",
+      "swapped": false,
+      "rawChoice": "right",
+      "canonicalChoice": "b",
+      "confidence": "medium",
+      "rationale": "右图更符合品牌包装偏好：非对称偏置构图、疏朗留白、低饱和中性色与自然肌理，且无文字叠图；左图居中对称、信息较满，契合度稍低。",
+      "citedEvidence": [
+        "品牌包装偏好非对称、偏置、疏朗、自然肌理与局部强调色",
+        "已拒绝品牌包装中的居中对齐、文字叠图与中性色",
+        "右图罐体与盒体错位摆放，留白疏朗，包装为低饱和绿与米白",
+        "左图盒罐居中叠放，标签与插画信息更密集"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 1851,
+      "usage": {
+        "input": 2307,
+        "hits": 0,
+        "output": 143,
+        "highCny": 0.005758
+      }
+    },
+    {
+      "arm": "C",
+      "pairId": "h-22",
+      "swapped": true,
+      "rawChoice": "left",
+      "canonicalChoice": "b",
+      "confidence": "medium",
+      "rationale": "左图更符合用户对品牌包装的偏好：自然肌理、局部强调色、非对称、疏朗与低饱和；右图虽有肌理，但文字叠图、居中感更强，且整体更粗糙。",
+      "citedEvidence": [
+        "左图：橙色局部强调色与米白底形成克制对比，版面疏朗、层级分明",
+        "左图：包装表面有轻微自然肌理，构图偏置而非居中",
+        "右图：文字叠图与居中排版更明显，表面粗糙感更强",
+        "档案：喜欢品牌包装中的自然肌理、局部强调色、非对称、疏朗；拒绝文字叠图、居中对齐、光滑"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 2778,
+      "usage": {
+        "input": 2307,
+        "hits": 0,
+        "output": 153,
+        "highCny": 0.005838
+      }
+    },
+    {
+      "arm": "C",
+      "pairId": "h-23",
+      "swapped": false,
+      "rawChoice": "left",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "左图低饱和、均匀柔光、木纹自然肌理与水面大留白，更贴合摄影偏好；右图暖色高饱和、强明暗与硬阴影，与已确认偏好相悖。",
+      "citedEvidence": [
+        "摄影作品喜欢自然肌理（支持18/冲突0）",
+        "摄影作品喜欢疏朗（支持18/冲突0）",
+        "摄影作品喜欢哑光（支持21/冲突0）",
+        "摄影作品喜欢偏置（支持19/冲突7）",
+        "收藏摄影作品低饱和9/9、大留白9/9、均匀光7/9",
+        "已拒绝推断：摄影作品中的柔光、粗糙、非对称"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 4436,
+      "usage": {
+        "input": 2306,
+        "hits": 0,
+        "output": 154,
+        "highCny": 0.005844
+      }
+    },
+    {
+      "arm": "C",
+      "pairId": "h-24",
+      "swapped": true,
+      "rawChoice": "left",
+      "canonicalChoice": "b",
+      "confidence": "medium",
+      "rationale": "左图大留白、单一主体、偏置构图，低饱和哑光，更贴合用户摄影偏好；右图居中对称、主体占满，与已拒绝的非对称偏好及疏朗倾向不符。",
+      "citedEvidence": [
+        "摄影作品喜欢疏朗、自然肌理、哑光、偏置",
+        "摄影作品收藏多为大留白、单一主体、低饱和",
+        "已拒绝摄影作品中的非对称"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 958,
+      "usage": {
+        "input": 2306,
+        "hits": 0,
+        "output": 101,
+        "highCny": 0.00542
+      }
+    },
+    {
+      "arm": "C",
+      "pairId": "h-25",
+      "swapped": true,
+      "rawChoice": "left",
+      "canonicalChoice": "b",
+      "confidence": "medium",
+      "rationale": "左图低饱和、哑光、均匀光，卵石与水流形成自然肌理，构图疏朗且偏置，更贴合用户已确认的摄影偏好；右图岩壁密集、明暗对比强，疏朗感较弱。",
+      "citedEvidence": [
+        "摄影作品·自然肌理（支持18/冲突0）",
+        "摄影作品·疏朗（支持18/冲突0）",
+        "摄影作品·哑光（支持21/冲突0）",
+        "摄影作品·偏置（支持19/冲突7）",
+        "收藏摄影作品·大留白9/9、低饱和9/9、均匀光7/9"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 6381,
+      "usage": {
+        "input": 2306,
+        "hits": 0,
+        "output": 146,
+        "highCny": 0.00578
+      }
+    },
+    {
+      "arm": "C",
+      "pairId": "h-26",
+      "swapped": true,
+      "rawChoice": "right",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "右图暖调自然光、木质肌理与书架层次更丰富，符合用户对自然肌理、多层景深和疏朗的偏好；左图冷暗对称，较接近其拒绝的柔光与对称倾向。",
+      "citedEvidence": [
+        "摄影作品中的自然肌理（支持18/冲突0）",
+        "摄影作品中的疏朗（支持18/冲突0）",
+        "摄影作品中的哑光（支持21/冲突0）",
+        "已拒绝推断：我喜欢摄影作品中的柔光",
+        "已拒绝推断：我喜欢摄影作品中的非对称"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 3704,
+      "usage": {
+        "input": 2306,
+        "hits": 0,
+        "output": 129,
+        "highCny": 0.005644
+      }
+    },
+    {
+      "arm": "C",
+      "pairId": "h-27",
+      "swapped": false,
+      "rawChoice": "left",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "左图雾中石桥与溪流层次疏朗，低饱和、哑光、自然肌理明显，更贴合摄影偏好；右图色彩浓艳、对比强，与低饱和倾向相悖。",
+      "citedEvidence": [
+        "摄影作品喜欢自然肌理（支持18/冲突0）",
+        "摄影作品喜欢疏朗（支持18/冲突0）",
+        "摄影作品喜欢哑光（支持21/冲突0）",
+        "摄影作品喜欢偏置（支持19/冲突7）",
+        "收藏摄影作品低饱和9/9、大留白9/9"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 5316,
+      "usage": {
+        "input": 2306,
+        "hits": 0,
+        "output": 132,
+        "highCny": 0.005668
+      }
+    },
+    {
+      "arm": "C",
+      "pairId": "h-28",
+      "swapped": false,
+      "rawChoice": "left",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "左图有自然肌理、哑光质感与偏置单一主体，且留白疏朗，更贴合用户已确认的摄影偏好；右图暗部过重、主体与倒影关系较复杂。",
+      "citedEvidence": [
+        "摄影作品中的自然肌理（支持18/冲突0）",
+        "摄影作品中的疏朗（支持18/冲突0）",
+        "摄影作品中的哑光（支持21/冲突0）",
+        "摄影作品中的偏置（支持19/冲突7）",
+        "摄影作品·构图「大留白」「单一主体」9/9件"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 3417,
+      "usage": {
+        "input": 2306,
+        "hits": 0,
+        "output": 134,
+        "highCny": 0.005684
+      }
+    },
+    {
+      "arm": "C",
+      "pairId": "h-29",
+      "swapped": true,
+      "rawChoice": "left",
+      "canonicalChoice": "b",
+      "confidence": "medium",
+      "rationale": "左图雾中桥体低饱和、大留白、单一主体且疏朗，契合摄影偏好；右图蓝天强对比、仰拍密集线条，偏硬朗拥挤。",
+      "citedEvidence": [
+        "摄影作品喜欢自然肌理、疏朗、哑光、偏置",
+        "摄影收藏多为大留白、单一主体、低饱和、均匀光",
+        "已拒绝摄影柔光与粗糙，右图强对比更不契合"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 2815,
+      "usage": {
+        "input": 2306,
+        "hits": 0,
+        "output": 105,
+        "highCny": 0.005452
+      }
+    },
+    {
+      "arm": "C",
+      "pairId": "h-30",
+      "swapped": false,
+      "rawChoice": "right",
+      "canonicalChoice": "b",
+      "confidence": "medium",
+      "rationale": "右图更符合摄影偏好：大留白、单一主体、偏置构图、低饱和与哑光自然肌理；左图对称居中、信息密集，且强透视与用户拒绝的非对称/偏置倾向不符。",
+      "citedEvidence": [
+        "摄影作品喜欢自然肌理、疏朗、哑光、偏置",
+        "摄影收藏9/9大留白、单一主体、低饱和",
+        "右图墙面大留白、楼梯偏置、低饱和哑光",
+        "左图居中对称、阶梯密集"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 1832,
+      "usage": {
+        "input": 2306,
+        "hits": 0,
+        "output": 122,
+        "highCny": 0.005588
+      }
+    },
+    {
+      "arm": "D",
+      "pairId": "h-01",
+      "swapped": true,
+      "rawChoice": null,
+      "canonicalChoice": null,
+      "rationale": "",
+      "citedEvidence": [],
+      "error": "网络错误: Error: socket hang up",
+      "model": "deepseek-flash",
+      "reportedModel": null,
+      "ms": 1400,
+      "usage": null
+    },
+    {
+      "arm": "D",
+      "pairId": "h-02",
+      "swapped": false,
+      "rawChoice": "left",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "左图保留自然肌理与手作感，红蓝局部强调色克制，图文上下层级清晰；右图几何块面更硬、更满，缺少用户偏好的自然质感。",
+      "citedEvidence": [
+        "用户喜欢自然肌理（网页17、摄影18、包装12支持）",
+        "海报收藏8/8为局部强调色、图文上下排列、层级分明",
+        "海报造型偏好有机曲线胜直边几何（11胜1负）",
+        "左图可见纸张肌理与手绘线条，右图为硬边几何色块"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 1837,
+      "usage": {
+        "input": 2816,
+        "hits": 1536,
+        "output": 128,
+        "highCny": 0.00364544
+      }
+    },
+    {
+      "arm": "D",
+      "pairId": "h-03",
+      "swapped": true,
+      "rawChoice": "left",
+      "canonicalChoice": "b",
+      "confidence": "medium",
+      "rationale": "左图以暖红金与局部强调色形成色彩对比，舞台光束和单一主体层次分明；右图冷灰单色较平，缺少用户偏好的强调色与对比。",
+      "citedEvidence": [
+        "海报收藏8/8含局部强调色、色彩对比、单一主体、多层景深",
+        "用户确认喜欢局部强调色",
+        "用户明确拒绝海报暖调，故仅作中等置信"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 7415,
+      "usage": {
+        "input": 2816,
+        "hits": 1536,
+        "output": 98,
+        "highCny": 0.00340544
+      }
+    },
+    {
+      "arm": "D",
+      "pairId": "h-04",
+      "swapped": true,
+      "rawChoice": "left",
+      "canonicalChoice": "b",
+      "confidence": "medium",
+      "rationale": "左图大留白、单一主体偏置，局部砖红强调色与强明暗更突出；右图居中对称、信息更满，虽契合海报居中记录，但用户已拒绝海报非对称与居中偏好，左图更贴合其疏朗、偏置、强调色倾向。",
+      "citedEvidence": [
+        "左图：大面积留白、建筑主体偏置、砖红局部强调色、强明暗",
+        "右图：居中对称构图、主体占满画面、信息密度更高",
+        "档案：喜欢网页中的疏朗、偏置、局部强调色、强明暗",
+        "档案：已拒绝推断「我喜欢海报中的非对称」「我喜欢海报中的居中对齐」"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 5762,
+      "usage": {
+        "input": 2816,
+        "hits": 1536,
+        "output": 159,
+        "highCny": 0.00389344
+      }
+    },
+    {
+      "arm": "D",
+      "pairId": "h-05",
+      "swapped": false,
+      "rawChoice": "left",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "左图以单一罗盘主体、居中构图、大留白和局部橙蓝强调色，更贴合海报收藏特征；右图虽疏朗，但满幅曲线削弱单一主体与层级。",
+      "citedEvidence": [
+        "海报收藏：大留白、单一主体、居中、局部强调色均为8/8",
+        "跨轮投票：海报有机曲线胜直边几何，但左图主体更集中",
+        "右图满幅等高线式曲线，主体与信息层级较弱"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 2836,
+      "usage": {
+        "input": 2816,
+        "hits": 1536,
+        "output": 115,
+        "highCny": 0.00354144
+      }
+    },
+    {
+      "arm": "D",
+      "pairId": "h-06",
+      "swapped": false,
+      "rawChoice": "left",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "左图保留纸张自然肌理、低饱和中性底色与局部强调色，留白疏朗、层级清晰；右图满版红底和强对比更显拥挤，且光滑平涂感与用户偏好较弱。",
+      "citedEvidence": [
+        "左图米白底、砖红与灰绿局部强调色，纸面肌理明显",
+        "左图图文上下排列、层级分明、留白疏朗",
+        "右图满版砖红背景、几何折面强对比且信息更密",
+        "档案：喜欢自然肌理、局部强调色、疏朗、层级分明；海报收藏多为大留白、平涂、局部强调色"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 1381,
+      "usage": {
+        "input": 2816,
+        "hits": 1536,
+        "output": 150,
+        "highCny": 0.00382144
+      }
+    },
+    {
+      "arm": "D",
+      "pairId": "h-07",
+      "swapped": true,
+      "rawChoice": "right",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "右图大留白、单一主体、居中、平涂与局部蓝色强调，更贴合其海报收藏特征；左图信息密集、元素繁杂，虽色彩对比强但疏朗度不足。",
+      "citedEvidence": [
+        "海报收藏：大留白、单一主体、居中、平涂、局部强调色均为8/8",
+        "用户确认喜欢局部强调色、疏朗、单一主体",
+        "用户明确拒绝海报暖调与居中对齐的推断，但收藏观察仍显示居中8/8，故仅作中等置信"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 1438,
+      "usage": {
+        "input": 2816,
+        "hits": 1536,
+        "output": 126,
+        "highCny": 0.00362944
+      }
+    },
+    {
+      "arm": "D",
+      "pairId": "h-08",
+      "swapped": false,
+      "rawChoice": "left",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "左图低饱和、平涂、大留白且层级清晰，更贴合海报收藏特征；右图高饱和多色玻璃与强光泽，虽局部强调色但整体更繁复。",
+      "citedEvidence": [
+        "海报收藏：大留白、单一主体、平涂、层级分明、局部强调色（8/8）",
+        "用户喜欢局部强调色、疏朗、自然肌理",
+        "用户拒绝海报暖调、光滑、非对称"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 3243,
+      "usage": {
+        "input": 2816,
+        "hits": 1536,
+        "output": 109,
+        "highCny": 0.00349344
+      }
+    },
+    {
+      "arm": "D",
+      "pairId": "h-09",
+      "swapped": false,
+      "rawChoice": null,
+      "canonicalChoice": null,
+      "rationale": "",
+      "citedEvidence": [],
+      "error": "网络错误: Error: read ECONNRESET",
+      "model": "deepseek-flash",
+      "reportedModel": null,
+      "ms": 2040,
+      "usage": null
+    },
+    {
+      "arm": "D",
+      "pairId": "h-10",
+      "swapped": true,
+      "rawChoice": "left",
+      "canonicalChoice": "b",
+      "confidence": "medium",
+      "rationale": "左图暖调木石与炉火形成强明暗和自然肌理，局部橙色按钮作强调；右图冷灰蓝、低对比，虽疏朗但缺少用户偏好的暖调与强明暗。",
+      "citedEvidence": [
+        "左图：暖色木石、炉火强明暗、自然肌理、橙色强调按钮",
+        "右图：冷灰蓝低对比、雪景与水面，强调色较弱",
+        "档案：网页偏好强明暗、自然肌理、局部强调色；网页暖调胜出冷调"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 2800,
+      "usage": {
+        "input": 2686,
+        "hits": 1536,
+        "output": 130,
+        "highCny": 0.00340144
+      }
+    },
+    {
+      "arm": "D",
+      "pairId": "h-11",
+      "swapped": false,
+      "rawChoice": "right",
+      "canonicalChoice": "b",
+      "confidence": "medium",
+      "rationale": "右图更贴合档案：浅色中性底、疏朗留白、分栏与偏置构图，局部金色强调克制；左图强明暗虽符合一项偏好，但整体偏暗且信息更密。",
+      "citedEvidence": [
+        "网页偏好：疏朗、分栏、偏置、中性色、局部强调色",
+        "网页偏好：强明暗",
+        "右图：浅色中性底、左右分栏、大留白、局部金色强调",
+        "左图：深色高对比、信息较密"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 2879,
+      "usage": {
+        "input": 2686,
+        "hits": 1536,
+        "output": 123,
+        "highCny": 0.00334544
+      }
+    },
+    {
+      "arm": "D",
+      "pairId": "h-12",
+      "swapped": false,
+      "rawChoice": "right",
+      "canonicalChoice": "b",
+      "confidence": "medium",
+      "rationale": "右图更贴合用户偏好的网页疏朗、分栏、非对称、中性色与自然肌理；左图虽分栏清晰，但偏技术密集、冷硬，自然肌理和疏朗感较弱。",
+      "citedEvidence": [
+        "用户确认喜欢网页中的疏朗、分栏、非对称、中性色与自然肌理",
+        "右图采用左右分栏、大留白、暖中性色与木纹/织物自然肌理",
+        "左图信息密集、冷灰技术界面感更强"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 7643,
+      "usage": {
+        "input": 2686,
+        "hits": 1536,
+        "output": 122,
+        "highCny": 0.00333744
+      }
+    },
+    {
+      "arm": "D",
+      "pairId": "h-13",
+      "swapped": false,
+      "rawChoice": "left",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "左图以单一植物标本为视觉主体，留白疏朗、分栏清晰，并带暖调与局部强调色，更贴合用户已确认的网页偏好；右图网格密集、主体分散，疏朗感较弱。",
+      "citedEvidence": [
+        "左图单一主体与大面积留白",
+        "左图分栏、层级分明且带暖调",
+        "用户确认喜欢网页中的疏朗、分栏、单一主体和局部强调色",
+        "右图为多卡片密集网格，视觉主体分散"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 2298,
+      "usage": {
+        "input": 2686,
+        "hits": 1536,
+        "output": 118,
+        "highCny": 0.00330544
+      }
+    },
+    {
+      "arm": "D",
+      "pairId": "h-14",
+      "swapped": true,
+      "rawChoice": "right",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "右图以单一主体、大留白和偏置构图呈现山景列车，疏朗且层级清晰，更贴合用户对网页疏朗、单一主体、偏置及自然肌理的偏好；左图信息密集、分栏繁杂，虽符合分栏但整体更拥挤。",
+      "citedEvidence": [
+        "右图：大留白、单一主体、偏置构图与自然山景肌理",
+        "用户确认喜欢网页中的疏朗、单一主体、偏置、自然肌理",
+        "左图：多栏信息密集，视觉重心分散"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 1742,
+      "usage": {
+        "input": 2686,
+        "hits": 1536,
+        "output": 129,
+        "highCny": 0.00339344
+      }
+    },
+    {
+      "arm": "D",
+      "pairId": "h-15",
+      "swapped": false,
+      "rawChoice": "left",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "左图暖调陶土、自然肌理与局部强调色更贴合档案；右图冷灰混凝土虽疏朗分栏，但整体偏冷、质感较硬。",
+      "citedEvidence": [
+        "网页偏好自然肌理、局部强调色、强明暗、疏朗与分栏",
+        "网页暖调胜出冷调",
+        "左图陶土砖呈现自然肌理与暖色强调"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 2962,
+      "usage": {
+        "input": 2686,
+        "hits": 1536,
+        "output": 98,
+        "highCny": 0.00314544
+      }
+    },
+    {
+      "arm": "D",
+      "pairId": "h-16",
+      "swapped": false,
+      "rawChoice": "right",
+      "canonicalChoice": "b",
+      "confidence": "medium",
+      "rationale": "右图以米白低饱和为底，蓝色标识形成克制的局部强调色，构图偏置且留白疏朗，更贴合品牌包装偏好；左图灰绿与米色较柔和，强调色不突出。",
+      "citedEvidence": [
+        "品牌包装偏好：自然肌理、局部强调色、非对称、疏朗",
+        "品牌包装偏好：低饱和（支持18/冲突2）",
+        "右图：米白底+蓝色KOVA标识，局部强调色明显",
+        "右图：罐体与纸盒偏置摆放，留白疏朗"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 2478,
+      "usage": {
+        "input": 2817,
+        "hits": 1536,
+        "output": 133,
+        "highCny": 0.00368744
+      }
+    },
+    {
+      "arm": "D",
+      "pairId": "h-17",
+      "swapped": true,
+      "rawChoice": "right",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "右图更贴合品牌包装偏好：低饱和中性色、自然肌理、疏朗留白与偏置构图；左图高饱和撞色和几何装饰更接近海报式表达，且用户已拒绝品牌包装中的中性色推断，但整体仍以自然肌理与疏朗为主。",
+      "citedEvidence": [
+        "品牌包装偏好自然肌理、疏朗、偏置、低饱和",
+        "收藏品牌包装多为单一主体、多层景深、均匀光、层级分明",
+        "右图呈低饱和中性色、自然石材肌理与疏朗留白",
+        "左图使用高饱和黄蓝红撞色与几何装饰"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 4630,
+      "usage": {
+        "input": 2817,
+        "hits": 1536,
+        "output": 147,
+        "highCny": 0.00379944
+      }
+    },
+    {
+      "arm": "D",
+      "pairId": "h-18",
+      "swapped": false,
+      "rawChoice": "left",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "左图有自然肌理、低饱和与疏朗留白，更贴合品牌包装偏好；右图虽光滑极简，但缺少自然质感与局部强调。",
+      "citedEvidence": [
+        "品牌包装喜欢自然肌理（支持12/冲突0）",
+        "品牌包装喜欢疏朗（支持18/冲突0）",
+        "品牌包装喜欢低饱和（支持18/冲突2）",
+        "左图可见陶土、木箱与纸标签的自然肌理"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 3014,
+      "usage": {
+        "input": 2817,
+        "hits": 1536,
+        "output": 109,
+        "highCny": 0.00349544
+      }
+    },
+    {
+      "arm": "D",
+      "pairId": "h-19",
+      "swapped": false,
+      "rawChoice": "left",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "左图以几何切面构成树形，直边几何与低饱和绿米色更贴合品牌包装偏好；右图有机曲线虽自然，但纹样更密、装饰性更强，疏朗感较弱。",
+      "citedEvidence": [
+        "品牌包装偏好：自然肌理、局部强调色、非对称、疏朗",
+        "跨轮投票：品牌包装造型直边几何胜出混合轮廓",
+        "左图：几何切面树形、低饱和绿米色、留白较疏朗",
+        "右图：有机曲线藤蔓纹样、装饰密度更高"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 2715,
+      "usage": {
+        "input": 2817,
+        "hits": 1536,
+        "output": 133,
+        "highCny": 0.00368744
+      }
+    },
+    {
+      "arm": "D",
+      "pairId": "h-20",
+      "swapped": true,
+      "rawChoice": "left",
+      "canonicalChoice": "b",
+      "confidence": "medium",
+      "rationale": "左图有自然织物肌理、暖色局部强调与偏置构图，更贴合品牌包装偏好；右图虽低饱和疏朗，但偏冷硬、光滑，且中性色与光滑曾被明确拒绝。",
+      "citedEvidence": [
+        "品牌包装喜欢自然肌理、局部强调色、非对称、疏朗",
+        "品牌包装拒绝中性色、光滑、居中对齐",
+        "左图可见织物肌理、暖棕内衬与偏置摆放；右图以冷灰光滑几何台面为主"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 5443,
+      "usage": {
+        "input": 2817,
+        "hits": 1536,
+        "output": 121,
+        "highCny": 0.00359144
+      }
+    },
+    {
+      "arm": "D",
+      "pairId": "h-21",
+      "swapped": false,
+      "rawChoice": "right",
+      "canonicalChoice": "b",
+      "confidence": "medium",
+      "rationale": "右图包装更疏朗、低饱和且偏置，罐与盒错落形成非对称；左图居中对称、信息更密，较不符合已确认偏好。",
+      "citedEvidence": [
+        "品牌包装偏好：自然肌理、局部强调色、非对称、疏朗、低饱和",
+        "已拒绝推断：品牌包装中的居中对齐、文字叠图、光滑",
+        "右图：罐与盒错位摆放，留白更多，标签层级简洁",
+        "左图：盒罐居中叠放，边框与文字信息较密"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 2437,
+      "usage": {
+        "input": 2817,
+        "hits": 1536,
+        "output": 127,
+        "highCny": 0.00363944
+      }
+    },
+    {
+      "arm": "D",
+      "pairId": "h-22",
+      "swapped": true,
+      "rawChoice": "left",
+      "canonicalChoice": "b",
+      "confidence": "medium",
+      "rationale": "左图包装更疏朗、层级清晰，橙白局部强调色克制，盒面干净且偏置构图；右图文字密集、做旧肌理明显，虽自然肌理受偏好，但整体更拥挤。",
+      "citedEvidence": [
+        "品牌包装偏好：自然肌理、局部强调色、非对称、疏朗",
+        "品牌包装拒绝推断：文字叠图、居中对齐、光滑",
+        "左图：橙白分区、留白较多、层级分明",
+        "右图：做旧肌理明显、文字信息更密集"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 3052,
+      "usage": {
+        "input": 2817,
+        "hits": 1536,
+        "output": 127,
+        "highCny": 0.00363944
+      }
+    },
+    {
+      "arm": "D",
+      "pairId": "h-23",
+      "swapped": false,
+      "rawChoice": "left",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "左图低饱和、均匀柔光、大留白与自然木纹更贴合摄影偏好；右图暖色高饱和、硬光强阴影，与已确认的低饱和、均匀光及拒绝柔光/暖调倾向相冲突。",
+      "citedEvidence": [
+        "摄影作品喜欢自然肌理、疏朗、哑光、偏置",
+        "摄影作品收藏多为大留白、单一主体、低饱和、均匀光",
+        "右图呈暖色高饱和与硬光强阴影"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 4133,
+      "usage": {
+        "input": 2816,
+        "hits": 1536,
+        "output": 116,
+        "highCny": 0.00354944
+      }
+    },
+    {
+      "arm": "D",
+      "pairId": "h-24",
+      "swapped": true,
+      "rawChoice": "left",
+      "canonicalChoice": "b",
+      "confidence": "medium",
+      "rationale": "左图大留白、单一主体、低饱和哑光，且曲线偏置构图更疏朗；右图居中对称、主体占满，较接近用户已拒绝的居中/非对称偏好。",
+      "citedEvidence": [
+        "摄影作品喜欢自然肌理、疏朗、哑光、偏置",
+        "摄影作品收藏多为大留白、单一主体、低饱和",
+        "已拒绝摄影作品非对称与柔光"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 5269,
+      "usage": {
+        "input": 2816,
+        "hits": 1536,
+        "output": 102,
+        "highCny": 0.00343744
+      }
+    },
+    {
+      "arm": "D",
+      "pairId": "h-25",
+      "swapped": true,
+      "rawChoice": "left",
+      "canonicalChoice": "b",
+      "confidence": "medium",
+      "rationale": "左图低饱和、哑光、均匀光，卵石与水流形成自然肌理和疏朗层次，更贴合摄影偏好；右图岩壁密集、明暗硬且偏粗糙。",
+      "citedEvidence": [
+        "摄影作品喜欢自然肌理（支持18/冲突0）",
+        "摄影作品喜欢疏朗（支持18/冲突0）",
+        "摄影作品喜欢哑光（支持21/冲突0）",
+        "摄影作品喜欢均匀光（7/9收藏）",
+        "左图卵石与长曝光水流呈低饱和哑光自然肌理",
+        "右图岩壁密集且明暗对比强"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 3757,
+      "usage": {
+        "input": 2816,
+        "hits": 1536,
+        "output": 140,
+        "highCny": 0.00374144
+      }
+    },
+    {
+      "arm": "D",
+      "pairId": "h-26",
+      "swapped": true,
+      "rawChoice": "right",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "右图暖调、自然木石肌理与局部强光更贴合其自然肌理、强明暗偏好；左图冷灰、对称且偏暗，虽疏朗但整体更疏离。",
+      "citedEvidence": [
+        "摄影作品·自然肌理（支持18/冲突0）",
+        "网页·强明暗（支持13/冲突0）",
+        "摄影作品·疏朗（支持18/冲突0）",
+        "摄影作品·哑光（支持21/冲突0）",
+        "右图暖色木石肌理与窗光形成明暗层次"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 6539,
+      "usage": {
+        "input": 2816,
+        "hits": 1536,
+        "output": 132,
+        "highCny": 0.00367744
+      }
+    },
+    {
+      "arm": "D",
+      "pairId": "h-27",
+      "swapped": false,
+      "rawChoice": "left",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "用户摄影偏好自然肌理、疏朗、哑光与低饱和；左图雾中石桥、溪石与落叶层次自然，色调克制。右图色彩浓艳、对比强，虽构图完整但更接近高饱和风景明信片。",
+      "citedEvidence": [
+        "摄影作品·自然肌理（支持18/冲突0）",
+        "摄影作品·疏朗（支持18/冲突0）",
+        "摄影作品·哑光（支持21/冲突0）",
+        "摄影作品·低饱和（收藏9/9）",
+        "左图雾中石桥与溪石自然肌理、低饱和；右图红橙高饱和、强对比"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 5859,
+      "usage": {
+        "input": 2816,
+        "hits": 1536,
+        "output": 151,
+        "highCny": 0.00382944
+      }
+    },
+    {
+      "arm": "D",
+      "pairId": "h-28",
+      "swapped": false,
+      "rawChoice": "left",
+      "canonicalChoice": "a",
+      "confidence": "medium",
+      "rationale": "左图有自然肌理、低饱和、偏置主体与疏朗留白，更贴合摄影偏好；右图暗部过重、主体被裁切，虽有大留白但整体偏压抑。",
+      "citedEvidence": [
+        "摄影作品喜欢自然肌理（支持18/冲突0）",
+        "摄影作品喜欢疏朗（支持18/冲突0）",
+        "摄影作品喜欢哑光（支持21/冲突0）",
+        "摄影作品喜欢偏置（支持19/冲突7）",
+        "收藏摄影作品大留白9/9、单一主体9/9、低饱和9/9"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 2639,
+      "usage": {
+        "input": 2816,
+        "hits": 1536,
+        "output": 138,
+        "highCny": 0.00372544
+      }
+    },
+    {
+      "arm": "D",
+      "pairId": "h-29",
+      "swapped": true,
+      "rawChoice": "left",
+      "canonicalChoice": "b",
+      "confidence": "medium",
+      "rationale": "左图雾中桥体低饱和、哑光、大留白且单一主体，契合摄影偏好；右图蓝天高对比、密集钢索，偏硬朗拥挤。",
+      "citedEvidence": [
+        "摄影作品喜欢自然肌理、疏朗、哑光",
+        "摄影收藏多为大留白、单一主体、低饱和",
+        "右图蓝天高饱和且钢索密集"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 7106,
+      "usage": {
+        "input": 2816,
+        "hits": 1536,
+        "output": 92,
+        "highCny": 0.00335744
+      }
+    },
+    {
+      "arm": "D",
+      "pairId": "h-30",
+      "swapped": false,
+      "rawChoice": "right",
+      "canonicalChoice": "b",
+      "confidence": "medium",
+      "rationale": "右图大留白、单一主体、偏置构图，墙面自然肌理与硬光斜影更贴合其摄影偏好；左图对称居中、信息密集，且用户已拒绝摄影非对称偏好但更偏好留白与肌理。",
+      "citedEvidence": [
+        "摄影作品喜欢自然肌理（支持18/冲突0）",
+        "摄影作品喜欢疏朗（支持18/冲突0）",
+        "摄影作品喜欢哑光（支持21/冲突0）",
+        "收藏摄影作品大留白9/9、单一主体9/9、低饱和9/9",
+        "摄影光影硬光胜出柔光（2胜/0负）"
+      ],
+      "error": null,
+      "model": "deepseek-flash",
+      "reportedModel": "deepseek-flash",
+      "ms": 5809,
+      "usage": {
+        "input": 2816,
+        "hits": 1536,
+        "output": 149,
+        "highCny": 0.00381344
+      }
+    }
+  ],
+  "predictionSeal": "db3a5227d53c6887c447fdfd24aa933c13905a9828282785412d5c0d8bf28478"
+}
