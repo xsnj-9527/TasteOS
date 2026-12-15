@@ -6,6 +6,6 @@
   "light":{"name":"光影","tags":{"soft":"柔光","hard":"硬光","contrast":"强明暗","backlit":"逆光","flat":"平涂","even":"均匀光","dim":"低照度","silhouette":"剪影"}},
   "density":{"name":"信息密度","tags":{"sparse":"疏朗","moderate":"适中","dense":"密集"}},
   "typography":{"name":"排版","tags":{"serif":"衬线体","sans":"无衬线体","hand":"手写体","display":"装饰字体","hierarchy":"层级分明","uniform":"层级平缓","left":"左对齐","center":"居中对齐","right":"右对齐","columns":"图文分栏","stack":"图文上下排列","overlay":"文字叠图"}},
-  "medium":{"name":"媒介","tags":{"web":"网页","poster":"海报","photo":"摄影作品","illustration":"独幅插画","painting":"绘画作品","print":"出版物","interface":"应用界面","graphic":"平面作品","render":"三维作品","other":"其他载体"},"materials":{"photo":"摄影","illustration":"插画","painting":"绘画","vector":"平面图形","render":"三维渲染","collage":"拼贴","type":"文字素材"}},
+  "medium":{"name":"媒介","tags":{"web":"网页","poster":"海报","photo":"摄影作品","illustration":"独幅插画","painting":"绘画作品","print":"出版物","packaging":"品牌包装","interface":"应用界面","graphic":"平面作品","render":"三维作品","other":"其他载体"},"materials":{"photo":"摄影","illustration":"插画","painting":"绘画","vector":"平面图形","render":"三维渲染","collage":"拼贴","type":"文字素材"}},
   "mood":{"name":"情绪氛围","tags":{"nostalgic":"怀旧","restrained":"克制","playful":"活泼","quiet":"宁静","warm":"温馨","tense":"紧张","solemn":"庄重","dreamy":"梦幻","dynamic":"动感","cool":"冷峻","lonely":"孤寂","mysterious":"神秘"}}
 }

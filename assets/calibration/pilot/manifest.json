@@ -1,0 +1,390 @@
+{
+  "version": "m331-pilot-v1",
+  "createdAt": "2026-12-15",
+  "groups": [
+    {
+      "id": "p1",
+      "order": 1,
+      "status": "ready",
+      "category": "平面海报",
+      "taxonomyMedium": "poster",
+      "compatMedium": "poster",
+      "axis": "shape",
+      "axisLabel": "造型",
+      "contrastTags": [
+        "angular",
+        "organic"
+      ],
+      "contrastLabels": [
+        "直边几何",
+        "有机曲线"
+      ],
+      "title": "BOTANICA · 植物展双版丝网印刷海报",
+      "controlledVariables": "同为 3:4 暖象牙棉纸丝网印刷展讯海报（#F5F1E6），统一陶土红 / 深松绿 / 炭黑三色套印与「BOTANICA / AUTUMN EXHIBITION」版式层级。",
+      "designIntent": "在相同配色、纸张质感与排版比例下，检验用户对植物图形轮廓「包豪斯直边几何」与「舒展有机曲线」的纯造型取舍。",
+      "source": "Nano Banana / ImageGen 原创生成",
+      "items": [
+        {
+          "id": "p1-a",
+          "side": "a",
+          "file": "p1-a.jpg",
+          "tag": "angular",
+          "tagLabel": "直边几何",
+          "caption": "锐利折线、切面三角与建筑感矩形茎干构成的植物剪影",
+          "width": 864,
+          "height": 1152,
+          "bytes": 520204,
+          "sha256": "551c222220d4efe4855200e58197b44eed9a87dd13066ac7e3f6b605070250ef"
+        },
+        {
+          "id": "p1-b",
+          "side": "b",
+          "file": "p1-b.jpg",
+          "tag": "organic",
+          "tagLabel": "有机曲线",
+          "caption": "流动弧线花茎与马蒂斯剪纸式舒展有机叶瓣",
+          "width": 864,
+          "height": 1152,
+          "bytes": 573852,
+          "sha256": "d5d12a631e6e5b8f6d989ad689255380dfdaa0a0c62b6b9ca08d7c61313c338d"
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "order": 2,
+      "status": "ready",
+      "category": "平面海报",
+      "taxonomyMedium": "poster",
+      "compatMedium": "poster",
+      "axis": "texture",
+      "axisLabel": "质感",
+      "contrastTags": [
+        "rough",
+        "smooth"
+      ],
+      "contrastLabels": [
+        "粗糙手作肌理",
+        "光滑现代平涂"
+      ],
+      "title": "NOCTURNE · 爵士与氛围音乐夜海报",
+      "controlledVariables": "同为 3:4 深午夜蓝（#182538）+ 暖琥珀金（#D68F42）+ 象牙白居中黑胶铜管主视觉与「NOCTURNE / JAZZ & AMBIENT」排版。",
+      "designIntent": "保持构图、配色与标题完全一致，仅对比 Risograph/凸版棉纸纤维颗粒质感与丝滑哑光铜版纸现代平涂。",
+      "source": "A 面：Nano Banana / ImageGen 原创生成；B 面：Gemini API (gemini-nano-banana-3) 基于 A 图控变量生成",
+      "items": [
+        {
+          "id": "p2-a",
+          "side": "a",
+          "file": "p2-a.jpg",
+          "tag": "rough",
+          "tagLabel": "粗糙肌理",
+          "caption": "厚实手工棉纸纤维、Risograph 油墨颗粒与微微套印肌理",
+          "width": 864,
+          "height": 1152,
+          "bytes": 953632,
+          "sha256": "88c21bb0c5a1c34311c160c8e328546fd6fb8565ff3d86f964e1acf55c2bda10"
+        },
+        {
+          "id": "p2-b",
+          "side": "b",
+          "file": "p2-b.jpg",
+          "tag": "smooth",
+          "tagLabel": "光滑现代",
+          "caption": "彻底去除纸纹颗粒，转为洁净锐利的现代哑光平涂色面",
+          "width": 864,
+          "height": 1152,
+          "bytes": 597570,
+          "sha256": "4084d5be611925c1328fa55eeddbfa9f3ef9797d09ce333393590a483114a762"
+        }
+      ]
+    },
+    {
+      "id": "w1",
+      "order": 3,
+      "status": "ready",
+      "category": "网页设计",
+      "taxonomyMedium": "web",
+      "compatMedium": "web",
+      "axis": "density",
+      "axisLabel": "信息密度",
+      "contrastTags": [
+        "sparse",
+        "dense"
+      ],
+      "contrastLabels": [
+        "疏朗高留白",
+        "紧凑编辑栅格"
+      ],
+      "title": "MONOLITH · 独立建筑与空间杂志网页首屏",
+      "controlledVariables": "同为 16:9 正视无畸变桌面网页首屏，统一暖浅纸底（#F7F5EF）、炭黑衬线大标题、暖棕点缀与「MONOLITH」顶部 4 项导航。",
+      "designIntent": "控制建筑摄影色调与品牌字体一致，对比「高留白单图画廊首屏」与「1px 细线多栏瑞士编辑索引网格」的信息密度偏好。",
+      "source": "A 面：Nano Banana / ImageGen 原创生成；B 面：Gemini API (gemini-nano-banana-3) 基于 A 图控变量生成",
+      "items": [
+        {
+          "id": "w1-a",
+          "side": "a",
+          "file": "w1-a.jpg",
+          "tag": "sparse",
+          "tagLabel": "疏朗",
+          "caption": "大留白画廊编辑风：左侧克制衬线标题与导语，右侧单幅清水混凝土光影摄影",
+          "width": 1344,
+          "height": 756,
+          "bytes": 423687,
+          "sha256": "bb788f946c0184348c78497387c0e0349c31fae6a7a2729662b639837365eb3d"
+        },
+        {
+          "id": "w1-b",
+          "side": "b",
+          "file": "w1-b.jpg",
+          "tag": "dense",
+          "tagLabel": "密集",
+          "caption": "1px 细线瑞士编辑索引栅格：左侧编号目录与 4 条带缩略图专题栏位",
+          "width": 1344,
+          "height": 756,
+          "bytes": 517996,
+          "sha256": "2c1769f7fad51898491e8345fc79c43738a13d854bf731ec9e67330bf441ae15"
+        }
+      ]
+    },
+    {
+      "id": "w2",
+      "order": 4,
+      "status": "ready",
+      "category": "网页设计",
+      "taxonomyMedium": "web",
+      "compatMedium": "web",
+      "axis": "color",
+      "axisLabel": "色彩",
+      "contrastTags": [
+        "warm",
+        "cool"
+      ],
+      "contrastLabels": [
+        "暖调",
+        "冷调"
+      ],
+      "title": "ATELIER KO · 手工陶瓷器皿工作室网页",
+      "controlledVariables": "同为 16:9 正视无边框非对称左右分栏网页 UI，布局、器皿造型、构图取景与「Earth, Shaped Slowly」文案排印完全一致。",
+      "designIntent": "严格锁定版式与主体造型，单独检验用户对网页界面的「暖燕麦陶土色温」与「清冷矿物灰青色温」偏好。",
+      "source": "Nano Banana / ImageGen 原创生成",
+      "items": [
+        {
+          "id": "w2-a",
+          "side": "a",
+          "file": "w2-a.jpg",
+          "tag": "warm",
+          "tagLabel": "暖调",
+          "caption": "暖燕麦亚麻底色（#F4EFE6）、赤陶按钮与午后暖光下的粗陶器皿",
+          "width": 1344,
+          "height": 756,
+          "bytes": 432253,
+          "sha256": "bb74795cb3d518510fb8bcb7b336068266e9cc5e0ebd6b6b4812f704d3a1be45"
+        },
+        {
+          "id": "w2-b",
+          "side": "b",
+          "file": "w2-b.jpg",
+          "tag": "cool",
+          "tagLabel": "冷调",
+          "caption": "清冷矿物灰白底色（#EEF2F4）、石板青蓝按钮与北窗冷天光下的灰釉器皿",
+          "width": 1344,
+          "height": 756,
+          "bytes": 375042,
+          "sha256": "a4ce3349faff6918543a2e53725909f5f7f91ec76375b3c0002912a89e1e45d4"
+        }
+      ]
+    },
+    {
+      "id": "b1",
+      "order": 5,
+      "status": "ready",
+      "category": "品牌包装",
+      "taxonomyMedium": "packaging",
+      "compatMedium": "graphic",
+      "axis": "typography",
+      "axisLabel": "排版",
+      "contrastTags": [
+        "serif",
+        "sans"
+      ],
+      "contrastLabels": [
+        "衬线体",
+        "无衬线体"
+      ],
+      "title": "VERDANT · 植物香氛玻璃瓶与纸盒包装",
+      "controlledVariables": "同为 3:4 棚拍静物，磨砂深橄榄绿玻璃瓶与米白棉纸硬盒置于浅灰洞石台面，柔和侧窗光与标签比例完全一致。",
+      "designIntent": "保持瓶型、材质与光影不变，对比「高对比古典衬线体居中标签」与「瑞士现代主义清晰无衬线体」的气质取舍。",
+      "source": "A 面：Nano Banana / ImageGen 原创生成；B 面：Gemini API (gemini-nano-banana-3) 基于 A 图控变量生成",
+      "items": [
+        {
+          "id": "b1-a",
+          "side": "a",
+          "file": "b1-a.jpg",
+          "tag": "serif",
+          "tagLabel": "衬线体",
+          "caption": "细线框内高对比古典衬线大字 VERDANT 配居中 CEDAR & MOSS 副标题",
+          "width": 864,
+          "height": 1152,
+          "bytes": 598726,
+          "sha256": "a683d48f1f453134e7dd1ec56513a1e072e4340c4526eeb8f2d61d503cb150fc"
+        },
+        {
+          "id": "b1-b",
+          "side": "b",
+          "file": "b1-b.jpg",
+          "tag": "sans",
+          "tagLabel": "无衬线体",
+          "caption": "瑞士现代主义清晰无衬线体左对齐编排 NO. 04 与 VERDANT 规格标识",
+          "width": 864,
+          "height": 1152,
+          "bytes": 634875,
+          "sha256": "795e0271c0f92b1e4ee24fdb3ea6a7e1733611bcc12b28df3465fd54ebd43b3b"
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "order": 6,
+      "status": "ready",
+      "category": "品牌包装",
+      "taxonomyMedium": "packaging",
+      "compatMedium": "graphic",
+      "axis": "color",
+      "axisLabel": "色彩",
+      "contrastTags": [
+        "muted",
+        "vivid"
+      ],
+      "contrastLabels": [
+        "低饱和",
+        "高饱和"
+      ],
+      "title": "SOLSTICE · 精品手工巧克力抽拉礼盒",
+      "controlledVariables": "同为 3:4 浅灰哑光台面 3/4 俯拍抽拉纸盒，几何色块分割、未涂布纸质压凹工艺与「SOLSTICE / SINGLE ORIGIN CACAO」压印字样完全一致。",
+      "designIntent": "保留结构与高级压凹工艺，检验包装色彩偏好是偏向克制的莫兰迪低饱和灰调，还是鲜明高纯度艺术撞色。",
+      "source": "A 面：Nano Banana / ImageGen 原创生成；B 面：Gemini API (gemini-nano-banana-3) 基于 A 图控变量生成",
+      "items": [
+        {
+          "id": "b2-a",
+          "side": "a",
+          "file": "b2-a.jpg",
+          "tag": "muted",
+          "tagLabel": "低饱和",
+          "caption": "灰燕麦、鼠尾草灰绿与干枯玫瑰粉构成的克制莫兰迪哑光色块",
+          "width": 864,
+          "height": 1152,
+          "bytes": 447571,
+          "sha256": "2a4b795c04668324ffbea6d0f4a49685ccb8097d16f655b06cd1f600499c0550"
+        },
+        {
+          "id": "b2-b",
+          "side": "b",
+          "file": "b2-b.jpg",
+          "tag": "vivid",
+          "tagLabel": "高饱和",
+          "caption": "饱满钴蓝、明快朱橙与亮柠黄构成的鲜明高纯度艺术撞色",
+          "width": 864,
+          "height": 1152,
+          "bytes": 497993,
+          "sha256": "5a4b23d66e4fd63be1946fac0c7c5852682c16067da864fe552f37af171adaf0"
+        }
+      ]
+    },
+    {
+      "id": "s1",
+      "order": 7,
+      "status": "ready",
+      "category": "摄影",
+      "taxonomyMedium": "photo",
+      "compatMedium": "photo",
+      "axis": "light",
+      "axisLabel": "光影",
+      "contrastTags": [
+        "soft",
+        "hard"
+      ],
+      "contrastLabels": [
+        "柔光",
+        "硬光"
+      ],
+      "title": "混凝土美术馆长廊 · 建筑光影摄影",
+      "controlledVariables": "同为 3:4 中画幅建筑空间摄影：相同清水混凝土墙面、浅灰洞石地面、居中原木长凳与直廊透视机位，无人物干扰。",
+      "designIntent": "严格固定空间与构图，单独对比「阴天天窗漫射柔光」与「低角度晴朗直射硬光几何阴影」的氛围取向。",
+      "source": "Nano Banana / ImageGen 原创生成",
+      "items": [
+        {
+          "id": "s1-a",
+          "side": "a",
+          "file": "s1-a.jpg",
+          "tag": "soft",
+          "tagLabel": "柔光",
+          "caption": "阴天天窗漫射出的均匀柔和光线，墙面与石材灰阶细腻过渡",
+          "width": 864,
+          "height": 1152,
+          "bytes": 613102,
+          "sha256": "3113c271c4d96612ed31d8739730ec966e5efb9471a90eb710c76945cc51add3"
+        },
+        {
+          "id": "s1-b",
+          "side": "b",
+          "file": "s1-b.jpg",
+          "tag": "hard",
+          "tagLabel": "硬光",
+          "caption": "侧上方天窗斜射的强烈晴朗日光，在墙面与地面切出锐利几何明暗边界",
+          "width": 864,
+          "height": 1152,
+          "bytes": 654830,
+          "sha256": "deac434d29bed333f2f95a311ff93500e4c91291479ab80fec05709a8352a72e"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "order": 8,
+      "status": "ready",
+      "category": "摄影",
+      "taxonomyMedium": "photo",
+      "compatMedium": "photo",
+      "axis": "composition",
+      "axisLabel": "构图",
+      "contrastTags": [
+        "symmetry",
+        "asymmetry"
+      ],
+      "contrastLabels": [
+        "对称",
+        "非对称"
+      ],
+      "title": "清晨薄雾木栈道 · 海岸极简摄影",
+      "controlledVariables": "同为 3:4 中画幅胶片海岸风光：相同清冷灰蓝晨雾色调、平静雾海无缝地平线与风化暗木栈道材质。",
+      "designIntent": "控制天气、光线与材质完全一致，仅比较「严格垂直中轴对称」与「大幅偏置留白非对称」构图偏好。",
+      "source": "A 面：Nano Banana / ImageGen 原创生成；B 面：Gemini API (gemini-nano-banana-3) 基于 A 图控变量生成",
+      "items": [
+        {
+          "id": "s2-a",
+          "side": "a",
+          "file": "s2-a.jpg",
+          "tag": "symmetry",
+          "tagLabel": "对称",
+          "caption": "风化木栈道沿画面中轴笔直延伸至远方雾海，左右水天严密对称",
+          "width": 864,
+          "height": 1152,
+          "bytes": 580679,
+          "sha256": "514ffb539241393774852ef01dbb8dd09b097bb99b05ca0063b46380628fa5c2"
+        },
+        {
+          "id": "s2-b",
+          "side": "b",
+          "file": "s2-b.jpg",
+          "tag": "asymmetry",
+          "tagLabel": "非对称",
+          "caption": "木栈道偏置落于画面右侧三分之一处，左侧留出大片宁静雾海留白",
+          "width": 864,
+          "height": 1152,
+          "bytes": 570595,
+          "sha256": "b4a80b6d81be60b668eb248d9ac79ba524d51b6969ee1af2cb8c74141b264ad2"
+        }
+      ]
+    }
+  ]
+}

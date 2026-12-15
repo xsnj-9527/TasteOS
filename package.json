@@ -15,6 +15,10 @@
     "review:m31": "node tools/build-m25.mjs --m31",
     "review:m32": "node tools/build-m25.mjs --m32",
     "review:m33": "node tools/build-m25.mjs --m33",
+    "review:m331": "node tools/build-m331-pilot.mjs",
+    "review:m331:v1": "node tools/build-m331-pilot.mjs --v1",
+    "review:m331:refine": "node tools/build-m331-refine.mjs",
+    "audit:m331": "node tools/audit-calibration.mjs",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "test:desktop": "tauri build --debug --no-bundle --config tests/tauri.test.json && node tests/desktop.mjs && node tests/desktop.mjs --personal && node tests/desktop.mjs --m31"
   },

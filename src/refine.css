@@ -13,10 +13,21 @@
 .ref-question progress::-webkit-progress-bar {background:#ebe8e0}
 .ref-question progress::-webkit-progress-value {background:var(--accent)}
 .ref-pair {display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.ref-pair button {min-width:0;background:#eeece6;border:2px solid transparent;border-radius:4px;position:relative;padding:14px}
-.ref-pair button:enabled:hover {border-color:var(--ink)}
-.ref-pair img {width:100%;height:clamp(210px,calc(100vh - 390px),590px);object-fit:contain}
-.ref-pair button span {display:block;margin-top:10px;font-size:14px}
+.ref-option {display:flex;flex-direction:column;gap:8px;min-width:0}
+.ref-card {min-width:0;width:100%;background:#eeece6;border:2px solid transparent;border-radius:4px;position:relative;padding:14px}
+.ref-card:enabled:hover {border-color:var(--ink)}
+.ref-card img {width:100%;height:clamp(210px,calc(100vh - 420px),560px);object-fit:contain}
+.ref-card span {display:block;margin-top:10px;font-size:14px}
+.ref-only {align-self:center;font-size:13px;padding:4px 10px;border:1px solid var(--line);border-radius:4px;background:var(--paper)}
+.ref-only:enabled:hover {border-color:var(--ink);color:var(--ink)}
+.ref-coverage {margin:14px 0 0;font-size:13px;color:var(--muted)}
+.ref-coverage summary {cursor:pointer}
+.ref-coverage table {width:100%;border-collapse:collapse;margin-top:10px;font-size:12px}
+.ref-coverage th,.ref-coverage td {border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+.ref-relative {margin:24px 0;padding:18px 0;border-top:1px solid var(--line)}
+.ref-relative h2 {margin:6px 0 10px;font-size:20px}
+.ref-eng-log {margin-top:26px;border-top:1px solid var(--line);padding-top:14px}
+.ref-eng-log summary {cursor:pointer;color:var(--muted);font-size:13px}
 .ref-controls {justify-content:center;margin:22px auto 12px}
 .refine kbd {font:13px Georgia,serif;color:#736e64;padding:2px 6px;border:1px solid #cec9bf;border-radius:4px}
 .ref-log {margin:24px 0}
@@ -39,8 +50,9 @@
  .ref-intro {display:block}
  .ref-sample {margin-top:25px}
  .ref-pair {gap:6px}
- .ref-pair button {padding:3px}
- .ref-pair img {height:32vh}
+ .ref-card {padding:3px}
+ .ref-card img {height:32vh}
+ .ref-only {font-size:12px;padding:3px 7px}
  .ref-controls {gap:8px}
  .refine kbd {display:none}
  .ref-row {grid-template-columns:1fr}

@@ -39,5 +39,5 @@ createRoot(document.getElementById("root")!).render(<>
   <header><div className="review-top"><strong>TasteOS</strong>
     <small>离线体验　/　30 张测试图 · deepseek-flash　/　判断只保存在此浏览器，和个人档案隔离</small>
   </div></header>
-  <main className="personal"><Portfolio works={works} history={history} startRefine={refine} sessions={refine?readRounds():[]} store={refine?store:undefined} initial={latest(read())} save={save}/></main>
+  <main className="personal"><Portfolio works={works} history={history} startRefine={refine} corpus={refine?"engineering":undefined} sessions={refine?readRounds():[]} store={refine?store:undefined} initial={latest(read())} save={save}/></main>
 </>)

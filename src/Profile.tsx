@@ -7,7 +7,7 @@ import { Modal } from "./Modal"
 import { thumb } from "./Detail"
 import type { Piece } from "./collection"
 import {Refine} from "./Calibration"
-import {findings,type Round,type StoreRound} from "./refine"
+import {findings,isEngineeringRound,type Corpus,type Round,type StoreRound} from "./refine"
 import "./profile.css"
 
 const tabs={pending:"待确认",confirmed:"已确认",later:"已暂存",rejected:"已拒绝"}
@@ -30,8 +30,8 @@ export function Profile({items,back}:{items:Piece[],back:()=>void}){
   return <Portfolio works={works} history={data[0][0]} initial={data[0][1]} sessions={data[1]} store={data=>invoke("store_round",{data})} save={change} back={back}/>
 }
 
-type Props={sessions?:Round[],store?:StoreRound,startRefine?:boolean,works:Artwork[],history:Source[],initial:Saved[],save:Change,back?:()=>void}
-export function Portfolio({works,history,initial,save,back,sessions=[],store,startRefine}:Props){
+type Props={sessions?:Round[],store?:StoreRound,startRefine?:boolean,corpus?:Corpus,works:Artwork[],history:Source[],initial:Saved[],save:Change,back?:()=>void}
+export function Portfolio({works,history,initial,save,back,sessions=[],store,startRefine,corpus="personal"}:Props){
   const pool=useMemo(()=>discover(works,history),[works,history])
   const {cards,frequent,total,valid,sources,notes}=pool
   const [rounds,setRounds]=useState(sessions)
@@ -42,12 +42,12 @@ export function Portfolio({works,history,initial,save,back,sessions=[],store,sta
   const [message,notify]=useState("")
   const [busy,setBusy]=useState(false)
   const [error,setError]=useState("")
-  if(refine!==null&&store)return <Refine open={refine} pool={pool} saved={saved} rounds={rounds}
+  if(refine!==null&&store)return <Refine open={refine} corpus={corpus} pool={pool} saved={saved} rounds={rounds}
     back={()=>open(null)} save={async r=>{
       await store(r)
       setRounds(all=>[r,...all.filter(v=>v.id!==r.id)])
     }}/>
-  const confirmed=rounds.flatMap(r=>findings(r).filter(f=>r.decisions.some(d=>d.key===f.key&&d.state==="confirmed")).map(f=>({r,f})))
+  const confirmed=rounds.filter(r=>!isEngineeringRound(r)).flatMap(r=>findings(r).filter(f=>r.decisions.some(d=>d.key===f.key&&d.state==="confirmed")).map(f=>({r,f})))
   const lists:Record<Tab,View[]>={pending:[],confirmed:[],later:[],rejected:[]}
   const recorded=new Set(saved.map(s=>s.topic))
   lists.pending=cards.filter(c=>!recorded.has(c.topic))

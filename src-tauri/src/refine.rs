@@ -58,6 +58,14 @@ impl Library {
         let votes = data["votes"].as_array().ok_or("缺少选择记录")?;
         let decisions = data["decisions"].as_array().ok_or("缺少确认状态")?;
         let project = data["project"].as_str().ok_or("缺少项目范围")?;
+        if !data["corpus"].is_null()
+            && !matches!(
+                data["corpus"].as_str(),
+                Some("personal" | "curated" | "engineering")
+            )
+        {
+            return Err("无效的校准来源".into());
+        }
         if id.is_empty()
             || project.chars().count() > 60
             || !data["started"].is_number()
@@ -76,6 +84,7 @@ impl Library {
             if before["revision"].as_i64().and_then(|n| n.checked_add(1)) != Some(rev)
                 || before["started"] != data["started"]
                 || before["project"] != data["project"]
+                || before["corpus"] != data["corpus"]
             {
                 return Err("本轮已更新，请重新打开校准".into());
             }
@@ -87,7 +96,15 @@ impl Library {
                     || !decisions.is_empty()
                     || !matches!(
                         v["choice"].as_str(),
-                        Some("left" | "right" | "both" | "neither" | "skip")
+                        Some(
+                            "left"
+                                | "right"
+                                | "left_only"
+                                | "right_only"
+                                | "both"
+                                | "neither"
+                                | "skip"
+                        )
                     )
                     || !v["at"].is_number()
                     || !v["undone"].is_null()
@@ -232,12 +249,27 @@ mod tests {
         assert_eq!(lib.rounds()?, vec![r.clone()]);
         r["votes"][0]["undone"] = json!(4);
         r["revision"] = json!(3);
-        r["current"] = q;
+        r["current"] = q.clone();
         r["ended"] = Value::Null;
         r["project"] = json!("其他项目");
         assert!(lib.persist_round(&r).is_err());
         r["project"] = json!("印刷展");
         lib.persist_round(&r)?;
+
+        // 验证 left_only / right_only 选择以及 corpus 防篡改校验。
+        let mut curated = json!({"id":"curated-1","revision":1,"project":"","corpus":"curated","started":10,"votes":[],"decisions":[],"current":q});
+        lib.persist_round(&curated)?;
+        let mut rel_vote = q.clone();
+        rel_vote["choice"] = json!("left_only");
+        rel_vote["at"] = json!(11);
+        curated["votes"] = json!([rel_vote]);
+        curated["revision"] = json!(2);
+        curated["current"] = Value::Null;
+        curated["ended"] = json!(12);
+        curated["corpus"] = json!("personal");
+        assert!(lib.persist_round(&curated).is_err());
+        curated["corpus"] = json!("curated");
+        lib.persist_round(&curated)?;
         Ok(())
     }
 }

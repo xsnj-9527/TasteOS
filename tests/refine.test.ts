@@ -3,7 +3,7 @@ import assert from "node:assert/strict"
 import {readFileSync} from "node:fs"
 import palette from "./fixtures/m33-colors.json" with {type:"json"}
 import {discover,type Artwork,type Source} from "../src/taste.ts"
-import {active,answer,begin,findings,next,options,pairId,target,undo,type Pair,type Vote,type Choice} from "../src/refine.ts"
+import {active,answer,begin,coverage,findings,isEngineeringRound,next,options,pairId,relativeOrderings,target,undo,type Pair,type Vote,type Choice} from "../src/refine.ts"
 const fixture=JSON.parse(readFileSync("tests/fixtures/m31.json","utf8"))
 function synthetic(n=20){
   const works:Artwork[]=[],rows:Source[]=[]
@@ -123,4 +123,49 @@ test("选题质量模拟，随机与固定策略分开计数，固定种子可�
   assert.equal(recovered.hits,100)
   assert.equal(mixed.hits,100)
   assert(randomRuns.off<50 && naturalRandom.off<100)
+})
+test("仅相对更好不转为绝对发现，都不喜欢不归因单一特征，工程样本历史严格隔离",()=>{
+  const only=list.filter(o=>o.pair.axis==="shape")
+  let rel=begin("相对测试",only,[],"curated")
+  while(rel.current){
+    const c:Choice=rel.current.left.tag==="organic"?"left_only":"right_only"
+    rel=answer(rel,c,only)
+  }
+  assert.deepEqual(findings(rel),[])
+  const summaries=relativeOrderings(rel)
+  assert.equal(summaries.length,1)
+  assert.equal(summaries[0].votes.length,active(rel).length)
+
+  // 撤销可逆：撤回最后一个 left_only 后恢复原题并少一条相对排序。
+  const rewound=undo(rel)
+  assert.equal(relativeOrderings(rewound)[0].votes.length,active(rel).length-1)
+
+  // 混合：5 次 neither + 5 次明确二选一也不把 neither 计入反例。
+  let mix=begin("混合",only,[],"curated")
+  for(let i=0;i<5;i++)mix=answer(mix,"neither",only)
+  for(let i=0;i<5;i++)mix=answer(mix,pick(mix.current!,"organic"),only)
+  assert.equal(findings(mix).length,1)
+  assert.equal(findings(mix)[0].against.length,0)
+
+  // 工程样本历史隔离：无 corpus 但含工程哈希，或 corpus==="engineering" 均判定为工程记录。
+  const engVote:Vote={...replay[0].pair,choice:"left",at:1}
+  assert.equal(isEngineeringRound({id:"legacy",revision:1,project:"",started:1,current:null,votes:[engVote],decisions:[{key:"k",state:"confirmed",at:2}]}),true)
+  assert.equal(isEngineeringRound(begin("",only,[],"engineering")),true)
+  assert.equal(isEngineeringRound(begin("",only,[],"personal")),false)
+  assert.equal(isEngineeringRound(begin("",only,[],"curated")),false)
+
+  // coverage 二分图匹配与 10 题双维发现验证：两维各 6 组独立图对时，10 题可双双达标。
+  const cov=coverage(list)
+  assert.equal(cov.totalTargets,2)
+  assert.equal(cov.reachableTargets,2)
+  let multi=begin("双维",list,[],"curated")
+  while(multi.current){
+    const p=multi.current
+    const want=p.axis==="shape"?"organic":"warm"
+    multi=answer(multi,pick(p,want),list)
+  }
+  const found=findings(multi)
+  assert.equal(found.length,2)
+  assert(found.some(f=>f.key.includes("shape") && f.key.endsWith("/organic")))
+  assert(found.some(f=>f.key.includes("color") && f.key.endsWith("/warm")))
 })

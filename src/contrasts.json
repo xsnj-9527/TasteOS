@@ -5,5 +5,5 @@
   "density":[["dense","sparse"]],
   "light":[["soft","hard"]],
   "texture":[["gloss","matte"],["rough","smooth"]],
-  "typography":[["hierarchy","uniform"]]
+  "typography":[["hierarchy","uniform"],["serif","sans"]]
 }
