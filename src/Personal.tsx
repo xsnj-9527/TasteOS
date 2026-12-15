@@ -1,7 +1,7 @@
 import { useState, useEffect, useEffectEvent, useRef, type ReactNode } from "react"
 import { invoke } from "@tauri-apps/api/core"
 import { getCurrentWebview } from "@tauri-apps/api/webview"
-import { ArrowUpRight, Check, FileWarning, FolderOpen, GalleryHorizontalEnd, ImagePlus,
+import { ArrowUpRight, Check, ClipboardPaste, FileWarning, FolderOpen, GalleryHorizontalEnd, ImagePlus,
   PenLine, RefreshCw, ScanEye, Search, Settings2, Columns2, Trash2, X, Heart } from "lucide-react"
 import { Profile } from "./Profile"
 import { Studio } from "./StudioView"
@@ -15,6 +15,14 @@ import { Modal } from "./Modal"
 
 type Job = {kind:"导入" | "分析",total:number,done:number,failed:number,skipped:number,cancelled?:boolean}
 type Imported = { item:Piece, duplicate:boolean }
+
+const mimeExt=(type:string)=>{
+  if(type.includes("jpeg")||type.includes("jpg"))return "jpg"
+  if(type.includes("webp"))return "webp"
+  if(type.includes("gif"))return "gif"
+  if(type.includes("bmp"))return "bmp"
+  return "png"
+}
 
 export function Personal({logo,showDemo}:{logo:ReactNode,showDemo:()=>void}){
   const [items,setItems]=useState<Piece[]>([])
@@ -95,6 +103,67 @@ export function Personal({logo,showDemo}:{logo:ReactNode,showDemo:()=>void}){
       setItems(await invoke<Piece[]>("list_images"))
     })
   }
+  function importClipboard(files:Blob[]){
+    if(!files.length)return
+    void run(async()=>{
+      const entries=await Promise.all(files.map(async blob=>({
+        bytes:Array.from(new Uint8Array(await blob.arrayBuffer())),
+        ext:mimeExt(blob.type),
+      })))
+      resetFilters()
+      await batch("导入",entries,0,async ({bytes,ext})=>{
+        const {item,duplicate}=await invoke<Imported>("import_clipboard_image",{bytes,ext})
+        change(item)
+        return duplicate ? "skipped" : item.issue ? "failed" : "done"
+      })
+      setItems(await invoke<Piece[]>("list_images"))
+    })
+  }
+  async function pasteFromClipboard(){
+    setError("")
+    if(!navigator.clipboard?.read){
+      setError("当前环境不支持直接读取剪贴板，请直接按 Ctrl+V 粘贴图片。")
+      return
+    }
+    try{
+      const records=await navigator.clipboard.read()
+      const images:Blob[]=[]
+      for(const item of records){
+        const type=item.types.find(t=>t.startsWith("image/"))
+        if(type){
+          const blob=await item.getType(type)
+          if(blob.size>0 && blob.size<=64*1024*1024)images.push(blob)
+        }
+      }
+      if(!images.length){
+        setError("剪贴板中未检测到图片，可先复制图片或截图后按 Ctrl+V 粘贴。")
+        return
+      }
+      importClipboard(images)
+    }catch{
+      setError("无法读取剪贴板图片，请点击空白处后直接按 Ctrl+V 粘贴。")
+    }
+  }
+  const onPaste=useEffectEvent((e:ClipboardEvent)=>{
+    if(view!=="collection" || busy || document.querySelector("dialog[open]"))return
+    const active=document.activeElement as HTMLElement|null
+    if(active && (["INPUT","TEXTAREA"].includes(active.tagName) || active.isContentEditable))return
+    const blobs:Blob[]=[]
+    for(const item of Array.from(e.clipboardData?.items??[])){
+      if(item.kind==="file" && item.type.startsWith("image/")){
+        const file=item.getAsFile()
+        if(file && file.size>0 && file.size<=64*1024*1024)blobs.push(file)
+      }
+    }
+    if(!blobs.length){
+      for(const file of Array.from(e.clipboardData?.files??[])){
+        if(file.type.startsWith("image/") && file.size>0 && file.size<=64*1024*1024)blobs.push(file)
+      }
+    }
+    if(!blobs.length)return
+    e.preventDefault()
+    importClipboard(blobs)
+  })
   const onDrop=useEffectEvent((paths:string[])=>{
     setDrag(false)
     if(view==="collection" && !busy && !document.querySelector("dialog[open]"))importFiles("drop",paths)
@@ -105,9 +174,12 @@ export function Personal({logo,showDemo}:{logo:ReactNode,showDemo:()=>void}){
       if(payload.type==="leave")setDrag(false)
       if(payload.type==="drop")onDrop(payload.paths)
     })
+    const handlePaste=(e:ClipboardEvent)=>onPaste(e)
     const revoke=()=>{void invoke("revoke_batch").catch(()=>{})}
+    window.addEventListener("paste",handlePaste)
     window.addEventListener("pagehide",revoke)
     return ()=>{
+      window.removeEventListener("paste",handlePaste)
       window.removeEventListener("pagehide",revoke)
       revoke()
       void events.then(unlisten=>unlisten())
@@ -144,6 +216,7 @@ export function Personal({logo,showDemo}:{logo:ReactNode,showDemo:()=>void}){
     })
   }
   const imports=<div className="actions import-actions">
+    <button className="outline-btn" disabled={busy} title="从剪贴板粘贴图片 (Ctrl+V)" onClick={()=>void pasteFromClipboard()}><ClipboardPaste/>粘贴图片</button>
     <button className="outline-btn" disabled={busy} onClick={()=>importFiles("folder")}><FolderOpen/>选择文件夹</button>
     <button className="primary" disabled={busy} onClick={()=>importFiles("files")}><ImagePlus/>导入图片</button>
   </div>
@@ -179,7 +252,7 @@ export function Personal({logo,showDemo}:{logo:ReactNode,showDemo:()=>void}){
       {loaded && !items.length && <div className="welcome">
         <div>
           <h2>把喜欢的图片拖到这里</h2>
-          <p>从一张图开始，或选取整个文件夹。<br/>图片留在原处，缩略图和色板保存在本机。</p>
+          <p>从一张图开始，选取文件夹，或按 Ctrl+V 粘贴剪贴板截图。<br/>图片留在原处，缩略图和色板保存在本机。</p>
           {imports}
           <button disabled={busy} className="quiet" onClick={showDemo}>体验示例收藏<ArrowUpRight/></button>
         </div>

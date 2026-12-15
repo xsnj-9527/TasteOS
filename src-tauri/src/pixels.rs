@@ -8,6 +8,19 @@ use std::{
 pub const VERSION: i64 = 1;
 const MAX_BYTES: u64 = 64 * 1024 * 1024;
 
+pub fn hash_bytes(bytes: &[u8]) -> Result<String, String> {
+    if bytes.is_empty() {
+        return Err("图片内容为空".into());
+    }
+    if bytes.len() as u64 > MAX_BYTES {
+        return Err("图片超过 64 MiB".into());
+    }
+    Ok(Sha256::digest(bytes)
+        .iter()
+        .map(|b| format!("{b:02x}"))
+        .collect())
+}
+
 pub fn read(path: &Path) -> Result<(String, Vec<u8>), String> {
     let file = std::fs::File::open(path).map_err(|_| "无法读取原图，请检查文件位置和权限")?;
     if !file
@@ -20,13 +33,7 @@ pub fn read(path: &Path) -> Result<(String, Vec<u8>), String> {
     file.take(MAX_BYTES + 1)
         .read_to_end(&mut bytes)
         .map_err(|_| "原图读取失败")?;
-    if bytes.len() as u64 > MAX_BYTES {
-        return Err("图片超过 64 MiB".into());
-    }
-    let digest = Sha256::digest(&bytes)
-        .iter()
-        .map(|b| format!("{b:02x}"))
-        .collect();
+    let digest = hash_bytes(&bytes)?;
     Ok((digest, bytes))
 }
 

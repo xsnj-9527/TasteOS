@@ -274,3 +274,23 @@ fn local_benchmark() -> Result<()> {
     }
     Ok(())
 }
+
+#[test]
+fn clipboard_import_dedups_and_isolates_captures() -> Result<()> {
+    let root = tempfile::tempdir()?;
+    let lib = Library::open(root.path())?;
+    assert!(lib.import_clipboard(b"not-an-image", Some("png")).is_err());
+    assert!(!root.path().join("captures").exists());
+
+    let png_bytes = fs::read("../tests/fixtures/m25/poster-1.png")?;
+    let first = lib.import_clipboard(&png_bytes, Some("png"))?;
+    assert!(!first.duplicate);
+    assert!(first.item.path.contains("captures"));
+    assert!(!first.item.colors.is_empty());
+
+    let second = lib.import_clipboard(&png_bytes, Some("jpg"))?;
+    assert!(second.duplicate);
+    assert_eq!(second.item.id, first.item.id);
+    assert_eq!(fs::read_dir(root.path().join("captures"))?.count(), 1);
+    Ok(())
+}

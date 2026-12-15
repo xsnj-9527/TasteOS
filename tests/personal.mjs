@@ -1,4 +1,4 @@
-import {copyFileSync, readFileSync, writeFileSync, mkdirSync, renameSync, existsSync} from "node:fs"
+import {copyFileSync, readFileSync, writeFileSync, mkdirSync, renameSync, existsSync, readdirSync, rmSync} from "node:fs"
 import assert from "node:assert/strict"
 import {join} from "node:path"
 import { DatabaseSync } from "node:sqlite"
@@ -204,4 +204,25 @@ export async function checkPersonal({dir,page,click,visible,dialog,restart}){
   await clear()
   assert(existsSync(wave))
   console.log("模拟 Tauri 拖放事件，缺失项不阻断后续导入")
+  // 验证剪贴板 Ctrl+V 粘贴图片落盘 captures/ 并实现同内容去重。
+  const capturesDir=join(process.env.LOCALAPPDATA,"studio.tasteos.test","personal","captures")
+  rmSync(capturesDir,{recursive:true,force:true})
+  const sampleBytes=Array.from(readFileSync("public/art/poppy.jpg"))
+  const pasteBytes=bytes=>page.evaluate(raw=>{
+    const dt=new DataTransfer()
+    dt.items.add(new File([new Uint8Array(raw)],"clip.jpg",{type:"image/jpeg"}))
+    window.dispatchEvent(new ClipboardEvent("paste",{clipboardData:dt}))
+  },bytes)
+  await pasteBytes(sampleBytes)
+  await visible("导入完成")
+  assert.match(await page.locator(".progress-row").innerText(),/1 成功\s+0 失败\s+0 跳过/)
+  assert.equal(await page.locator(".piece").count(),1)
+  assert.equal(readdirSync(capturesDir).length,1)
+  await pasteBytes(sampleBytes)
+  await visible("导入完成")
+  assert.match(await page.locator(".progress-row").innerText(),/0 成功\s+0 失败\s+1 跳过/)
+  assert.equal(readdirSync(capturesDir).length,1)
+  await clear()
+  rmSync(capturesDir,{recursive:true,force:true})
+  console.log("剪贴板 Ctrl+V 粘贴入库与重复跳过通过")
 }

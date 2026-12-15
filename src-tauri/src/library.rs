@@ -41,6 +41,7 @@ pub struct Imported {
 pub struct Library {
     pub db: Connection,
     thumbs: PathBuf,
+    captures: PathBuf,
 }
 
 fn supported(path: &Path) -> bool {
@@ -62,6 +63,7 @@ impl Library {
     }
     pub(crate) fn open(root: &Path) -> Result<Self> {
         let thumbs = root.join("thumbs");
+        let captures = root.join("captures");
         fs::create_dir_all(&thumbs)?;
         let db = Connection::open(root.join("library.sqlite3"))?;
         db.execute_batch(
@@ -75,7 +77,11 @@ impl Library {
           CREATE UNIQUE INDEX IF NOT EXISTS broken_source ON works(path) WHERE hash IS NULL;",
         )?;
         crate::history::init(&db)?;
-        Ok(Self { db, thumbs })
+        Ok(Self {
+            db,
+            thumbs,
+            captures,
+        })
     }
     fn decode_row(&self, row: &rusqlite::Row) -> rusqlite::Result<Work> {
         let path: String = row.get("path")?;
@@ -213,6 +219,48 @@ impl Library {
             duplicate: false,
         })
     }
+    pub(crate) fn import_clipboard(&self, bytes: &[u8], ext: Option<&str>) -> Result<Imported> {
+        let hash = pixels::hash_bytes(bytes)?;
+        let _ = pixels::decode(bytes)?;
+        let existing: Option<i64> = self
+            .db
+            .query_row("SELECT id FROM works WHERE hash=?", [&hash], |r| r.get(0))
+            .optional()?;
+        if let Some(id) = existing {
+            let item = self.get(id)?;
+            if item.issue.is_none() {
+                return Ok(Imported {
+                    item,
+                    duplicate: true,
+                });
+            }
+        }
+        let clean_ext = ext
+            .map(|s| s.trim().trim_start_matches('.').to_ascii_lowercase())
+            .filter(|s| TYPES.iter().any(|t| t == s))
+            .unwrap_or_else(|| "png".into());
+        fs::create_dir_all(&self.captures)?;
+        let ts = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap_or_default()
+            .as_secs();
+        let mut target = self
+            .captures
+            .join(format!("capture-{ts}-{}.{clean_ext}", &hash[..8]));
+        let mut seq = 1usize;
+        while target.exists() {
+            target = self
+                .captures
+                .join(format!("capture-{ts}-{}-{seq}.{clean_ext}", &hash[..8]));
+            seq += 1;
+        }
+        let mut tmp = tempfile::NamedTempFile::new_in(&self.captures)?;
+        tmp.write_all(bytes)?;
+        tmp.as_file().sync_all()?;
+        tmp.persist(&target).map_err(|e| e.error)?;
+        self.import(&target, None)
+    }
+
     fn remove(&self, id: i64) -> Result<()> {
         let item = self.get(id)?;
         self.db.execute("DELETE FROM works WHERE id=?", [id])?;
@@ -311,6 +359,15 @@ pub async fn import_image(
     retry: Option<i64>,
 ) -> std::result::Result<Imported, String> {
     background(move || Library::from_app(&app)?.import(&path, retry)).await
+}
+
+#[tauri::command]
+pub async fn import_clipboard_image(
+    app: AppHandle,
+    bytes: Vec<u8>,
+    ext: Option<String>,
+) -> std::result::Result<Imported, String> {
+    background(move || Library::from_app(&app)?.import_clipboard(&bytes, ext.as_deref())).await
 }
 
 #[tauri::command]

@@ -93,6 +93,7 @@ fn main() {
             library::pick_images,
             library::scan_images,
             library::import_image,
+            library::import_clipboard_image,
             library::list_images,
             library::remove_image,
             library::preview_image,
