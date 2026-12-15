@@ -1,0 +1,12 @@
+{
+  "reference":"image-1",
+  "color":{"status":"seen","tags":["warm","contrast","accent"],"area":"中央与右下","evidence":"暖白纸面上有红色主体，右下小块深蓝形成点缀。"},
+  "composition":{"status":"seen","tags":["offset","space"],"area":"主图","evidence":"图形集中在右半部，左边空出约三分之一。"},
+  "shape":{"status":"seen","tags":["mixed"],"inner":["round"],"area":"右侧主体","evidence":"上缘是连续弧瓣，下缘由两条直线交成尖角，内部有圆点。"},
+  "texture":{"status":"unsure","tags":["paper","grain"],"area":"浅色背景","evidence":"细点也可能来自压缩，无法区分纸面和影像颗粒。"},
+  "light":{"status":"seen","tags":["flat"],"area":"红色色块","evidence":"红色填充均匀，边缘没有渐变投影。"},
+  "density":{"status":"seen","tags":["sparse"],"area":"整张画面","evidence":"只有两个独立元素，周围相隔较远。"},
+  "typography":{"status":"na","tags":[],"area":"全图","evidence":"画面没有可辨的排版文字。"},
+  "medium":{"status":"seen","tags":["poster"],"materials":["vector"],"area":"整幅竖版","evidence":"竖版海报以独立的扁平图形组合成主视觉。"},
+  "mood":{"status":"unsure","tags":["quiet","playful"],"area":"主体与底色","evidence":"大面积浅底显得宁静，弧瓣和鲜红也带来活泼感。"}
+}

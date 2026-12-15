@@ -1,0 +1,14 @@
+{
+  "identifier": "studio.tasteos.test",
+  "app": {
+    "security": {
+      "capabilities": [
+        "main-window",
+        { "identifier": "test-drag-event", "windows": ["main"], "permissions": ["core:event:allow-emit"] }
+      ]
+    },
+    "windows": [
+      { "title": "TasteOS QA", "width": 1280, "height": 860, "center": true }
+    ]
+  }
+}

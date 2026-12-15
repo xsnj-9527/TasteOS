@@ -1,0 +1,38 @@
+{
+  "name": "tasteos",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "tauri": "tauri",
+    "desktop": "tauri dev",
+    "vision": "powershell.exe -NoProfile -File tools/local-vision.ps1",
+    "build:desktop": "tauri build --no-bundle",
+    "review:m25": "node tools/build-m25.mjs",
+    "check:m31": "node tools/check-m31.mjs",
+    "review:m31": "node tools/build-m25.mjs --m31",
+    "review:m32": "node tools/build-m25.mjs --m32",
+    "review:m33": "node tools/build-m25.mjs --m33",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "test:desktop": "tauri build --debug --no-bundle --config tests/tauri.test.json && node tests/desktop.mjs && node tests/desktop.mjs --personal && node tests/desktop.mjs --m31"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.9.0",
+    "lucide-react": "^0.562.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.9.0",
+    "@tailwindcss/vite": "^4.1.0",
+    "tailwindcss": "^4.1.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "vite": "^7.3.0",
+    "typescript": "~5.9.3",
+    "playwright-core": "^1.57.0"
+  }
+}

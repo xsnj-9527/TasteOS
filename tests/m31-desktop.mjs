@@ -1,0 +1,265 @@
+// 独立测试档案回放同一批图片的真实推理记录，避免桌面验收重复计费。
+import { DatabaseSync } from "node:sqlite"
+import { randomUUID } from "node:crypto"
+import { readFileSync } from "node:fs"
+import { join,resolve } from "node:path"
+import assert from "node:assert/strict"
+
+const records=file=>readFileSync("docs/"+file+".jsonl","utf8").trim().split(/\r?\n/).map(JSON.parse)
+
+function replay(rows){
+  const db=new DatabaseSync(join(process.env.LOCALAPPDATA,"studio.tasteos.test","personal","library.sqlite3"))
+  try{
+    const find=db.prepare("SELECT id,version FROM works WHERE hash=?")
+    const set=db.prepare("UPDATE works SET vision=COALESCE(?,vision),vision_error=? WHERE id=?")
+    const insert=db.prepare(`INSERT INTO observations(work_id,hash,sampler,provider,model,revision,prompt,schema_v,created,batch,position,ms,elapsed_ms,result,failure,usage)
+      VALUES(?,?,?,'deepseek','deepseek-flash','',?,?,?,?,?,?,?,?,?,?)`)
+    db.exec("BEGIN")
+    rows.forEach((r,index)=>{
+      const item=find.get(r.hash)
+      assert(item && item.version===r.sampler)
+      const output=r.result?JSON.stringify(r.result):null
+      insert.run(item.id,r.hash,r.sampler,r.prompt,r.schema,r.usage?.created??null,"v"+r.schema,index+1,r.ms,r.elapsedMs,output,r.error,JSON.stringify(r.usage))
+      set.run(output,r.error,item.id)
+    })
+    db.exec("COMMIT")
+  }finally{db.close()}
+}
+
+export async function checkNine({page,click,visible,restart}){
+  const shot=async name=>{
+    if(!process.env.TASTEOS_SHOTS)return
+    await page.mouse.move(1,1)
+    await page.evaluate(()=>document.fonts.ready)
+    const prefix=["taste","proof","confirmed","edit"].includes(name)?"m32-":"m31-"
+    await page.screenshot({path:join(process.env.TASTEOS_SHOTS,prefix+name+".png"),scale:"css",animations:"disabled"})
+  }
+  const clear=async()=>{
+    if(!await page.locator(".piece").count())return
+    await page.getByLabel("全选").check()
+    await click("移出收藏")
+    await click("确认移出")
+    await visible("体验示例收藏")
+  }
+  const rows=records("m31-v4")
+  await clear()
+  const paths=rows.map(r=>resolve("tests/fixtures/m25",r.sample))
+  await page.evaluate(paths=>window.__TAURI_INTERNALS__.invoke("plugin:event|emit",{
+    event:"tauri://drag-drop",payload:{paths,position:{x:300,y:300}}
+  }),paths)
+  await page.getByText("导入完成",{exact:true}).waitFor({timeout:60000})
+  assert.equal(await page.locator(".piece").count(),30)
+  assert.equal(await page.locator(".piece small").count(),0)
+  await click("收起进度")
+  replay(records("m25-deepseek"))
+  replay(rows)
+  page=await restart()
+  await page.locator(".piece small").first().waitFor()
+  const group=name=>page.getByLabel("特征分组").selectOption(name)
+  const search=term=>page.getByLabel("搜索作品").fill(term)
+  const close=()=>page.keyboard.press("Escape")
+  await group("colorRelation")
+  assert(await page.locator(".piece").count()>30)
+  await page.getByLabel("全选").check()
+  await visible("已选 30 件")
+  await click("视觉分析 · 30")
+  await page.locator(".scope img").first().waitFor()
+  assert.equal(await page.locator(".scope img").count(),30)
+  await close()
+  await group("materials")
+  const photos=rows.filter(r=>r.result?.fields.medium.materials.includes("photo")).length
+  assert(photos>0)
+  await visible("摄影 "+photos)
+  await group("all")
+  await search("内嵌摄影")
+  assert.equal(await page.locator(".piece").count(),photos)
+  await search("poster-")
+  await group("shape")
+  await page.locator(".piece img").evaluateAll(images=>Promise.all(images.map(i=>{i.loading="eager";return i.decode()})))
+  await page.evaluate(()=>scrollTo(0,0))
+  await shot("gallery")
+  await group("all")
+  await search("")
+  for(const {sample,error} of rows.filter(r=>r.error)){
+    await click("查看 "+sample)
+    const detail=await page.locator(".detail").innerText()
+    assert.match(detail,/旧版四维观察/)
+    assert.match(detail,/重试分析/)
+    assert(detail.includes(error))
+    await close()
+  }
+  for(const sample of ["web-5.png","poster-2.png","poster-6.png","photo-coffee.png"]){
+    const row=rows.find(r=>r.sample===sample)
+    await click("查看 "+sample)
+    await page.locator(".enlarge img").evaluate(i=>i.decode())
+    const panel=page.locator(".detail aside")
+    if(row.result){
+      await panel.locator(".reading").waitFor()
+      assert.equal(await panel.locator(".finding").count(),0)
+      await shot(sample.split(".")[0])
+      await click("查看九维依据")
+      assert.equal(await panel.locator(".finding").count(),9)
+      for(const k of ["shape","typography","medium","density","mood"]){
+        const text=await panel.locator('[data-axis="'+k+'"]').innerText()
+        assert(text.includes(row.result.fields[k].evidence))
+      }
+      if(sample.startsWith("photo"))assert.match(await panel.locator('[data-axis="typography"]').innerText(),/不适用/)
+      if(sample.startsWith("web"))assert.match(await panel.locator('[data-axis="medium"]').innerText(),/内嵌素材.*摄影/)
+      if(sample==="poster-6.png"){
+        await panel.evaluate(el=>{el.scrollTop=el.querySelector(".chapter").getBoundingClientRect().top-el.getBoundingClientRect().top+el.scrollTop-15})
+        await shot("evidence")
+      }
+      await click("收起依据")
+    }else{
+      assert.match(await panel.innerText(),/重试分析/)
+      assert.match(await panel.innerText(),/旧版四维观察/)
+    }
+    await click("对比与历史")
+    await click("查看统计与历史")
+    assert.match(await page.locator(".report").innerText(),/旧版四维观察/)
+    await close()
+    await close()
+  }
+  console.log("九维真实记录回放、无自动分析、多组去重、素材检索、详情与旧版历史通过")
+  const db=new DatabaseSync(join(process.env.LOCALAPPDATA,"studio.tasteos.test","personal","library.sqlite3"))
+  const colors=Object.fromEntries(db.prepare("SELECT hash,colors FROM works").all().map(r=>[r.hash,JSON.parse(r.colors)]))
+  assert.equal(Object.keys(colors).length,30)
+  assert.deepEqual(colors,JSON.parse(readFileSync("tests/fixtures/m33-colors.json","utf8")))
+  db.exec("DELETE FROM taste_events")
+  db.exec("DELETE FROM calibration")
+  db.close()
+  // 补入同批的第二份观察，验证旧版、重复分析和失败不会加权。
+  replay(rows)
+  await click("我的品味")
+  const turn=async name=>page.locator(".folio-bar button").filter({hasText:name}).first().click()
+  await page.locator('[data-topic="photo/composition/space"]').waitFor()
+  assert.match(await page.locator(".folio-copy").innerText(),/收藏 30\s+有效分析 28\s+适用 9\s+支持 5/)
+  await page.locator(".folio-art img").evaluateAll(images=>Promise.all(images.map(i=>i.decode())))
+  await shot("taste")
+  await page.locator(".folio-art button").first().click()
+  await page.locator(".folio-zoom img").evaluate(img=>img.decode())
+  await close()
+  await page.locator(".folio-proof summary").click()
+  assert.equal(await page.locator(".folio-proof button").count(),8)
+  await page.locator(".folio-proof").evaluate(el=>el.scrollIntoView())
+  await shot("proof")
+  await page.evaluate(()=>scrollTo(0,0))
+  await click("确认或修改")
+  await page.getByLabel("我的偏好").fill("只喜欢主体周围的留白")
+  await page.getByLabel("只用于指定项目").check()
+  await page.getByLabel("项目名称").fill("冬日影集")
+  await shot("edit")
+  await click("确认保存")
+  await visible("已保存你的判断")
+  await click("修改判断")
+  await page.getByLabel("我的偏好").fill("第二次修改")
+  await click("确认保存")
+  await visible("第二次修改")
+  await click("撤销")
+  await visible("只喜欢主体周围的留白")
+  await turn("待确认")
+  await page.locator('.folio-index button').filter({hasText:"局部强调色"}).click()
+  await click("拒绝推断")
+  await visible("已拒绝这项推断，未记为反感")
+  await turn("待确认")
+  await click("暂存")
+  await visible("已暂存，未记为偏好")
+  await click("撤销")
+  await visible("已撤销上次操作")
+  await click("模型设置")
+  await click("DeepSeek 官方")
+  const account=randomUUID()
+  await page.getByLabel("账号标签").fill(account)
+  await visible("尚未配置密钥")
+  await page.getByLabel("专用 API Key").fill("sk-test-"+randomUUID())
+  await click("保存密钥")
+  await visible("已配置专用密钥")
+  await click("使用此模型")
+  try{
+    page=await restart()
+    await click("我的品味")
+    await visible("只喜欢主体周围的留白")
+    await page.locator(".folio-art img").evaluateAll(images=>Promise.all(images.map(i=>i.decode())))
+    await shot("confirmed")
+    assert.match(await page.locator(".folio-copy").innerText(),/仅限摄影作品 · 项目「冬日影集」/)
+    await turn("已拒绝")
+    await page.locator('[data-topic="photo/color/accent"]').waitFor()
+    await click("模型设置")
+    await click("删除密钥")
+    await click("确认删除此密钥")
+    await visible("尚未配置密钥")
+    await click("本机 Ollama")
+    await click("使用此模型")
+  }finally{
+    await page.evaluate(async account=>{
+      const invoke=window.__TAURI_INTERNALS__.invoke
+      if(await invoke("key_status",{account}))await invoke("update_key",{account,key:null})
+    },account)
+  }
+  await turn("已确认")
+  await visible("只喜欢主体周围的留白")
+  await click("偏好校准")
+  await page.getByPlaceholder("可留空，不限项目").fill("海报展")
+  await click("开始校准")
+  const progress=n=>page.locator(".ref-head").getByText("已选 "+n+" /").waitFor()
+  const round=()=>page.evaluate(async()=>(await window.__TAURI_INTERNALS__.invoke("read_rounds"))[0])
+  const capture=async name=>{
+    await page.locator(".refine img").evaluateAll(images=>Promise.all(images.map(i=>i.decode())))
+    if(process.env.TASTEOS_SHOTS)await page.screenshot({path:join(process.env.TASTEOS_SHOTS,"m33-"+name+".png"),scale:"css",animations:"disabled"})
+  }
+  await progress(0)
+  await capture("question")
+  const start=(await round()).current
+  await page.keyboard.press("b")
+  await progress(1)
+  await page.keyboard.press("z")
+  await progress(0)
+  assert.deepEqual((await round()).current,start)
+  const vote=async()=>{
+    const q=(await round()).current
+    await page.keyboard.press(q.medium==="poster"&&q.axis==="shape"?q.left.tag==="organic"?"ArrowLeft":"ArrowRight":"s")
+  }
+  await vote()
+  await progress(1)
+  const before=await round()
+  page=await restart()
+  await click("我的品味")
+  await click("偏好校准")
+  await page.getByText("继续校准",{exact:false}).click()
+  await progress(1)
+  assert.deepEqual(await round(),before)
+  for(let i=2;i<=10&&(await round()).current;i++){
+    await vote()
+    await progress(i)
+  }
+  await visible("这一轮的发现")
+  await capture("result")
+  await click("修改说法")
+  await page.getByLabel("我的说明").fill("只在花卉海报里考虑曲线")
+  await click("确认说明")
+  await visible("撤销确认")
+  assert.match(await page.locator(".ref-results").innerText(),/仅作说明，未计入方向/)
+  await click("撤销确认")
+  await click("确认这项取舍")
+  await visible("撤销确认")
+  page=await restart()
+  await click("我的品味")
+  await page.locator(".ref-log").getByText(/有机曲线/).click()
+  await visible("撤销确认")
+  await page.locator(".ref-results").getByText("我的品味",{exact:true}).click()
+  await page.locator(".ref-log").getByText(/有机曲线/).click()
+  await click("撤销确认")
+  await visible("确认这项取舍")
+  assert.equal((await round()).project,"海报展")
+  console.log("M3.3 桌面键盘、撤销重算、重启恢复、项目范围、比较发现及显式确认撤回通过")
+  await click("我的收藏")
+  await clear()
+  await click("我的品味")
+  await visible("只喜欢主体周围的留白")
+  assert.match(await page.locator(".folio-copy").innerText(),/8 条原始依据已不可用/)
+  await click("撤销")
+  await turn("已拒绝")
+  await click("撤销")
+  await visible("暂时没有待确认的发现")
+  console.log("M3.2 重复分析、证据、项目确认、修改与撤销、暂存、拒绝、切换模型、重启和移出作品通过")
+}

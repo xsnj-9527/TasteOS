@@ -1,0 +1,9 @@
+{
+  "color":[["warm","cool"],["muted","vivid"]],
+  "composition":[["offset","center"],["symmetry","asymmetry"],["space","full"]],
+  "shape":[["angular","organic","round","mixed","irregular"]],
+  "density":[["dense","sparse"]],
+  "light":[["soft","hard"]],
+  "texture":[["gloss","matte"],["rough","smooth"]],
+  "typography":[["hierarchy","uniform"]]
+}
