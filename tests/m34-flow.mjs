@@ -22,10 +22,11 @@ const reportJson = join(tmpRoot, "report.json")
 
 function runPython(script, input) {
   const opts = { input, encoding: "utf8", maxBuffer: 50 * 1024 * 1024 }
+  const py = process.env.PYTHON || "python"
   try {
-    return execFileSync("python", ["-c", script], opts)
+    return execFileSync(py, ["-c", script], opts)
   } catch {
-    return execFileSync("D:\\Software\\Python3118\\python.exe", ["-c", script], opts)
+    return execFileSync("python3", ["-c", script], opts)
   }
 }
 

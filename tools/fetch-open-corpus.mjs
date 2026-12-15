@@ -5,7 +5,7 @@ import { extname, isAbsolute, join, resolve, sep } from "node:path"
 import { setTimeout as wait } from "node:timers/promises"
 import { pathToFileURL } from "node:url"
 
-const DEFAULT_OUT = "D:\\TasteOS_Materials\\staging"
+const DEFAULT_OUT = resolve(process.cwd(), "..", "TasteOS_Materials", "staging")
 const USER_AGENT = "TasteOS/0.1 (local aesthetic library builder)"
 
 const CATEGORY_DIRS = {

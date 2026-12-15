@@ -6,3 +6,11 @@ src-tauri/gen/
 *.local
 .vscode/
 .DS_Store
+.env
+.env.*
+*.db
+*.sqlite
+*.sqlite3
+*.docx
+Lumina-*.md
+tools/fetch-art-watchlist.mjs

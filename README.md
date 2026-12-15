@@ -56,7 +56,7 @@ npm run desktop
 如果本机高质量参考素材较少，可以结合两种低摩擦合规方式扩充：
 
 1. **日常逛站 `Ctrl+V` 顺手入库（最推荐，覆盖网页与当代设计）**：在 Cosmos / Are.na / Siteinspire / Behance 看到喜欢的设计，右键「复制图片」或 `Win+Shift+S` 截图，切回 TasteOS「我的收藏」按 `Ctrl+V` 即可去重入库。
-2. **合规开放素材脚本批量冷启动**：运行内置脚本从免 Key 公共领域开放接口（Cleveland Museum of Art Open Access CC0、Openverse CC0/PDM，以及可选的本机 `PEXELS_API_KEY` / `UNSPLASH_ACCESS_KEY`）拉取高清图片到仓库外独立暂存目录（默认 `D:\TasteOS_Materials\staging`，脚本严格拦截写入仓库内既有四库）：
+2. **合规开放素材脚本批量冷启动**：运行内置脚本从免 Key 公共领域开放接口（Cleveland Museum of Art Open Access CC0、Openverse CC0/PDM，以及可选的本机 `PEXELS_API_KEY` / `UNSPLASH_ACCESS_KEY`）拉取高清图片到仓库外独立暂存目录（默认 `../TasteOS_Materials/staging`，可通过 `--out` 自定义，脚本严格拦截写入仓库内既有四库）：
 
 ```powershell
 # 先只检索与筛选（默认 --dry-run，不落盘）

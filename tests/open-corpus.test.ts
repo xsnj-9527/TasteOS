@@ -4,13 +4,13 @@ import { readFileSync } from "node:fs"
 import { assertSafeOutputDir, filterCandidates, parseImageDimensions } from "../tools/fetch-open-corpus.mjs"
 
 test("assertSafeOutputDir 拒绝仓库内部目录并放行外部独立目录", () => {
-  const repo = "D:\\Codex_Projects\\TasteOS"
-  assert.throws(() => assertSafeOutputDir("D:\\Codex_Projects\\TasteOS\\assets\\calibration", repo), /四库隔离/)
-  assert.throws(() => assertSafeOutputDir("d:\\codex_projects\\tasteos\\tests\\fixtures", repo), /四库隔离/)
+  const repo = "C:\\workspace\\TasteOS"
+  assert.throws(() => assertSafeOutputDir("C:\\workspace\\TasteOS\\assets\\calibration", repo), /四库隔离/)
+  assert.throws(() => assertSafeOutputDir("c:\\workspace\\tasteos\\tests\\fixtures", repo), /四库隔离/)
   assert.throws(() => assertSafeOutputDir(repo, repo), /四库隔离/)
   assert.equal(
-    assertSafeOutputDir("D:\\TasteOS_Materials\\staging", repo),
-    "D:\\TasteOS_Materials\\staging",
+    assertSafeOutputDir("C:\\TasteOS_Materials\\staging", repo),
+    "C:\\TasteOS_Materials\\staging",
   )
 })
 

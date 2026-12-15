@@ -62,10 +62,11 @@ sys.stdout.write(json.dumps(out))
 function encode480(paths) {
   const input = JSON.stringify([...new Set(paths)])
   const opts = { input, encoding: "utf8", maxBuffer: 200 * 1024 * 1024 }
+  const py = process.env.PYTHON || "python"
   try {
-    return JSON.parse(execFileSync("python", ["-c", pyThumb], opts))
+    return JSON.parse(execFileSync(py, ["-c", pyThumb], opts))
   } catch {
-    return JSON.parse(execFileSync("D:\\Software\\Python3118\\python.exe", ["-c", pyThumb], opts))
+    return JSON.parse(execFileSync("python3", ["-c", pyThumb], opts))
   }
 }
 
