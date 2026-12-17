@@ -288,6 +288,17 @@ test("buildProfileSnapshot 隔离工程历史并构建严格隔离的 A/B/C/D �
     [engRound, formalRound1, formalRound2],
     "展览",
   )
+  const outside = buildProfileSnapshot("curated-browser", works, history, saved.map(s => ({...s, value:{...s.value, project:"展览"}})), [formalRound1, formalRound2], "别的项目")
+  assert.equal(outside.confirmedTaste.length, 0)
+  assert.equal(outside.rejectedTaste.length, 0)
+  assert.equal(outside.neutralSummary.formalRoundCount, 0)
+  assert.deepEqual(outside.observedFeatureProfile, [])
+  assert.doesNotMatch(buildArmPrompt("B", {pairId:"p",medium:"海报"}, outside), /poster-x/)
+  const local = {...snap, source:"desktop-personal" as const, works: snap.works.map(w => ({...w,note:"个人记录"}))}
+  assert.doesNotMatch(buildArmPrompt("B", {pairId:"p",medium:"海报"}, local), /poster-x|个人记录/)
+  const first = formalRound1.votes.find(v => v.choice==="left" || v.choice==="right")!
+  const tie = {...formalRound1, votes:[first, {...first,choice:first.choice==="left"?"right" as const:"left" as const}]}
+  assert.deepEqual(buildProfileSnapshot("curated-browser", works, history, [], [tie], "展览").calibrationExplicitVotes, [])
   assert.equal(snap.neutralSummary.ignoredEngineeringRounds, 1)
   assert.equal(snap.neutralSummary.formalRoundCount, 2)
   assert.equal(snap.neutralSummary.bothCount, 1)
@@ -379,6 +390,12 @@ test("evaluateHoldout 指标、Wilson CI、McNemar 检验与退步案例追踪",
   ]
   const sealedP = await sealPredictions(holdoutDigest, "p".repeat(64), 1, "mock", ["B", "C", "D"], preds, 300)
 
+  const duplicate = await sealAnswers(holdoutDigest, 1, [answers[1], ...answers.slice(1)], 200)
+  await assert.rejects(evaluateHoldout(manifest, duplicate, sealedP), /重复/)
+  const flipped = await sealAnswers(holdoutDigest, 1, [{...answers[0], swapped:true}, ...answers.slice(1)], 200)
+  await assert.rejects(evaluateHoldout(manifest, flipped, sealedP), /左右映射/)
+  const bad = await sealPredictions(holdoutDigest, "p".repeat(64), 1, "mock", ["B","C","D"], [preds[1],...preds.slice(1)], 300)
+  await assert.rejects(evaluateHoldout(manifest, sealedA, bad), /重复/)
   const report = await evaluateHoldout(manifest, sealedA, sealedP)
   assert.deepEqual(report.humanBreakdown, { explicit: 3, relativeOnly: 1, both: 0, neither: 1, skip: 1 })
   assert.equal(report.arms[0].explicitHits, 1)

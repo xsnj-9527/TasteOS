@@ -1,8 +1,8 @@
 import test from "node:test"
 import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"
-import { parseStyleCard } from "../src/styleCard.ts"
-import { createStudioProject, generateBrief } from "../src/studio.ts"
+import { buildStyleCardFromTaste, extractCardSignals, serializeStyleCard, parseStyleCard } from "../src/styleCard.ts"
+import { auditBriefPrivacy, createStudioProject, generateBrief } from "../src/studio.ts"
 import type { Saved } from "../src/taste.ts"
 import type { Round } from "../src/refine.ts"
 
@@ -157,4 +157,39 @@ test("检测互斥冲突并按裁决更新简报，且切换应用程度改变�
   assert.match(resolved.markdown, /\[项目例外\]/)
   assert.notEqual(unresolved.markdown, resolved.markdown)
   assert.match(resolved.markdown, /鲜明/)
+})
+
+
+test("通用卡不扩展项目范围，说明与落选标签不会因往返变成偏好", () => {
+  const card = buildStyleCardFromTaste({
+    id:"personal", title:"通用", kind:"taste-cluster", medium:"poster", works:[],
+    saved:sampleSaved.map(s => ({...s, value:{...s.value,project:"私有项目"}})),
+    rounds:sampleRounds.map(r => ({...r,project:"私有项目"}))
+  })
+  card.body += "\n- 只作说明，纸纹与有机曲线"
+  const recovered = parseStyleCard(serializeStyleCard(card))
+  assert.deepEqual(extractCardSignals(recovered).preferTags, [])
+  assert.equal(recovered.meta.evidence.analyzed, 0)
+  assert.throws(() => parseStyleCard(serializeStyleCard(card).replace("id: personal","id: personal\nid: other")), /重复/)
+})
+
+test("敏感路径与凭据检查覆盖终稿和未知字段，不拦截正常网址", () => {
+  for (const value of ["D:/私人/a.jpg", "D:\\私人\\a.jpg", "file:///a", "/home/me/a", "sk-"+"x".repeat(25)]) {
+    assert.ok(auditBriefPrivacy("备注 "+value, []).length)
+  }
+  assert.deepEqual(auditBriefPrivacy("https://example.org/demo", []), [])
+})
+
+test("关闭个人来源不使用收藏色板，暗色背景自动选择白字", () => {
+  const context = {works:[{id:1,name:"test",hash:"h",colors:["#010203"]}],saved:[],rounds:[],cards:[]}
+  assert.doesNotMatch(generateBrief(createStudioProject({includeTaste:false}),context).markdown, /#010203/)
+  assert.match(generateBrief(createStudioProject(),context).markdown, /#FFFFFF/)
+})
+
+test("多张卡提供同一特征时，冲突裁决须覆盖全部来源", () => {
+  const clone = {...cosmos, meta:{...cosmos.meta,id:"extra"}}
+  const project = createStudioProject({cardIds:[cosmos.meta.id,clone.meta.id,swiss.meta.id],medium:"poster",
+    resolutions:{"contrast:shape/angular+organic":{choice:"prefer_secondary"}}})
+  const result = generateBrief(project,{works:[],rounds:[],cards:[cosmos,clone,swiss],saved:[]})
+  assert.doesNotMatch(result.markdown.split("## 避免项")[0],/有机曲线/)
 })

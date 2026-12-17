@@ -61,9 +61,9 @@ function encodeImages(paths) {
   const opts = { input, encoding: "utf8", maxBuffer: 200 * 1024 * 1024 }
   const py = process.env.PYTHON || "python"
   try {
-    return JSON.parse(execFileSync(py, ["-c", pyScript], opts))
+    return JSON.parse(execFileSync(py, ["-X", "utf8", "-c", pyScript], opts))
   } catch {
-    return JSON.parse(execFileSync("python3", ["-c", pyScript], opts))
+    return JSON.parse(execFileSync("python3", ["-X", "utf8", "-c", pyScript], opts))
   }
 }
 

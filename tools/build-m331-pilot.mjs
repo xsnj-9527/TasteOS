@@ -84,7 +84,7 @@ for p in paths:
 sys.stdout.write(json.dumps(out))
 `
   const encoded = JSON.parse(
-    execFileSync("python", ["-c", pyScript], {
+    execFileSync("python", ["-X", "utf8", "-c", pyScript], {
       input: JSON.stringify(rawItems.map((x) => x.filePath)),
       encoding: "utf8",
       maxBuffer: 200 * 1024 * 1024,

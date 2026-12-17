@@ -24,9 +24,9 @@ function runPython(script, input) {
   const opts = { input, encoding: "utf8", maxBuffer: 50 * 1024 * 1024 }
   const py = process.env.PYTHON || "python"
   try {
-    return execFileSync(py, ["-c", script], opts)
+    return execFileSync(py, ["-X", "utf8", "-c", script], opts)
   } catch {
-    return execFileSync("python3", ["-c", script], opts)
+    return execFileSync("python3", ["-X", "utf8", "-c", script], opts)
   }
 }
 
@@ -149,7 +149,8 @@ print("OK")
   const exportLog = runNode(["tools/export-m34-profile.mjs", "--desktop", "--db", dbPath, "--out", profilePath])
   assert(exportLog.includes("隔离工程轮次 1"))
   const exportedSnap = JSON.parse(readFileSync(profilePath, "utf8"))
-  assert.equal(exportedSnap.works[0].name, "poster-ref.jpg")
+  assert.equal(exportedSnap.works[0].name, "收藏 1")
+  assert.doesNotMatch(JSON.stringify(exportedSnap), /poster-ref\.jpg|丝网质感参考/)
   assert(!JSON.stringify(exportedSnap).includes("C:\\\\private"))
 
   // 4. 构建盲答页并在无头 Edge 离线完成全流程交互、刷新续答、窄屏与封存导出
@@ -204,8 +205,11 @@ print("OK")
     assert.throws(() =>
       runNode(["tools/run-m34-predict.mjs", "--dir", holdoutDir, "--profile", profilePath, "--answers", answersJson]),
     )
-    const dryLog = JSON.parse(runNode(["tools/run-m34-predict.mjs", "--dir", holdoutDir, "--profile", profilePath, "--dry-run"]))
+    const dryLog = JSON.parse(runNode(["tools/run-m34-predict.mjs", "--dir", holdoutDir, "--profile", profilePath, "--dry-run", "--out", predsJson]))
     assert.equal(dryLog.totalCalls, 24)
+    const stalePath = join(tmpRoot,"stale.json")
+    writeFileSync(stalePath + ".progress.jsonl", JSON.stringify({runId:"old",row:{}}))
+    assert.throws(() => runNode(["tools/run-m34-predict.mjs", "--dir", holdoutDir, "--profile", profilePath, "--dry-run", "--out", stalePath]), /旧进度与本次任务不匹配/)
     runNode(["tools/run-m34-predict.mjs", "--dir", holdoutDir, "--profile", profilePath, "--mock", "--out", predsJson])
 
     // 6. 篡改拦截 + 正常生成离线报告 + 无头 Edge 核验渲染

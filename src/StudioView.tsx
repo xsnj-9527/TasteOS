@@ -8,6 +8,7 @@ import type { Saved, Source } from "./taste"
 import type { Round } from "./refine"
 import type { StyleCardRecord } from "./styleCard"
 import {
+  auditBriefPrivacy,
   createStudioProject,
   generateBrief,
   INTENSITY_LABELS,
@@ -21,6 +22,7 @@ import { StyleCards } from "./StyleCards"
 import "./studio.css"
 
 type StudioData = {
+  history: Source[]
   saved: Saved[]
   rounds: Round[]
   cards: StyleCardRecord[]
@@ -39,10 +41,10 @@ export function Studio({ items, back }: { items: Piece[]; back: () => void }) {
       invoke<StyleCardRecord[]>("read_style_cards"),
       invoke<StudioProject[]>("read_studio_projects"),
     ])
-      .then(([[, saved], rounds, cards, projects]) => {
+      .then(([[history, saved], rounds, cards, projects]) => {
         if (!active) return
         const normalized = projects.length ? projects : [createStudioProject()]
-        setData({ saved, rounds, cards, projects: normalized })
+        setData({ history, saved, rounds, cards, projects: normalized })
       })
       .catch((e) => {
         if (active) setLoadError(String(e))
@@ -98,7 +100,8 @@ function StudioWorkspace({ works, initial }: { works: Piece[]; initial: StudioDa
 
   const stale = Boolean(project.edit && project.edit.source !== brief.markdown)
   const text = project.edit?.text ?? brief.markdown
-  const disabled = busy || stale || !project.title.trim() || !text.trim()
+  const privacyIssues = auditBriefPrivacy(text, works)
+  const disabled = busy || privacyIssues.length > 0 || stale || !project.title.trim() || !text.trim()
 
   function persistProject(next: StudioProject) {
     setMessage("")
@@ -135,11 +138,10 @@ function StudioWorkspace({ works, initial }: { works: Piece[]; initial: StudioDa
   }
 
   async function deleteCard(id: string) {
+    await queue.current
     const nextCards = await invoke<StyleCardRecord[]>("delete_style_card", { id })
     setCards(nextCards)
-    if (project.cardIds.includes(id)) {
-      change({ cardIds: project.cardIds.filter((c) => c !== id) })
-    }
+    setProjects(all => all.map(p => ({ ...p, cardIds: p.cardIds.filter(c => c !== id) })))
   }
 
   function createNewProject() {
@@ -154,7 +156,9 @@ function StudioWorkspace({ works, initial }: { works: Piece[]; initial: StudioDa
     if (projects.length <= 1) return
     const targetId = project.id
     setDeleteOpen(false)
+    setBusy(true)
     try {
+      await queue.current
       const remaining = await invoke<StudioProject[]>("delete_studio_project", { id: targetId })
       const nextList = remaining.length ? remaining : [createStudioProject()]
       setProjects(nextList)
@@ -162,10 +166,13 @@ function StudioWorkspace({ works, initial }: { works: Piece[]; initial: StudioDa
       setMessage("已删除当前项目")
     } catch (e) {
       setError(String(e))
+    } finally {
+      setBusy(false)
     }
   }
 
   async function output(copy: boolean) {
+    if (disabled) return
     setBusy(true)
     setMessage("")
     try {
@@ -222,6 +229,7 @@ function StudioWorkspace({ works, initial }: { works: Piece[]; initial: StudioDa
         <StyleCards
           cards={cards}
           saved={initial.saved}
+          history={initial.history}
           rounds={initial.rounds}
           works={works}
           selectedIds={project.cardIds}
@@ -426,10 +434,10 @@ function StudioWorkspace({ works, initial }: { works: Piece[]; initial: StudioDa
               </div>
             )}
 
-            {brief.privacyIssues.length > 0 && (
+            {privacyIssues.length > 0 && (
               <div role="alert" className="flex items-center gap-2">
                 <AlertTriangle size={18} />
-                <span>隐私审计提示：{brief.privacyIssues.join("；")}</span>
+                <span>请移除以下内容后再复制或保存。{privacyIssues.join("；")}</span>
               </div>
             )}
 

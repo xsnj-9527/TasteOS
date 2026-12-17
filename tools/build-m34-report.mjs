@@ -64,9 +64,9 @@ function encode480(paths) {
   const opts = { input, encoding: "utf8", maxBuffer: 200 * 1024 * 1024 }
   const py = process.env.PYTHON || "python"
   try {
-    return JSON.parse(execFileSync(py, ["-c", pyThumb], opts))
+    return JSON.parse(execFileSync(py, ["-X", "utf8", "-c", pyThumb], opts))
   } catch {
-    return JSON.parse(execFileSync("python3", ["-c", pyThumb], opts))
+    return JSON.parse(execFileSync("python3", ["-X", "utf8", "-c", pyThumb], opts))
   }
 }
 

@@ -1,6 +1,6 @@
 import taxonomy from "./taxonomy.json" with { type: "json" }
 import type { Feature } from "./observations.ts"
-import type { Artwork, Saved } from "./taste.ts"
+import type { Artwork, Saved, Source } from "./taste.ts"
 import { effective } from "./taste.ts"
 import { findings, isEngineeringRound, type Round } from "./refine.ts"
 
@@ -125,6 +125,16 @@ export function sanitizeCardId(raw: string): string {
     .replace(/[^a-z0-9_-]+/g, "-")
     .replace(/^-+|-+$/g, "")
     .slice(0, 80)
+}
+
+export function nextCardId(id: string, cards: StyleCardRecord[]) {
+  const used = new Set(cards.map(c => c.meta.id))
+  const base = sanitizeCardId(id)
+  for (let n = 1; ; n++) {
+    const suffix = n === 1 ? "-copy" : "-" + n
+    const candidate = base.slice(0, 80 - suffix.length) + suffix
+    if (!used.has(candidate)) return candidate
+  }
 }
 
 export function hasOriginalEvidence(card: StyleCardRecord): boolean {
@@ -395,7 +405,10 @@ function scanTagsFromBody(body: string) {
 export function extractCardSignals(card: StyleCardRecord) {
   const medium = inferMediumFromText(card.meta.forms, card.body, card.meta.medium)
   const palette = extractPaletteFromText(card.meta.palette ?? [], card.body)
-  const scanned = scanTagsFromBody(card.body)
+  // 个人卡正文包含说明及落选项，不能从中反推新标签。
+  const scanned = card.meta.sources.includes("tasteos:personal-confirmed")
+    ? { preferTags: [], avoidTags: [], avoidRules: [] }
+    : scanTagsFromBody(card.body)
   const preferTags = (card.meta.preferTags?.length ? card.meta.preferTags : scanned.preferTags).map(normalizeTagKey)
   const avoidTags = (card.meta.avoidTags?.length ? card.meta.avoidTags : scanned.avoidTags).map(normalizeTagKey)
   const avoidRules = card.meta.avoidRules?.length ? card.meta.avoidRules : scanned.avoidRules
@@ -416,6 +429,7 @@ export function parseStyleCard(markdown: string, sourceFile?: string): StyleCard
   const unknownFields: Record<string, string> = {}
 
   for (const block of blocks) {
+    if (blockMap.has(block.key) || Object.hasOwn(Object.prototype, block.key)) throw new Error("重复或保留的 YAML 字段 " + block.key)
     blockMap.set(block.key, block)
     fieldOrder.push(block.key)
     if (!STANDARD_KEYS.has(block.key)) {
@@ -458,9 +472,7 @@ export function parseStyleCard(markdown: string, sourceFile?: string): StyleCard
   }
   const evidence = parseEvidenceBlock(blockMap.get("evidence"), flatTotal, flatAnalyzed)
   // 外部导入风格卡默认无本地原图绑定
-  if (evidence.hasOriginals === undefined) {
-    evidence.hasOriginals = false
-  }
+  evidence.hasOriginals = false
 
   const rawConf = (unquoteYaml(blockMap.get("confidence")?.inlineValue ?? "low") || "low") as StyleCardConfidence
   if (!VALID_CONFIDENCE.has(rawConf)) {
@@ -704,6 +716,7 @@ export function buildStyleCardFromTaste(input: {
   medium: string
   saved: Saved[]
   rounds: Round[]
+  history?: Source[]
   works: Artwork[]
 }): StyleCardRecord {
   const id = sanitizeCardId(input.id) || `taste-card-${Date.now().toString(36)}`
@@ -711,22 +724,26 @@ export function buildStyleCardFromTaste(input: {
   const preferTags = new Set<string>()
   const avoidTags = new Set<string>()
   const notes: string[] = []
-  const supportIds = new Set<number>()
+  const observations = new Map(input.history?.map(o => [o.id, o.hash]))
+  const supported = new Set<string>()
 
   for (const s of input.saved) {
-    if (s.value.state !== "confirmed") continue
+    if (s.value.state !== "confirmed" || s.value.project) continue
     const [m, axis, tag] = s.topic.split("/")
     if (m !== input.medium || axis === "mood") continue
     const dir = effective(s.topic, s.value, "")
     if (dir === "prefer") preferTags.add(`${axis}/${tag}`)
     else if (dir === "avoid") avoidTags.add(`${axis}/${tag}`)
     else if (s.value.text.trim()) notes.push(s.value.text.trim())
-    for (const obsId of s.value.basis.support) supportIds.add(obsId)
+    if (dir !== "note") for (const obsId of s.value.basis.support) {
+      const hash = observations.get(obsId)
+      if (hash) supported.add(hash)
+    }
   }
 
   const calFindings: string[] = []
   for (const r of input.rounds) {
-    if (isEngineeringRound(r)) continue
+    if (r.project || isEngineeringRound(r)) continue
     for (const f of findings(r)) {
       const dec = r.decisions.find((d) => d.key === f.key && d.state === "confirmed")
       if (!dec) continue
@@ -738,15 +755,17 @@ export function buildStyleCardFromTaste(input: {
         preferTags.add(`${axis}/${winTag}`)
         calFindings.push(f.title)
       }
-      for (const v of f.support) {
-        supportIds.add(v.left.observation)
-        supportIds.add(v.right.observation)
+      if (!dec.note) for (const v of f.support) {
+        if (v.choice === "left" || v.choice === "right") supported.add(v[v.choice].hash)
       }
     }
   }
 
   const colorCounts = new Map<string, number>()
+  const matched = new Set<string>()
   for (const w of input.works) {
+    if (!w.hash || !supported.has(w.hash) || matched.has(w.hash)) continue
+    matched.add(w.hash)
     for (const c of w.colors.slice(0, 3)) {
       const hex = c.toLowerCase()
       if (/^#[0-9a-f]{6}$/.test(hex)) colorCounts.set(hex, (colorCounts.get(hex) ?? 0) + 1)
@@ -757,8 +776,8 @@ export function buildStyleCardFromTaste(input: {
     .slice(0, 5)
     .map(([c]) => c)
 
-  const total = input.works.length
-  const analyzed = Math.max(supportIds.size > 0 ? Math.min(total, supportIds.size) : 0, Math.min(total, preferTags.size + avoidTags.size))
+  const total = new Set(input.works.map(w => w.hash).filter(Boolean)).size
+  const analyzed = matched.size
   const confidence: StyleCardConfidence = analyzed <= 1 ? "low" : analyzed >= 8 ? "high" : "medium"
   const today = new Date().toISOString().slice(0, 10)
 

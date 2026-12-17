@@ -1,7 +1,7 @@
 // 只读导出 TasteOS 桌面个人档案（脱敏元数据）或校验已有 M3.4 档案快照。
 import assert from "node:assert/strict"
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
-import { basename, dirname, join } from "node:path"
+import { dirname, join } from "node:path"
 import { DatabaseSync } from "node:sqlite"
 import { buildProfileSnapshot, computeProfileDigest } from "../src/holdout.ts"
 
@@ -61,15 +61,14 @@ const db = new DatabaseSync(dbPath, { readOnly: true })
 let snapshot
 try {
   const worksRows = db
-    .prepare("SELECT id, path, hash, colors, version, note FROM works WHERE hash IS NOT NULL ORDER BY id ASC")
+    .prepare("SELECT id, hash, colors, version FROM works WHERE hash IS NOT NULL ORDER BY id ASC")
     .all()
   const works = worksRows.map((row) => ({
     id: Number(row.id),
-    name: basename(String(row.path)),
+    name: "收藏 " + row.id,
     hash: String(row.hash),
     colors: JSON.parse(String(row.colors || "[]")),
     sampler: Number(row.version || 0),
-    note: String(row.note || ""),
   }))
 
   const obsRows = db

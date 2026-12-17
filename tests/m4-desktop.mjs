@@ -178,9 +178,18 @@ export async function checkM4({ dir, dialog, page, click, visible, restart }) {
   assert.match(updatedBrief, /已裁决 · 项目覆盖/)
 
   // 6. 手动编辑、剪贴板、导出 DESIGN.md（取消、非法扩展名、成功）与重启恢复
+  const editor = page.getByLabel("创作简报 Markdown")
+  for (const sensitive of ["D:/private/photo.jpg", "sk-" + "x".repeat(24)]) {
+    await editor.fill(updatedBrief + "\n" + sensitive)
+    await page.getByText(/请移除以下内容/).waitFor()
+    for (const name of ["复制 Markdown", "保存 DESIGN.md"]) {
+      assert(await page.getByRole("button", {name, exact:true}).isDisabled())
+    }
+  }
   const editedBrief = updatedBrief + "\n- 人工终稿校对：保留电影截图卡片双栏间距。\n"
   await page.getByLabel("创作简报 Markdown").fill(editedBrief)
 
+  if (process.env.TASTEOS_SHOTS) await page.screenshot({path:join(process.env.TASTEOS_SHOTS,"studio.png"),scale:"css"})
   await click("复制 Markdown")
   await visible("已复制 Markdown")
   const clipboard = execFileSync(

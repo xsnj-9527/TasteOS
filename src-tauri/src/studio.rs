@@ -116,8 +116,22 @@ impl Library {
 
     fn remove_style_card(&self, id: &str) -> Result<Vec<Value>> {
         valid_id(id)?;
-        self.db
-            .execute("DELETE FROM style_cards WHERE id=?", [id])?;
+        // 同一事务内解除所有项目的引用，防止同名卡重新导入后自动生效。
+        let tx = self.db.unchecked_transaction()?;
+        tx.execute("DELETE FROM style_cards WHERE id=?", [id])?;
+        for mut project in self.studio_projects()? {
+            if let Some(ids) = project["cardIds"].as_array_mut() {
+                let before = ids.len();
+                ids.retain(|v| v.as_str() != Some(id));
+                if ids.len() != before {
+                    tx.execute(
+                        "UPDATE studio_projects SET data=?1 WHERE id=?2",
+                        params![project.to_string(), project["id"].as_str()],
+                    )?;
+                }
+            }
+        }
+        tx.commit()?;
         self.style_cards()
     }
 
@@ -135,8 +149,9 @@ impl Library {
             return Err("创作项目标识与内容不匹配".into());
         }
         self.db.execute(
-            "INSERT INTO studio_projects(id,updated,data) VALUES(?1,unixepoch(),?2)
-             ON CONFLICT(id) DO UPDATE SET updated=unixepoch(),data=excluded.data",
+            "INSERT INTO studio_projects(id,updated,data)
+             VALUES(?1,max(unixepoch(),coalesce((SELECT max(updated)+1 FROM studio_projects),0)),?2)
+             ON CONFLICT(id) DO UPDATE SET updated=excluded.updated,data=excluded.data",
             params![id, data.to_string()],
         )?;
         self.studio_projects()
@@ -331,6 +346,8 @@ mod tests {
         assert_eq!(reopened.style_cards()?.len(), 1);
         assert_eq!(reopened.studio_projects()?.len(), 1);
         assert_eq!(reopened.remove_style_card("cosmos-poster-taste")?.len(), 0);
+        reopened.upsert_style_card("cosmos-poster-taste", &card)?;
+        assert_eq!(reopened.studio_projects()?[0]["cardIds"], json!([]));
         assert_eq!(reopened.remove_studio_project("proj-1")?.len(), 0);
         Ok(())
     }

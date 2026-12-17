@@ -106,12 +106,10 @@ export function Personal({logo,showDemo}:{logo:ReactNode,showDemo:()=>void}){
   function importClipboard(files:Blob[]){
     if(!files.length)return
     void run(async()=>{
-      const entries=await Promise.all(files.map(async blob=>({
-        bytes:Array.from(new Uint8Array(await blob.arrayBuffer())),
-        ext:mimeExt(blob.type),
-      })))
       resetFilters()
-      await batch("导入",entries,0,async ({bytes,ext})=>{
+      await batch("导入",files,0,async blob=>{
+        const bytes=Array.from(new Uint8Array(await blob.arrayBuffer()))
+        const ext=mimeExt(blob.type)
         const {item,duplicate}=await invoke<Imported>("import_clipboard_image",{bytes,ext})
         change(item)
         return duplicate ? "skipped" : item.issue ? "failed" : "done"
@@ -252,7 +250,7 @@ export function Personal({logo,showDemo}:{logo:ReactNode,showDemo:()=>void}){
       {loaded && !items.length && <div className="welcome">
         <div>
           <h2>把喜欢的图片拖到这里</h2>
-          <p>从一张图开始，选取文件夹，或按 Ctrl+V 粘贴剪贴板截图。<br/>图片留在原处，缩略图和色板保存在本机。</p>
+          <p>从一张图开始，选取文件夹，或按 Ctrl+V 粘贴剪贴板截图。<br/>文件保留在原处，粘贴的图片另存到本机。</p>
           {imports}
           <button disabled={busy} className="quiet" onClick={showDemo}>体验示例收藏<ArrowUpRight/></button>
         </div>

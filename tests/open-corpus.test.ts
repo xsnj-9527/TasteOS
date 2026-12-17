@@ -1,7 +1,7 @@
 import test from "node:test"
 import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"
-import { assertSafeOutputDir, filterCandidates, parseImageDimensions } from "../tools/fetch-open-corpus.mjs"
+import { redirectRequest, assertSafeOutputDir, filterCandidates, parseImageDimensions } from "../tools/fetch-open-corpus.mjs"
 
 test("assertSafeOutputDir 拒绝仓库内部目录并放行外部独立目录", () => {
   const repo = "C:\\workspace\\TasteOS"
@@ -42,4 +42,12 @@ test("parseImageDimensions 准确解析 PNG 与 JPEG 文件头尺寸", () => {
   assert.ok(pngDims && pngDims.ext === "png" && pngDims.width > 100 && pngDims.height > 100)
 
   assert.equal(parseImageDimensions(Buffer.from("invalid")), null)
+})
+
+test("素材接口跨域跳转不转发凭据，拒绝降级到明文", () => {
+  const url = "https://example.org/images"
+  const headers = {Authorization:"test"}
+  assert.deepEqual(redirectRequest(url,"/v2",headers).headers,headers)
+  assert.deepEqual(redirectRequest(url,"https://cdn.example.org/",headers).headers,{})
+  assert.throws(() => redirectRequest(url,"http://example.org",headers))
 })

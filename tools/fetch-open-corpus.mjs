@@ -121,6 +121,13 @@ export function filterCandidates(
   return chosen
 }
 
+export function redirectRequest(url, location, headers) {
+  const next = new URL(location, url)
+  if (next.protocol !== "https:" || next.username || next.password) throw new Error("重定向地址无效")
+  // 认证头只允许用于同源 API。
+  return { url:next.href, headers:next.origin === new URL(url).origin ? headers : {} }
+}
+
 function requestBuffer(url, headers = {}, redirects = 4) {
   return new Promise((resolvePromise, reject) => {
     const req = https.get(
@@ -138,8 +145,10 @@ function requestBuffer(url, headers = {}, redirects = 4) {
         const status = res.statusCode ?? 0
         if ([301, 302, 303, 307, 308].includes(status) && res.headers.location && redirects > 0) {
           res.resume()
-          const next = new URL(res.headers.location, url).toString()
-          requestBuffer(next, headers, redirects - 1).then(resolvePromise, reject)
+          try {
+            const next = redirectRequest(url, res.headers.location, headers)
+            requestBuffer(next.url, next.headers, redirects - 1).then(resolvePromise, reject)
+          } catch (e) { reject(e) }
           return
         }
         if (status < 200 || status >= 300) {
@@ -335,7 +344,7 @@ function ensureDirs(outDir) {
   for (const [cat, sub] of Object.entries(CATEGORY_DIRS)) {
     const dir = join(outDir, sub)
     mkdirSync(dir, { recursive: true })
-    if (cat === "web") {
+    if (cat === "web" && !existsSync(join(dir, "README.txt"))) {
       writeFileSync(
         join(dir, "README.txt"),
         "网页设计（02_web）缺少纯首屏 CC0 公共接口。逛 Siteinspire / Godly / 优质个人网站时，直接截图或右键复制图片后在 TasteOS「我的收藏」按 Ctrl+V 即可一键入库。\n",
@@ -444,7 +453,7 @@ async function main() {
 
         const fileName = `${safeFileSlug(item.sourceId)}.${dims.ext}`
         const filePath = join(subDir, fileName)
-        writeFileSync(filePath, buffer)
+        writeFileSync(filePath, buffer, {flag:"wx"})
         credits.push({
           file: join(CATEGORY_DIRS[cat], fileName),
           category: cat,
@@ -471,7 +480,7 @@ async function main() {
   }
 
   writeFileSync(join(outDir, "credits.json"), JSON.stringify(credits, null, 2) + "\n", "utf8")
-  writeFileSync(
+  if (!existsSync(join(outDir, "README.txt"))) writeFileSync(
     join(outDir, "README.txt"),
     [
       "TasteOS 外部合规参考素材暂存库",

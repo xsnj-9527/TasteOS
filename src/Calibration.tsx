@@ -34,9 +34,10 @@ export function Refine({pool,saved,rounds,save,back,open,corpus}:Props){
   const list=useMemo(()=>options(pool,saved,context,decisions),[pool,saved,context,decisions])
   const cov=useMemo(()=>coverage(list),[list])
   const votes=round?active(round):[]
-  const q=round?.current
   const eng=round?isEngineeringRound(round):false
-  const canUndo=!!votes.length && !round?.decisions.some(d=>d.state==="confirmed")
+  const readOnly=eng && corpus!=="engineering"
+  const q=readOnly?null:round?.current
+  const canUndo=!readOnly && !!votes.length && !round?.decisions.some(d=>d.state==="confirmed")
   const available=q&&[q.left,q.right].every(s=>pool.sources.get(s.observation)?.work.src)
   async function persist(next:Round){
     if(busy)return
@@ -50,6 +51,7 @@ export function Refine({pool,saved,rounds,save,back,open,corpus}:Props){
   }
   useEffect(()=>{
     function key(e:KeyboardEvent){
+      if(e.isComposing || (e.target instanceof HTMLElement && (e.target.isContentEditable || e.target.closest("input,textarea,select"))))return
       if(!round||e.repeat||busy||e.altKey||e.metaKey||e.ctrlKey||document.querySelector("dialog[open]"))return
       const k=e.key.length===1?e.key.toLowerCase():e.key
       if(k==="z"&&canUndo){e.preventDefault();void persist(undo(round))}
@@ -59,7 +61,7 @@ export function Refine({pool,saved,rounds,save,back,open,corpus}:Props){
     return ()=>window.removeEventListener("keydown",key)
   })
   const prev=()=>{select("");setError("");window.scrollTo(0,0)}
-  const rewind=round&&<button className="quiet" disabled={!canUndo||busy} onClick={()=>void persist(undo(round))}><Undo2/>撤销选择 <kbd>Z</kbd></button>
+  const rewind=round&&!readOnly&&<button className="quiet" disabled={!canUndo||busy} onClick={()=>void persist(undo(round))}><Undo2/>撤销选择 <kbd>Z</kbd></button>
   const first=list[0]?.pair
   const discoveries=round?findings(round):[]
   const relatives=round?relativeOrderings(round):[]
@@ -103,7 +105,7 @@ export function Refine({pool,saved,rounds,save,back,open,corpus}:Props){
       <summary>工程样本历史记录 · {engRounds.length} 轮（已与正式个人偏好隔离，仅留存）</summary>
       <div className="ref-log">{engRounds.map(r=><button key={r.id} onClick={()=>select(r.id)}>
         <span>{scope(r)}　<small>{new Date(r.started).toLocaleString("zh-CN")}</small></span>
-        <span>{active(r).length} 组　{r.ended?"查看结果":"继续校准"} →</span></button>)}
+        <span>{active(r).length} 组　{corpus!=="engineering"?"回看记录":r.ended?"查看结果":"继续校准"} →</span></button>)}
       </div>
     </details>}</>:q?<div className="ref-question">
       <progress value={votes.length} max={limit}/>
@@ -148,7 +150,7 @@ export function Refine({pool,saved,rounds,save,back,open,corpus}:Props){
             <figure key={v.at}><div>{([v.left,v.right]).map((s,i)=>picture(s)?
               <img key={s.work} src={picture(s)} alt={i?"右图":"左图"} className={v.choice===(i?"right":"left")?"chosen":""}/>:<small key={i}>已移出</small>)}</div>
               <figcaption>{f.support.includes(v)?"支持":"反例"} · 选了{answers[v.choice]}</figcaption></figure>)}</div>
-          <div className="actions">{status?<button className="outline-btn" disabled={busy} onClick={()=>decide()}>{status==="confirmed"?"撤销确认":status==="later"?"重新判断":"取消忽略"}</button>:!eng&&<>
+          <div className="actions">{status&&!readOnly?<button className="outline-btn" disabled={busy} onClick={()=>decide()}>{status==="confirmed"?"撤销确认":status==="later"?"重新判断":"取消忽略"}</button>:!eng&&<>
             <button className="primary" disabled={busy} onClick={()=>decide("confirmed")}><Check/>确认这项取舍</button>
             <button className="quiet" disabled={busy} onClick={()=>{setEdit(f.key);setNote(f.title)}}>修改说法</button>
             <button className="quiet" disabled={busy} onClick={()=>decide("later")}>继续观察</button>

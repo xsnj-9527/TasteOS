@@ -5,6 +5,7 @@ import {
   buildStyleCardFromTaste,
   diffStyleCard,
   hasOriginalEvidence,
+  nextCardId,
   parseStyleCard,
   serializeStyleCard,
 } from "../src/styleCard.ts"
@@ -123,4 +124,13 @@ test("拒绝非法卡片并从个人已确认品味构建脱敏风格卡", () =>
   assert.match(md, /prefer_tags:\n  - texture\/paper/)
   assert.doesNotMatch(md, /warm/)
   assert.doesNotMatch(md, /D:\\secret/)
+})
+
+test("80 位重名卡预留后缀空间并跳过已存在的副本", () => {
+  const card = parseStyleCard(readFileSync("tests/fixtures/m4/swiss-grid-editorial.md","utf8"))
+  const id = "a".repeat(80)
+  const copy = nextCardId(id, [])
+  assert.equal(copy.length,80)
+  const cards = [id,copy].map(id => ({...card,meta:{...card.meta,id}}))
+  assert.equal(nextCardId(id,cards), "a".repeat(78) + "-2")
 })

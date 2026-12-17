@@ -196,7 +196,7 @@ export function collectStudioInputs(project: StudioProject, context: StudioConte
           sourceLabel: `偏好校准（${mediumName(m)}${projectScoped ? ` · 项目「${r.project}」` : ""}）`,
           text: f.title,
         })
-        calibrationSummaries.push({ text: f.title, sameMedium, projectScoped })
+
       }
     }
   }
@@ -212,7 +212,7 @@ export function collectStudioInputs(project: StudioProject, context: StudioConte
     for (const axisTag of sig.preferTags) {
       const [axisRaw, tag] = axisTag.split("/")
       const axis = axisRaw as Exclude<Feature, "medium" | "mood">
-      if (!tag || !(taxonomy[axis]?.tags as Record<string, string> | undefined)?.[tag]) continue
+      if (!tag || axisRaw === "medium" || axisRaw === "mood" || !Object.hasOwn(taxonomy[axis]?.tags ?? {}, tag)) continue
       signals.push({
         medium: sig.medium,
         axis,
@@ -230,7 +230,7 @@ export function collectStudioInputs(project: StudioProject, context: StudioConte
     for (const axisTag of sig.avoidTags) {
       const [axisRaw, tag] = axisTag.split("/")
       const axis = axisRaw as Exclude<Feature, "medium" | "mood">
-      if (!tag || !(taxonomy[axis]?.tags as Record<string, string> | undefined)?.[tag]) continue
+      if (!tag || axisRaw === "medium" || axisRaw === "mood" || !Object.hasOwn(taxonomy[axis]?.tags ?? {}, tag)) continue
       signals.push({
         medium: sig.medium,
         axis,
@@ -263,7 +263,7 @@ export function collectStudioInputs(project: StudioProject, context: StudioConte
     }
     if (palette.length >= 5) break
   }
-  if (palette.length < 5) {
+  if (project.includeTaste && palette.length < 5) {
     const counts = new Map<string, number>()
     for (const w of context.works) {
       for (const c of w.colors.slice(0, 3)) {
@@ -343,14 +343,14 @@ export function detectConflicts(signals: SignalItem[]): StudioConflict[] {
         summary,
         priorityHint: buildPriorityHint(primary, secondary),
         primary: {
-          key: `${pTag}:${primary.polarity}:${primary.sourceId}`,
+          key: `${pTag}:${primary.polarity}`,
           label: pLabel,
           source: primary.sourceLabel,
           detail: primary.text,
           priority: primary.priority,
         },
         secondary: {
-          key: `${sTag}:${secondary.polarity}:${secondary.sourceId}`,
+          key: `${sTag}:${secondary.polarity}`,
           label: sLabel,
           source: secondary.sourceLabel,
           detail: secondary.text,
@@ -369,10 +369,10 @@ export function detectConflicts(signals: SignalItem[]): StudioConflict[] {
 
 export function auditBriefPrivacy(markdown: string, works: Artwork[]): string[] {
   const issues: string[] = []
-  if (/[A-Za-z]:\\|file:\/\/|%LOCALAPPDATA%|\/Users\/|\/home\//i.test(markdown)) {
+  if (/(?:^|[^a-z0-9])[a-z]:[\\/]|\\\\[^\\\s]+\\|file:\/\/|%(?:LOCALAPPDATA|USERPROFILE|APPDATA)%|\/(?:Users|home)\//i.test(markdown)) {
     issues.push("检测到疑似本地文件路径或环境变量字样")
   }
-  if (/\bsk-[A-Za-z0-9]{16,}\b/.test(markdown)) {
+  if (/\bsk-[A-Za-z0-9_-]{16,}/.test(markdown)) {
     issues.push("检测到疑似 API 密钥格式文本")
   }
   for (const w of works) {
@@ -433,7 +433,7 @@ export function generateBrief(project: StudioProject, context: StudioContext): B
   }
 
   const activeSignals = inputs.signals.filter((s) => {
-    const k = `${s.axis}/${s.tag}:${s.polarity}:${s.sourceId}`
+    const k = `${s.axis}/${s.tag}:${s.polarity}`
     return !suppressedKeys.has(k)
   })
   const preferSignals = activeSignals.filter((s) => s.polarity === "prefer")
@@ -489,7 +489,8 @@ export function generateBrief(project: StudioProject, context: StudioContext): B
         "——建议先小范围试做并核对效果。"
     )
   }
-  for (const cal of inputs.calibrationSummaries.slice(0, 3)) {
+  const confirmed = preferSignals.filter(s => s.sourceKind === "calibration")
+  for (const cal of [...inputs.calibrationSummaries, ...confirmed].slice(0, 3)) {
     visualBullets.push(`- 校准取舍依据：${cal.text}${cal.sameMedium ? "" : "（跨媒介推断，待验证）"}`)
   }
   for (const n of inputs.customNotes.slice(0, 3)) {
@@ -499,7 +500,13 @@ export function generateBrief(project: StudioProject, context: StudioContext): B
   // 色彩角色
   const paletteList = inputs.palette
   const bgHex = paletteList[0] ?? "#FAF9F5"
-  const inkHex = "#26251F"
+  // 从深浅两种文字色中选对比度更高的一种。
+  const [red, green, blue] = [1, 3, 5].map(i => {
+    const v = parseInt(bgHex.slice(i, i + 2), 16) / 255
+    return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4
+  })
+  const luminance = red * 0.2126 + green * 0.7152 + blue * 0.0722
+  const inkHex = luminance < 0.179 ? "#FFFFFF" : luminance < 0.27 ? "#000000" : "#26251F"
   const accentHex = paletteList.find((c) => c !== bgHex) ?? "#B64325"
   const auxHexes = paletteList.slice(2, 4)
   const colorTempHint = colorPrefs.length
@@ -581,7 +588,7 @@ export function generateBrief(project: StudioProject, context: StudioContext): B
           ? `- 表面质感：仅在封面图、海报缩略卡片或页头纹理叠加低对比「${tagZh("texture", paperRule.tag)}」${crossMark}，正文阅读区保持纯色干净底面，确保文字不发糊。`
           : project.intensity === "balanced"
           ? `- 表面质感：在封面图与专题引语卡片保留适度「${tagZh("texture", paperRule.tag)}」触感${crossMark}，正文交互控件维持清晰边界。`
-          : `- 表面质感：将细腻「${tagZh("texture", paperRule.tag)}」作为整站统一纸面基底与视觉卡片印迹${crossMark}，注意与深色文字保持 ≥ 7:1 对比度。`
+          : `- 表面质感：将细腻「${tagZh("texture", paperRule.tag)}」作为整站统一纸面基底与视觉卡片印迹${crossMark}，检查叠加纹理后正文与背景的对比度。`
       )
     } else {
       imageBullets.push(

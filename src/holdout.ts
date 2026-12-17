@@ -378,7 +378,9 @@ export function buildProfileSnapshot(
   const confirmedTaste: M34ProfileSnapshot["confirmedTaste"] = []
   const rejectedTaste: M34ProfileSnapshot["rejectedTaste"] = []
   for (const s of saved) {
+    if (s.value.project && s.value.project !== project) continue
     const info = describe(s.topic)
+    if (info.axis === "mood" || info.axis === "medium") continue
     if (s.value.state === "confirmed") {
       confirmedTaste.push({
         topic: s.topic,
@@ -396,8 +398,9 @@ export function buildProfileSnapshot(
     }
   }
 
-  const formalRounds = rounds.filter((r) => !isEngineeringRound(r))
-  const ignoredEngineeringRounds = rounds.length - formalRounds.length
+  const personal = rounds.filter((r) => !isEngineeringRound(r))
+  const ignoredEngineeringRounds = rounds.length - personal.length
+  const formalRounds = personal.filter(r => !r.project || r.project === project)
 
   const calibrationTradeoffs: M34ProfileSnapshot["calibrationTradeoffs"] = []
   const relAgg = new Map<
@@ -499,10 +502,11 @@ export function buildProfileSnapshot(
         rounds: e.rounds.size,
       }
     })
+    .filter(e => e.wins !== e.losses)
     .sort((a, b) => b.wins + b.losses - (a.wins + a.losses) || b.wins - a.wins || a.key.localeCompare(b.key))
 
   const profileHashes =
-    source === "curated-browser" && likedSet.size > 0 ? likedSet : seenHashes
+    source === "curated-browser" ? likedSet : seenHashes
   const byMedium = new Map<string, Array<(typeof pool.sources extends Map<number, infer V> ? V : never)>>()
   for (const ev of latestByWork.values()) {
     if (!profileHashes.has(ev.hash)) continue
@@ -722,15 +726,16 @@ export function buildArmPrompt(
   if (arm === "B") {
     const likedSet = new Set(snapshot.likedWorkHashes ?? [])
     const targetWorks =
-      snapshot.source === "curated-browser" && likedSet.size > 0
+      snapshot.source === "curated-browser"
         ? snapshot.works.filter((w) => likedSet.has(w.hash))
         : snapshot.works
     const sampleLines = targetWorks.slice(0, 60).map((w, idx) => {
       const palette = w.colors.slice(0, 3).join(",")
-      return `${idx + 1}. ${w.name}${palette ? ` [色板:${palette}]` : ""}${w.note ? `（备注：${w.note}）` : ""}`
+      const name = snapshot.source === "desktop-personal" ? "本地收藏" : w.name
+      return `${idx + 1}. ${name}${palette ? ` [色板:${palette}]` : ""}`
     })
     const labelText =
-      snapshot.source === "curated-browser" && likedSet.size > 0
+      snapshot.source === "curated-browser"
         ? `用户明确选择喜欢的 ${targetWorks.length} 件作品（脱敏记录与采样主色，不含结构化分析）`
         : `用户共收藏 ${snapshot.works.length} 件作品（脱敏收藏记录与采样主色，不含结构化分析）`
     return [
@@ -741,7 +746,7 @@ export function buildArmPrompt(
     ].join("\n")
   }
 
-  const tasteLines = snapshot.confirmedTaste.map((t) => {
+  const tasteLines = snapshot.confirmedTaste.filter(t => t.direction !== "note" && (!t.project || t.project === meta.project)).map((t) => {
     const dirLabel = t.direction === "prefer" ? "喜欢" : t.direction === "avoid" ? "回避" : "自定义说明"
     const scope = t.project ? `项目「${t.project}」` : "不限项目"
     return `- [${dirLabel} · ${t.medium} · ${scope}] ${t.text}（支持 ${t.supportCount} / 冲突 ${t.conflictCount}）`
@@ -768,9 +773,9 @@ export function buildArmPrompt(
 
   if (arm === "C") return armC
 
-  const tradeoffLines = snapshot.calibrationTradeoffs.map(
+  const tradeoffLines = snapshot.calibrationTradeoffs.filter(c => !c.note && (!c.project || c.project === meta.project)).map(
     (c) =>
-      `- ${c.note ? `${c.note}（仅说明，原候选：${c.title}）` : c.title}${c.project ? ` [项目:${c.project}]` : ""}（支持 ${c.supportCount} / 反例 ${c.againstCount}）`,
+      `- ${c.title}${c.project ? ` [项目:${c.project}]` : ""}（支持 ${c.supportCount} / 反例 ${c.againstCount}）`,
   )
   const explicitLines = (snapshot.calibrationExplicitVotes ?? []).map(
     (e) =>
@@ -926,6 +931,16 @@ export async function evaluateHoldout(
 
   const pairMap = new Map(manifest.pairs.map((p) => [p.id, p]))
   const answerMap = new Map(sealedAnswers.answers.map((a) => [a.pairId, a]))
+  if (!pairMap.size || pairMap.size !== manifest.pairs.length || answerMap.size !== pairMap.size || answerMap.size !== sealedAnswers.answers.length) {
+    throw new Error("题目或答案重复、缺失")
+  }
+  for (const a of sealedAnswers.answers) {
+    if (!pairMap.has(a.pairId) || typeof a.swapped !== "boolean" ||
+        !["left", "right", "left_only", "right_only", "both", "neither", "skip"].includes(a.presentedChoice) ||
+        a.canonicalChoice !== toCanonicalHumanChoice(a.presentedChoice, a.swapped)) {
+      throw new Error("答案题号或左右映射无效")
+    }
+  }
 
   const humanBreakdown = { explicit: 0, relativeOnly: 0, both: 0, neither: 0, skip: 0 }
   for (const pair of manifest.pairs) {
@@ -943,10 +958,20 @@ export async function evaluateHoldout(
   }
 
   const predByArm = new Map<ArmId, Map<string, ArmPrediction>>()
-  for (const arm of sealedPredictions.arms) predByArm.set(arm, new Map())
+  for (const arm of sealedPredictions.arms) {
+    if (predByArm.has(arm) || !["A", "B", "C", "D"].includes(arm)) throw new Error("实验组重复或无效")
+    predByArm.set(arm, new Map())
+  }
+  if (!predByArm.size || sealedPredictions.predictions.length !== predByArm.size * pairMap.size) throw new Error("预测数量不完整")
   for (const p of sealedPredictions.predictions) {
-    if (!predByArm.has(p.arm)) predByArm.set(p.arm, new Map())
-    predByArm.get(p.arm)!.set(p.pairId, p)
+    const group = predByArm.get(p.arm)
+    if (!group || !pairMap.has(p.pairId) || group.has(p.pairId)) throw new Error("预测题号或实验组重复、无效")
+    if (typeof p.swapped !== "boolean" || (p.error
+      ? p.rawChoice !== null || p.canonicalChoice !== null
+      : !p.rawChoice || !["left","right","abstain"].includes(p.rawChoice) || p.canonicalChoice !== toCanonicalPredictionChoice(p.rawChoice, p.swapped))) {
+      throw new Error("预测左右映射或失败记录无效")
+    }
+    group.set(p.pairId, p)
   }
 
   const arms: ArmMetrics[] = sealedPredictions.arms.map((arm) => {

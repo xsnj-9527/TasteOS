@@ -1,9 +1,10 @@
+import { auditBriefPrivacy } from "./studio"
 import { useRef, useState } from "react"
 import { invoke, isTauri } from "@tauri-apps/api/core"
 import { Check, Download, FileUp, Layers, Plus, Trash2 } from "lucide-react"
 import { Modal } from "./Modal"
 import taxonomy from "./taxonomy.json" with { type: "json" }
-import type { Artwork, Saved } from "./taste"
+import type { Artwork, Saved, Source } from "./taste"
 import type { Round } from "./refine"
 import {
   buildStyleCardFromTaste,
@@ -11,6 +12,7 @@ import {
   hasOriginalEvidence,
   parseStyleCard,
   sanitizeCardId,
+  nextCardId,
   serializeStyleCard,
   STYLE_CARD_CONFIDENCE,
   STYLE_CARD_KINDS,
@@ -24,6 +26,7 @@ type PickedCard = { fileName: string; content: string }
 
 type Props = {
   cards: StyleCardRecord[]
+  history: Source[]
   saved: Saved[]
   rounds: Round[]
   works: Artwork[]
@@ -56,6 +59,7 @@ function splitList(raw: string): string[] {
 
 export function StyleCards({
   cards,
+  history,
   saved,
   rounds,
   works,
@@ -88,12 +92,7 @@ export function StyleCards({
       const incoming = parseStyleCard(content, fileName)
       const existing = cards.find((c) => c.meta.id === incoming.meta.id)
       if (existing) {
-        let candidate = sanitizeCardId(`${incoming.meta.id}-copy`) || `${incoming.meta.id}-2`
-        let seq = 2
-        while (cards.some((c) => c.meta.id === candidate)) {
-          candidate = sanitizeCardId(`${incoming.meta.id}-${seq++}`)
-        }
-        setRenameId(candidate)
+        setRenameId(nextCardId(incoming.meta.id, cards))
         setPendingDiff({ existing, incoming })
         return
       }
@@ -164,17 +163,23 @@ export function StyleCards({
       kind: newKind,
       medium: newMedium,
       saved,
+      history,
       rounds,
       works,
     })
     const existing = cards.find((c) => c.meta.id === id)
     if (existing) {
       setCreating(false)
-      setRenameId(sanitizeCardId(`${id}-v2`))
+      setRenameId(nextCardId(id, cards))
       setPendingDiff({ existing, incoming: card })
       return
     }
-    await onSaveCard(card)
+    try {
+      await onSaveCard(card)
+    } catch (e) {
+      setError(String(e))
+      return
+    }
     setCreating(false)
     setNotice(`已从个人品味生成风格卡「${card.meta.title}」`)
   }
@@ -184,6 +189,8 @@ export function StyleCards({
     setNotice("")
     try {
       const md = serializeStyleCard(card)
+      const issues = auditBriefPrivacy(md, works)
+      if (issues.length) throw new Error("已阻止导出，请先清理风格卡内容。" + issues.join("、"))
       const ok = await exportMarkdownFile(`${card.meta.id}.md`, md)
       setNotice(ok ? `已导出 ${card.meta.id}.md（保留未知 YAML 字段，不含个人路径）` : "已取消导出")
     } catch (e) {
@@ -593,7 +600,7 @@ export function StyleCards({
                   void onSaveCard(updated).then(() => {
                     setEditing(null)
                     setNotice(`已保存风格卡「${updated.meta.title}」`)
-                  })
+                  }).catch(e => setError(String(e)))
                 }}
               >
                 <Check />
@@ -621,7 +628,7 @@ export function StyleCards({
               onClick={() => {
                 const target = deleting
                 setDeleting(null)
-                void onDeleteCard(target.meta.id).then(() => setNotice(`已移除风格卡「${target.meta.id}」`))
+                void onDeleteCard(target.meta.id).then(() => setNotice(`已移除风格卡「${target.meta.id}」`)).catch(e => setError(String(e)))
               }}
             >
               确认删除

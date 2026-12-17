@@ -4,7 +4,7 @@ import { execFileSync } from "node:child_process"
 import { createHash } from "node:crypto"
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import { request as httpsRequest } from "node:https"
-import { dirname, join, resolve } from "node:path"
+import { dirname, join, resolve, relative, isAbsolute } from "node:path"
 import {
   buildArmPrompt,
   computeHoldoutDigest,
@@ -34,6 +34,8 @@ const outPath = flag("--out") ?? "src-tauri/target/m34-predictions-sealed.json"
 const seed = Number(flag("--seed") ?? 20261215)
 const armsRaw = (flag("--arms") ?? "A,B,C,D").split(",").map((s) => s.trim().toUpperCase())
 const arms = armsRaw.filter((a) => ["A", "B", "C", "D"].includes(a))
+assert(Number.isSafeInteger(seed), "seed 必须为整数")
+assert(new Set(arms).size === armsRaw.length, "实验组重复或无效")
 assert(arms.length > 0, "--arms 必须包含 A/B/C/D 之一")
 
 const executeMode = args.includes("--execute")
@@ -53,9 +55,14 @@ assert.equal(snapshot.schema, 1, "不支持的档案快照版本")
 
 const sha256 = (buf) => createHash("sha256").update(buf).digest("hex")
 const fileByHash = new Map()
+const profileHashes = new Set(snapshot.works.map(w => w.hash))
+assert.equal(new Set(manifest.pairs.map(p => p.id)).size, manifest.pairs.length, "重复题号")
 for (const pair of manifest.pairs) {
   for (const item of [pair.a, pair.b]) {
     const p = resolve(join(holdoutDir, item.file))
+    const rel = relative(holdoutDir, p)
+    assert(!rel.startsWith("..") && !isAbsolute(rel), "留出图片越出指定目录")
+    assert(!profileHashes.has(item.sha256) && !fileByHash.has(item.sha256), "留出图片与档案或其他题目重复")
     assert(existsSync(p), `缺少留出图片：${p}`)
     const buf = readFileSync(p)
     assert.equal(sha256(buf), item.sha256, `${item.file} SHA-256 不一致`)
@@ -75,6 +82,24 @@ const samplePrompts = Object.fromEntries(
 const totalCalls = arms.length * shuffled.length
 const maxPerCallCny = 0.03
 const conservativeCeilingCny = Math.round(totalCalls * maxPerCallCny * 100) / 100
+
+const progressPath = outPath + ".progress.jsonl"
+// 进度必须绑定到相同的数据、左右顺序、实验组和提示词版本。
+const runId = sha256(JSON.stringify({holdoutDigest, profileDigest, seed, arms, samplePrompts, model:"deepseek-flash"}))
+const doneMap = new Map()
+let spent = 0
+if (existsSync(progressPath)) {
+  const positions = new Map(shuffled.map(sp => [sp.pair.id, sp.swapped]))
+  for (const line of readFileSync(progressPath, "utf8").split(/\r?\n/).filter(Boolean)) {
+    const {runId: previous, row} = JSON.parse(line)
+    assert(previous === runId && row, "旧进度与本次任务不匹配，请另选输出路径")
+    const key = row.arm + ":" + row.pairId
+    assert(arms.includes(row.arm) && positions.has(row.pairId) && positions.get(row.pairId) === row.swapped && !doneMap.has(key), "无效或重复的预测进度")
+    doneMap.set(key, row)
+    const cost = row.usage?.highCny
+    spent += Number.isFinite(cost) && cost > 0 ? cost : maxPerCallCny
+  }
+}
 
 if (dryRunMode) {
   console.log(
@@ -215,25 +240,13 @@ function encode768(paths) {
   const opts = { input, encoding: "utf8", maxBuffer: 200 * 1024 * 1024 }
   const py = process.env.PYTHON || "python"
   try {
-    return JSON.parse(execFileSync(py, ["-c", pyThumb], opts))
+    return JSON.parse(execFileSync(py, ["-X", "utf8", "-c", pyThumb], opts))
   } catch {
-    return JSON.parse(execFileSync("python3", ["-c", pyThumb], opts))
+    return JSON.parse(execFileSync("python3", ["-X", "utf8", "-c", pyThumb], opts))
   }
 }
 
 const thumbByPath = encode768([...fileByHash.values()])
-const progressPath = outPath + ".progress.jsonl"
-const doneMap = new Map()
-let spent = 0
-if (existsSync(progressPath)) {
-  for (const line of readFileSync(progressPath, "utf8").trim().split(/\r?\n/)) {
-    if (!line.trim()) continue
-    const row = JSON.parse(line)
-    doneMap.set(`${row.arm}:${row.pairId}`, row)
-    spent += row.usage?.highCny ?? maxPerCallCny
-  }
-}
-
 mkdirSync(dirname(outPath), { recursive: true })
 for (const arm of arms) {
   for (const sp of shuffled) {
@@ -313,7 +326,7 @@ for (const arm of arms) {
       const miss = Number(u.prompt_cache_miss_tokens ?? Math.max(0, inp - hits))
       const highCny = Math.round(((miss * 2 + hits * 0.04 + outTok * 8) / 1_000_000) * 1e8) / 1e8
       const usage = { input: inp, hits, output: outTok, highCny }
-      spent += highCny
+      spent += Number.isFinite(highCny) && highCny > 0 ? highCny : maxPerCallCny
       try {
         const parsed = JSON.parse(json.choices[0].message.content)
         const rawChoice = parsed.choice
@@ -355,7 +368,7 @@ for (const arm of arms) {
       }
     }
     doneMap.set(k, row)
-    writeFileSync(progressPath, JSON.stringify(row) + "\n", { flag: "a" })
+    writeFileSync(progressPath, JSON.stringify({runId, row}) + "\n", { flag: "a" })
     if (doneMap.size % 10 === 0 || row.error) {
       console.log(`[${doneMap.size}/${totalCalls}] ${k} ${row.error ? "ERR(" + row.error + ")" : row.canonicalChoice} ${ms}ms cum=¥${spent.toFixed(4)}`)
     }
